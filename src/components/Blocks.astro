@@ -20,14 +20,18 @@ for (const b of blocks) {
   if (g.list === 'todo') return <ul class="todo">{g.items.map((i) => <li data-checked={i.checked ? 'yes' : 'no'}><RichText rich={i.rich} /></li>)}</ul>;
   switch (g.type) {
     case 'paragraph': return <p><RichText rich={g.rich} /></p>;
-    case 'heading_1': return <h2><RichText rich={g.rich} /></h2>;
-    case 'heading_2': return <h2><RichText rich={g.rich} /></h2>;
-    case 'heading_3': return <h3><RichText rich={g.rich} /></h3>;
+    case 'heading_1':
+    case 'heading_2':
+    case 'heading_3': {
+      const H = g.type === 'heading_3' ? 'h3' : 'h2';
+      if (g.toggleable) return <details class="toggle"><summary><H><RichText rich={g.rich} /></H></summary>{g.children && <Blocks blocks={g.children} />}</details>;
+      return <H><RichText rich={g.rich} /></H>;
+    }
     case 'quote': return <blockquote><RichText rich={g.rich} />{g.children && <Blocks blocks={g.children} />}</blockquote>;
     case 'callout': return <aside class="callout">{g.icon && <span aria-hidden="true">{g.icon}</span>}<div><RichText rich={g.rich} />{g.children && <Blocks blocks={g.children} />}</div></aside>;
     case 'divider': return <hr />;
     case 'code': return <pre><code><RichText rich={g.rich.map((r) => ({ ...r, c: false }))} /></code></pre>;
-    case 'toggle': return <details><summary><RichText rich={g.rich} /></summary>{g.children && <Blocks blocks={g.children} />}</details>;
+    case 'toggle': return <details class="toggle"><summary><RichText rich={g.rich} /></summary>{g.children && <Blocks blocks={g.children} />}</details>;
     case 'image': return (
       <figure>
         <img src={u(g.image.src)} width={g.image.width} height={g.image.height} alt={g.caption?.map((c) => c.text).join('') || ''} loading="lazy" decoding="async" />

@@ -118,7 +118,7 @@ async function listChildren(blockId, depth = 0) {
     cursor = page.has_more ? page.next_cursor : undefined;
   } while (cursor);
   for (const b of blocks) {
-    if (b.has_children && depth < 4 && !['child_page', 'child_database'].includes(b.type)) {
+    if (b.has_children && !b.children && depth < 4 && !['child_page', 'child_database'].includes(b.type)) {
       b.children = await listChildren(b.id, depth + 1);
     }
   }
@@ -262,6 +262,7 @@ async function normaliseBlocks(blocks, where) {
       if (b.type === 'callout') node.icon = data.icon?.emoji || null;
       if (b.type === 'to_do') node.checked = !!data.checked;
       if (b.type === 'code') node.language = data.language || null;
+      if (b.type.startsWith('heading_') && data.is_toggleable) node.toggleable = true;
     }
     if (b.children?.length) node.children = await normaliseBlocks(b.children, where);
     out.push(node);

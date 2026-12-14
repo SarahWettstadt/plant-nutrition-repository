@@ -7,7 +7,7 @@ import Video from '../../components/Video.astro';
 import ConceptCard from '../../components/ConceptCard.astro';
 import {
   SITE_NAME, FORMS, u, concepts, hubById, contributorById, hubUrl, contributorUrl, conceptUrl,
-  formatDate, plain, conceptsBy, conceptsInHub,
+  formatDate, plain, conceptsBy, conceptsInHub, splitTranscript,
 } from '../../lib/site.js';
 
 export function getStaticPaths() {
@@ -19,6 +19,12 @@ const hubList = c.hubs.map((id) => hubById[id]).filter(Boolean);
 const primaryHub = hubList[0];
 const pageUrl = new URL(conceptUrl(c), Astro.site).href;
 const doiUrl = c.doi ? `https://doi.org/${c.doi}` : null;
+const { body, transcript } = splitTranscript(c.body);
+const share = {
+  linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`,
+  bluesky: `https://bsky.app/intent/compose?text=${encodeURIComponent(`${c.title} ${pageUrl}`)}`,
+  email: `mailto:?subject=${encodeURIComponent(c.title)}&body=${encodeURIComponent(`${c.metadescription}\n\n${pageUrl}`)}`,
+};
 
 // Lower sections: other concepts by the contributor, in the same hub, with the same tags.
 const byPerson = conceptsBy(person.id).filter((o) => o.id !== c.id).slice(0, 3);
@@ -90,7 +96,15 @@ const hubLinks = hubList;
       <div class="outline-box"><h2>Learning objectives</h2><p><RichText rich={c.learningObjectives} /></p></div>
     </header>
 
-    <div class="video-wrap"><Video id={c.youtubeId} title={c.title} thumbnail={c.thumbnail} /></div>
+    <div class="video-wrap">
+      <Video id={c.youtubeId} title={c.title} thumbnail={c.thumbnail} />
+      <ul class="share" aria-label="Share this concept">
+        <li><button type="button" data-copy={pageUrl}>Copy link</button></li>
+        <li><a href={share.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href={share.bluesky} target="_blank" rel="noopener">Bluesky</a></li>
+        <li><a href={share.email}>Email</a></li>
+      </ul>
+    </div>
 
     <div class="two-col">
       <section class="outline-box takeaways" aria-label="Key takeaways">
@@ -111,7 +125,15 @@ const hubLinks = hubList;
     </div>
 
     <div class="two-col">
-      <article class="outline-box prose"><Blocks blocks={c.body} /></article>
+      <div>
+        <article class="outline-box prose"><Blocks blocks={body} /></article>
+        {transcript && (
+          <details class="transcript">
+            <summary>Transcript</summary>
+            <div class="prose">{transcript.children ? <Blocks blocks={transcript.children} /> : <p class="empty">No transcript yet.</p>}</div>
+          </details>
+        )}
+      </div>
       <aside class="side-info">
         <h2>Learn more about {c.title}</h2>
         <ol class="references">{c.references.map((r) => <li><RichText rich={r} /></li>)}</ol>
@@ -168,3 +190,10 @@ const hubLinks = hubList;
     </section>
   </div>
 </Layout>
+<script>
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy!); b.textContent = 'Link copied'; } catch { b.textContent = b.dataset.copy!; }
+    });
+  }
+</script>

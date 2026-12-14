@@ -79,3 +79,15 @@ export function hubAncestors(hub) {
   while (cur && !chain.includes(cur)) { chain.unshift(cur); cur = cur.parent ? hubById[cur.parent] : null; }
   return chain;
 }
+
+/**
+ * The transcript lives in the Notion page body as a toggle (or toggle heading) whose
+ * title starts with "Transcript". The concept layout shows it below the explainer.
+ */
+export function splitTranscript(blocks = []) {
+  const i = blocks.findIndex(
+    (b) => (b.type === 'toggle' || b.toggleable) && /^\s*transcript/i.test(plain(b.rich))
+  );
+  if (i === -1) return { body: blocks, transcript: null };
+  return { body: blocks.filter((_, j) => j !== i), transcript: blocks[i] };
+}

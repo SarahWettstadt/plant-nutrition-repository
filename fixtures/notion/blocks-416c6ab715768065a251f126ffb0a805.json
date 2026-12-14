@@ -260,6 +260,60 @@
      }
     ]
    }
+  },
+  {
+   "type": "toggle",
+   "has_children": true,
+   "toggle": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "Transcript",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "Transcript",
+      "href": null
+     }
+    ]
+   },
+   "children": [
+    {
+     "type": "paragraph",
+     "has_children": false,
+     "paragraph": {
+      "type": "rich_text",
+      "rich_text": [
+       {
+        "type": "text",
+        "text": {
+         "content": "Hello, I am Achim Dobermann. In this video I explain how breeders find genes that help crops use nutrients more efficiently…",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "Hello, I am Achim Dobermann. In this video I explain how breeders find genes that help crops use nutrients more efficiently…",
+        "href": null
+       }
+      ]
+     }
+    }
+   ]
   }
  ]
 }

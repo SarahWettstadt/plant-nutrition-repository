@@ -87,6 +87,7 @@ await w(`blocks-${CONCEPT.replace(/-/g, '')}.json`, { has_more: false, results: 
   li('Internal efficiency (IE) measures how well the plant converts what it has taken up into yield.'),
   li('Nutrient harvest index (NHI) measures how much of that nutrient ends up in the harvested grain rather than in leaves and stems.'),
   para('These four indicators give breeders concrete, measurable targets rather than a vague aspiration.'),
+  { type: 'toggle', has_children: true, toggle: rt('Transcript'), children: [para('Hello, I am Achim Dobermann. In this video I explain how breeders find genes that help crops use nutrients more efficiently…')] },
 ] });
 await w(`blocks-${HUB.replace(/-/g, '')}.json`, { has_more: false, results: [para('Nutrient use efficiency is…')] });
 await w(`blocks-${PERSON.replace(/-/g, '')}.json`, { has_more: false, results: [

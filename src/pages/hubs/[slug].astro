@@ -22,22 +22,19 @@ const jsonLd = [{
 ---
 <Layout title={h.name} description={h.metadescription} jsonLd={jsonLd}>
   <div class="wrap">
-    <Banner title={h.name} subtitle={h.metadescription} />
+    <Banner title={h.name} description={h.metadescription} />
     <div class="hub-top">
-      <h1>{h.name}</h1>
-      <div class="outline-box prose">
-        <Blocks blocks={h.body} />
-        <nav aria-label="Breadcrumb">
-          <ol class="crumbs">
-            <li><a href={u('hubs/')}>All hubs</a></li>
-            {ancestors.map((a) => <li><a href={hubUrl(a)}>{a.name}</a></li>)}
-            <li aria-current="page">{h.name}</li>
-          </ol>
-        </nav>
+      <nav aria-label="Breadcrumb">
+        <ol class="crumbs">
+          <li><a href={u('hubs/')}>All hubs</a></li>
+          {ancestors.map((a) => <li><a href={hubUrl(a)}>{a.name}</a></li>)}
+          <li aria-current="page">{h.name}</li>
+        </ol>
         {children.length > 0 && (
-          <p style="margin:0.6rem 0 0;font-size:0.9rem">Sub-hubs: {children.map((ch, i) => <>{i > 0 && ', '}<a href={hubUrl(ch)}>{ch.name}</a></>)}</p>
+          <p class="crumbs-children">Sub-hubs: {children.map((ch, i) => <>{i > 0 && ', '}<a href={hubUrl(ch)}>{ch.name}</a></>)}</p>
         )}
-      </div>
+      </nav>
+      <div class="outline-box prose"><Blocks blocks={h.body} /></div>
     </div>
 
     <div class="hub-main">

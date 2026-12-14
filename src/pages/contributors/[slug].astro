@@ -28,26 +28,25 @@ const jsonLd = [{
 ---
 <Layout title={p.name} description={p.metadescription} image={p.headshot.src} type="profile" jsonLd={jsonLd}>
   <div class="wrap">
-    <Banner title={p.name} subtitle={`${plain(p.position)}, ${plain(p.institution)}`} />
-    <div class="profile">
-      <div>
-        <h1>{p.name}</h1>
-        <div class="outline-box prose"><Blocks blocks={p.body} /></div>
-      </div>
-      <div>
-        <img class="headshot" src={u(p.headshot.src)} width={p.headshot.width} height={p.headshot.height} alt={p.headshotAlt} />
-        <ul class="facts">
-          <li><RichText rich={p.position} /></li>
-          <li><RichText rich={p.institution} /></li>
-          {p.orcid && <li>ORCID: <a href={p.orcid} target="_blank" rel="noopener">{p.orcid.replace('https://orcid.org/', '')}</a></li>}
-          {scholar && <li><a href={scholar} target="_blank" rel="noopener">Google Scholar</a></li>}
-          {linkedin && <li><a href={linkedin} target="_blank" rel="noopener">LinkedIn</a></li>}
-          {bluesky && <li><a href={bluesky} target="_blank" rel="noopener">Bluesky</a></li>}
-          {expertise.length > 0 && <li>Field of expertise: {expertise.map((h, i) => <>{i > 0 && ', '}<a href={hubUrl(h)}>{h.name}</a></>)}</li>}
-        </ul>
-      </div>
+    <div class="profile-head">
+      <Banner title={p.name} description={p.metadescription} expertise={expertise} withPhoto />
+      <img class="headshot" src={u(p.headshot.src)} width={p.headshot.width} height={p.headshot.height} alt={p.headshotAlt} />
     </div>
-    <h2>Concepts led by {p.name}</h2>
-    {list.length ? <ul class="grid cols-6">{list.map((c) => <li><ConceptCard concept={c} /></li>)}</ul> : <p class="empty">No concepts published yet.</p>}
+    <div class="profile">
+      <div class="outline-box prose"><Blocks blocks={p.body} /></div>
+      <ul class="facts">
+        <li><RichText rich={p.position} /></li>
+        <li><RichText rich={p.institution} /></li>
+        {p.orcid && <li>ORCID: <a href={p.orcid} target="_blank" rel="noopener">{p.orcid.replace('https://orcid.org/', '')}</a></li>}
+        {scholar && <li><a href={scholar} target="_blank" rel="noopener">Google Scholar</a></li>}
+        {linkedin && <li><a href={linkedin} target="_blank" rel="noopener">LinkedIn</a></li>}
+        {bluesky && <li><a href={bluesky} target="_blank" rel="noopener">Bluesky</a></li>}
+        {expertise.length > 0 && <li>Field of expertise: {expertise.map((h, i) => <>{i > 0 && ', '}<a href={hubUrl(h)}>{h.name}</a></>)}</li>}
+      </ul>
+    </div>
+    <section>
+      <h2>Concepts led by {p.name}</h2>
+      {list.length ? <ul class="grid cols-6">{list.map((c) => <li><ConceptCard concept={c} /></li>)}</ul> : <p class="empty">No concepts published yet.</p>}
+    </section>
   </div>
 </Layout>
