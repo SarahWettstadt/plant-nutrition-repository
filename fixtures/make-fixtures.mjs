@@ -41,7 +41,6 @@ const concept = page(CONCEPT, {
   Tags: { type: 'multi_select', multi_select: [{ name: 'Phosphorus' }, { name: 'Nitrogen' }] },
   Hub: rel(HUB),
   'Scientific contributor': rel(PERSON),
-  'Visual contributor': { type: 'select', select: null },
   'Scientific visual': files('visual.png'),
   'Scientific visual Alt text': rt('This is the Alt text for the visual'),
   'Scientific visual caption': rt('This infographic was created by Sarah Wettstadt using Canva.'),

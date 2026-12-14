@@ -511,10 +511,6 @@
      ],
      "has_more": false
     },
-    "Visual contributor": {
-     "type": "select",
-     "select": null
-    },
     "Scientific visual": {
      "type": "files",
      "files": [

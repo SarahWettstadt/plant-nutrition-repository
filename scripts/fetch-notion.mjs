@@ -128,15 +128,33 @@ async function listChildren(blockId, depth = 0) {
 // ---------- Property readers ----------
 // A missing property means it was renamed or deleted in Notion: stop the build.
 
+// Properties the website cannot work without. If one of these is missing (renamed or
+// deleted in Notion), the build stops. Any other missing property only gives a warning.
+const REQUIRED = {
+  'Concept items': ['Concept title', 'Slug', 'Progress', 'Metadescription', 'Level', 'Published',
+    'Learning objectives', 'Key takeaway 1', 'Scientific reference 1', 'Hub', 'Scientific contributor',
+    'YouTube URL', 'Approved by contributor'],
+  Hubs: ['Hub', 'slug', 'Metadescription', 'Progress'],
+  'Scientific contributors': ['Scientific contributor name', 'slug', 'Position (w link)', 'Institution',
+    'Country', 'Metadescription', 'Head shot', 'Headshot Alt text', 'Progress'],
+};
+const warnedMissing = new Set();
+
 function prop(page, name, dbName) {
   const p = page.properties?.[name];
-  if (!p) {
+  if (p) return p;
+  if (REQUIRED[dbName]?.includes(name)) {
     throw new Error(
       `Property "${name}" not found in ${dbName}. Was it renamed or deleted in Notion? ` +
         `The website was not updated; the previous version stays online.`
     );
   }
-  return p;
+  const key = `${dbName}/${name}`;
+  if (!warnedMissing.has(key)) {
+    warnedMissing.add(key);
+    report.warnings.push(`Optional property "${name}" no longer exists in ${dbName}; the website ignores it.`);
+  }
+  return null;
 }
 
 const richOf = (arr = []) =>
@@ -154,22 +172,22 @@ const plainOf = (rich) => rich.map((r) => r.text).join('').trim();
 function reader(page, dbName) {
   const get = (name) => prop(page, name, dbName);
   return {
-    title: (n) => plainOf(richOf(get(n).title)),
+    title: (n) => plainOf(richOf(get(n)?.title)),
     rich: (n) => {
-      const r = richOf(get(n).rich_text);
+      const r = richOf(get(n)?.rich_text);
       return plainOf(r) ? r : null;
     },
-    text: (n) => plainOf(richOf(get(n).rich_text)),
-    status: (n) => get(n).status?.name ?? null,
-    select: (n) => get(n).select?.name ?? null,
-    multi: (n) => (get(n).multi_select || []).map((o) => o.name),
-    date: (n) => get(n).date?.start ?? null,
-    check: (n) => !!get(n).checkbox,
-    number: (n) => get(n).number ?? null,
-    url: (n) => get(n).url || null,
-    relation: (n) => (get(n).relation || []).map((r) => id(r.id)),
+    text: (n) => plainOf(richOf(get(n)?.rich_text)),
+    status: (n) => get(n)?.status?.name ?? null,
+    select: (n) => get(n)?.select?.name ?? null,
+    multi: (n) => (get(n)?.multi_select || []).map((o) => o.name),
+    date: (n) => get(n)?.date?.start ?? null,
+    check: (n) => !!get(n)?.checkbox,
+    number: (n) => get(n)?.number ?? null,
+    url: (n) => get(n)?.url || null,
+    relation: (n) => (get(n)?.relation || []).map((r) => id(r.id)),
     files: (n) =>
-      (get(n).files || []).map((f) => ({
+      (get(n)?.files || []).map((f) => ({
         name: f.name,
         url: f.type === 'external' ? f.external?.url : f.file?.url,
       })),
@@ -397,7 +415,6 @@ async function main() {
       tags: r.multi('Tags'),
       hubs: r.relation('Hub'),
       contributor: r.relation('Scientific contributor')[0] || null,
-      visualContributor: r.select('Visual contributor'),
       visualAlt: r.text('Scientific visual Alt text'),
       visualCaption: r.rich('Scientific visual caption'),
       youtubeUrl: r.url('YouTube URL'),
