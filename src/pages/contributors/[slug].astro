@@ -1,44 +1,53 @@
 ---
+// Canva "Page layouts v2", page 5 (Scientific contributor).
 import Layout from '../../layouts/Layout.astro';
 import Banner from '../../components/Banner.astro';
 import Blocks from '../../components/Blocks.astro';
 import RichText from '../../components/RichText.astro';
 import ConceptCard from '../../components/ConceptCard.astro';
-import { u, contributors, conceptsBy, contributorUrl, plain, SITE_NAME } from '../../lib/site.js';
+import { u, contributors, conceptsBy, contributorUrl, hubUrl, hubsOfPerson, plain } from '../../lib/site.js';
 
 export function getStaticPaths() {
   return contributors.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props;
 const list = conceptsBy(p.id);
+const expertise = hubsOfPerson(p.id);
 const linkOf = (rich) => rich?.find((r) => r.href)?.href || (plain(rich).startsWith('http') ? plain(rich) : null);
-const links = [
-  p.orcid && ['ORCID', p.orcid],
-  linkOf(p.googleScholar) && ['Google Scholar', linkOf(p.googleScholar)],
-  linkOf(p.linkedin) && ['LinkedIn', linkOf(p.linkedin)],
-  linkOf(p.bluesky) && ['Bluesky', linkOf(p.bluesky)],
-].filter(Boolean);
+const scholar = linkOf(p.googleScholar);
+const linkedin = linkOf(p.linkedin);
+const bluesky = linkOf(p.bluesky);
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'Person', name: p.name,
   url: new URL(contributorUrl(p), Astro.site).href,
   jobTitle: plain(p.position),
   affiliation: { '@type': 'Organization', name: plain(p.institution) },
   image: new URL(u(p.headshot.src), Astro.site).href,
-  ...(links.length ? { sameAs: links.map((l) => l[1]) } : {}),
+  sameAs: [p.orcid, scholar, linkedin, bluesky].filter(Boolean),
 }];
 ---
 <Layout title={p.name} description={p.metadescription} image={p.headshot.src} type="profile" jsonLd={jsonLd}>
   <div class="wrap">
-    <Banner title={p.name} subtitle={`${plain(p.position)}, ${plain(p.institution)}`} kicker="Scientific contributor" />
+    <Banner title={p.name} subtitle={`${plain(p.position)}, ${plain(p.institution)}`} />
     <div class="profile">
-      <img class="headshot" src={u(p.headshot.src)} width={p.headshot.width} height={p.headshot.height} alt={p.headshotAlt} />
-      <div class="prose">
-        <p><strong><RichText rich={p.position} /></strong>, <RichText rich={p.institution} /><br />{p.countries.join(', ')}</p>
-        {links.length > 0 && <ul class="links">{links.map(([label, href]) => <li><a href={href} target="_blank" rel="noopener">{label}</a></li>)}</ul>}
-        <Blocks blocks={p.body} />
+      <div>
+        <h1>{p.name}</h1>
+        <div class="outline-box prose"><Blocks blocks={p.body} /></div>
+      </div>
+      <div>
+        <img class="headshot" src={u(p.headshot.src)} width={p.headshot.width} height={p.headshot.height} alt={p.headshotAlt} />
+        <ul class="facts">
+          <li><RichText rich={p.position} /></li>
+          <li><RichText rich={p.institution} /></li>
+          {p.orcid && <li>ORCID: <a href={p.orcid} target="_blank" rel="noopener">{p.orcid.replace('https://orcid.org/', '')}</a></li>}
+          {scholar && <li><a href={scholar} target="_blank" rel="noopener">Google Scholar</a></li>}
+          {linkedin && <li><a href={linkedin} target="_blank" rel="noopener">LinkedIn</a></li>}
+          {bluesky && <li><a href={bluesky} target="_blank" rel="noopener">Bluesky</a></li>}
+          {expertise.length > 0 && <li>Field of expertise: {expertise.map((h, i) => <>{i > 0 && ', '}<a href={hubUrl(h)}>{h.name}</a></>)}</li>}
+        </ul>
       </div>
     </div>
-    <h2>Concepts by {p.name}</h2>
-    {list.length ? <ul class="grid">{list.map((c) => <li><ConceptCard concept={c} /></li>)}</ul> : <p class="empty">No concepts published yet.</p>}
+    <h2>Concepts led by {p.name}</h2>
+    {list.length ? <ul class="grid cols-6">{list.map((c) => <li><ConceptCard concept={c} /></li>)}</ul> : <p class="empty">No concepts published yet.</p>}
   </div>
 </Layout>

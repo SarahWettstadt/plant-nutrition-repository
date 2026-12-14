@@ -1,9 +1,10 @@
 ---
+// Canva "Page layouts v2", page 3 (Hub).
 import Layout from '../../layouts/Layout.astro';
 import Banner from '../../components/Banner.astro';
 import Blocks from '../../components/Blocks.astro';
 import ConceptCard from '../../components/ConceptCard.astro';
-import { u, hubs, hubById, hubUrl, conceptsInHub, childHubs, contributorById, contributorUrl } from '../../lib/site.js';
+import { u, hubs, hubUrl, conceptsInHub, childHubs, hubAncestors, contributorById, contributorUrl } from '../../lib/site.js';
 
 export function getStaticPaths() {
   return hubs.map((h) => ({ params: { slug: h.slug }, props: { h } }));
@@ -11,32 +12,49 @@ export function getStaticPaths() {
 const { h } = Astro.props;
 const list = conceptsInHub(h.id);
 const children = childHubs(h.id);
-const parent = h.parent ? hubById[h.parent] : null;
+const ancestors = hubAncestors(h);
 const people = [...new Set(list.map((c) => c.contributor))].map((id) => contributorById[id]).filter(Boolean);
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Home', url: u('') }, { name: 'Hubs', url: u('hubs/') }, ...ancestors.map((a) => ({ name: a.name, url: hubUrl(a) })), { name: h.name, url: hubUrl(h) }]
+    .map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: new URL(x.url, Astro.site).href })),
+}];
 ---
-<Layout title={h.name} description={h.metadescription}>
+<Layout title={h.name} description={h.metadescription} jsonLd={jsonLd}>
   <div class="wrap">
-    <Banner title={h.name} subtitle={h.metadescription} kicker={parent ? parent.name : 'Hub'} />
-    <div class="prose"><Blocks blocks={h.body} /></div>
+    <Banner title={h.name} subtitle={h.metadescription} />
+    <div class="hub-top">
+      <h1>{h.name}</h1>
+      <div class="outline-box prose">
+        <Blocks blocks={h.body} />
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a href={u('hubs/')}>All hubs</a></li>
+            {ancestors.map((a) => <li><a href={hubUrl(a)}>{a.name}</a></li>)}
+            <li aria-current="page">{h.name}</li>
+          </ol>
+        </nav>
+        {children.length > 0 && (
+          <p style="margin:0.6rem 0 0;font-size:0.9rem">Sub-hubs: {children.map((ch, i) => <>{i > 0 && ', '}<a href={hubUrl(ch)}>{ch.name}</a></>)}</p>
+        )}
+      </div>
+    </div>
 
-    {children.length > 0 && <>
-      <h2>Sub-hubs</h2>
-      <ul class="pills">{children.map((c) => <li><a class="pill" href={hubUrl(c)}>{c.name}</a></li>)}</ul>
-    </>}
-
-    <h2>Concepts in this hub</h2>
-    {list.length ? <ul class="grid">{list.map((c) => <li><ConceptCard concept={c} /></li>)}</ul> : <p class="empty">No concepts published in this hub yet.</p>}
-
-    {people.length > 0 && <>
-      <h2>Scientific contributors in this hub</h2>
-      <ul class="grid">
-        {people.map((p) => (
-          <li class="card"><a class="card-link person-card" href={contributorUrl(p)}>
-            <img src={u(p.headshot.src)} width={p.headshot.width} height={p.headshot.height} alt={p.headshotAlt} loading="lazy" />
-            <div><h3>{p.name}</h3></div>
-          </a></li>
-        ))}
-      </ul>
-    </>}
+    <div class="hub-main">
+      <section>
+        <h2>All concepts in {h.name}</h2>
+        {list.length ? <ul class="grid cols-4">{list.map((c) => <li><ConceptCard concept={c} /></li>)}</ul> : <p class="empty">No concepts published in this hub yet.</p>}
+      </section>
+      {people.length > 0 && (
+        <section>
+          <h2>Scientific contributors in {h.name}</h2>
+          <ul class="mini-people">
+            {people.map((p) => (
+              <li><a href={contributorUrl(p)}><img src={u(p.headshot.src)} width={p.headshot.width} height={p.headshot.height} alt={p.headshotAlt} loading="lazy" />{p.name}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
   </div>
 </Layout>

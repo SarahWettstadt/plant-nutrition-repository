@@ -2,10 +2,10 @@
 import '@fontsource/lato/400.css';
 import '@fontsource/lato/400-italic.css';
 import '@fontsource/lato/700.css';
-import '@fontsource/cinzel-decorative/400.css';
 import '@fontsource/cinzel-decorative/700.css';
 import '../styles/global.css';
-import { SITE_NAME, INDEXING, FORMS, u, abs } from '../lib/site.js';
+import SearchForm from '../components/SearchForm.astro';
+import { SITE_NAME, INDEXING, YOUTUBE_CHANNEL, u, abs } from '../lib/site.js';
 
 interface Props {
   title: string;
@@ -22,11 +22,11 @@ const path = Astro.url.pathname;
 const nav = [
   ['concepts/', 'Concepts'],
   ['hubs/', 'Hubs'],
-  ['contributors/', 'Scientific contributors'],
+  ['contributors/', 'Contributors'],
   ['about/', 'About'],
-  ['contribute/', 'Contribute'],
   ['contact/', 'Contact'],
 ];
+const year = new Date().getFullYear();
 ---
 <!doctype html>
 <html lang="en">
@@ -39,7 +39,7 @@ const nav = [
     {!INDEXING && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/png" sizes="32x32" href={u('brand/favicon-32.png')} />
     <link rel="apple-touch-icon" href={u('brand/apple-touch-icon.png')} />
-    <meta name="theme-color" content="#1c5635" />
+    <meta name="theme-color" content="#daede4" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -53,40 +53,38 @@ const nav = [
   <body>
     <a class="skip" href="#main">Skip to content</a>
     {!INDEXING && <div class="test-banner">Test version: not public yet and hidden from search engines.</div>}
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="brand" href={u('')}>
+    <header class="site-header wrap">
+      <div class="header-bar">
+        <a class="brand" href={u('')} aria-label={`${SITE_NAME}, home`}>
           <img src={u('brand/logo-mark.png')} width="44" height="44" alt="" />
-          <span>The Plant Nutrition Repository</span>
         </a>
-        <nav aria-label="Main">
-          <ul>
-            {nav.map(([href, label]) => (
-              <li><a href={u(href)} aria-current={path.startsWith(u(href)) ? 'page' : undefined}>{label}</a></li>
-            ))}
-          </ul>
-        </nav>
+        <div class="header-nav">
+          <nav aria-label="Main">
+            <ul>
+              {nav.map(([href, label]) => (
+                <li><a href={u(href)} aria-current={path.startsWith(u(href)) ? 'page' : undefined}>{label}</a></li>
+              ))}
+            </ul>
+          </nav>
+          <SearchForm id="header-q" />
+        </div>
       </div>
     </header>
     <main id="main">
       <slot />
     </main>
-    <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <div>
-          <img src={u('brand/logo.png')} width="120" height="120" alt="The Plant Nutrition Repository logo" loading="lazy" />
+    <footer class="site-footer wrap">
+      <div class="footer-bar">
+        <img src={u('brand/logo.png')} width="220" height="220" alt={SITE_NAME} loading="lazy" />
+        <div class="footer-text">
+          <p>The Plant Nutrition Repository is a project by Dr. Sarah Wettstadt</p>
+          <p>
+            <a href={u('about/')}>About</a> · <a href={u('contact/')}>Contact</a> · <a href={u('contribute/')}>Contribute</a><br />
+            <a href={u('about/#legal-notice')}>Legal notice</a> · <a href={u('ai-policy-privacy/')}>AI Policy &amp; Privacy</a><br />
+            <a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener">YouTube</a>
+          </p>
+          <p>Content licence: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a> · © {year} Sarah Wettstadt</p>
         </div>
-        <div>
-          <p><strong>{SITE_NAME}</strong><br />Expert-led explainers on plant nutrition.</p>
-          <p>Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a> unless stated otherwise.</p>
-        </div>
-        <ul class="footer-links">
-          <li><a href={u('about/')}>About</a></li>
-          <li><a href={u('contribute/')}>Contribute a concept</a></li>
-          <li><a href={u('contact/')}>Contact</a></li>
-          <li><a href={u('ai-policy-privacy/')}>AI Policy &amp; Privacy</a></li>
-          <li><a href={FORMS.feedback} target="_blank" rel="noopener">Share your feedback</a></li>
-        </ul>
       </div>
     </footer>
   </body>

@@ -1,18 +1,16 @@
 ---
-import { u, conceptUrl, contributorById, hubById, formatDate } from '../lib/site.js';
-interface Props { concept: any }
-const { concept: c } = Astro.props;
-const person = contributorById[c.contributor];
+// Concept card: YouTube thumbnail + title (Canva "Page layouts v2"); optional "Hub · Level" line.
+import { u, conceptUrl, hubById } from '../lib/site.js';
+interface Props { concept: any; meta?: boolean }
+const { concept: c, meta = false } = Astro.props;
 const hub = hubById[c.hubs[0]];
 ---
 <article class="card">
-  <a class="card-link" href={conceptUrl(c)}>
-    {c.thumbnail && <img src={u(c.thumbnail.src)} width={c.thumbnail.width} height={c.thumbnail.height} alt="" loading="lazy" decoding="async" />}
-    <div class="card-body">
-      {hub && <p class="card-kicker">{hub.name}</p>}
+  <a href={conceptUrl(c)}>
+    {c.thumbnail && <img class="thumb" src={u(c.thumbnail.src)} width={c.thumbnail.width} height={c.thumbnail.height} alt="" loading="lazy" decoding="async" />}
+    <div class="body">
       <h3>{c.title}</h3>
-      <p>{c.metadescription}</p>
-      <p class="card-meta">{person?.name}{c.level && <> · {c.level}</>} · {formatDate(c.published)}</p>
+      {meta && <p class="meta">{[hub?.name, c.level].filter(Boolean).join(' · ')}</p>}
     </div>
   </a>
 </article>

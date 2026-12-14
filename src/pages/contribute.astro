@@ -1,13 +1,17 @@
 ---
+// Canva "Page layouts v2", page 10 (Contribute a concept).
 import Layout from '../layouts/Layout.astro';
-import Banner from '../components/Banner.astro';
 import { FORMS } from '../lib/site.js';
 ---
 <Layout title="Contribute a concept" description="Explain a concept from your field of plant nutrition in a short video.">
-  <div class="wrap prose">
-    <Banner title="Contribute" subtitle="Explain a concept from your field in a short video." />
-    <p class="empty">The full page text is being written.</p>
-    <p><a class="button" href={FORMS.contribute} target="_blank" rel="noopener">Apply to contribute a concept</a></p>
-    <p style="font-size:0.9rem">The form opens in a new tab on Notion.</p>
+  <div class="wrap">
+    <h1 class="page-title">Contribute a concept</h1>
+    <div class="split">
+      <div class="prose"><p class="empty">The text from the Notion page “Contribute” will appear here: headline, why contribute, what a concept includes, how it works, time commitment and who can apply.</p></div>
+      <div class="action">
+        <a class="button" href={FORMS.contribute} target="_blank" rel="noopener">Apply to contribute</a>
+        <p style="margin:0.8rem 0 0;font-size:0.9rem">Opens the application form in a new tab.</p>
+      </div>
+    </div>
   </div>
 </Layout>

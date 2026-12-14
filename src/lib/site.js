@@ -5,6 +5,8 @@ export const TAGLINE = 'How plants feed, explained by the scientists who worked 
 // Search engines stay out until launch day (technical concept, 14.1).
 export const INDEXING = import.meta.env.INDEXING === 'true' || process.env.INDEXING === 'true';
 
+export const YOUTUBE_CHANNEL = 'https://www.youtube.com/@ScientificPlantNutritionRep';
+
 export const FORMS = {
   feedback: 'https://microcomms.notion.site/38d72ef449e04812a51e777fd0471d8e',
   contribute: 'https://microcomms.notion.site/434c6ab71576816f969de555ac778631',
@@ -54,4 +56,26 @@ export function relatedConcepts(c, max = 3) {
     .sort((a, b) => b.score - a.score)
     .slice(0, max)
     .map((x) => x.o);
+}
+
+/** Plain text of a Notion page body (for search). */
+export function blocksText(blocks = []) {
+  return blocks
+    .map((b) => [plain(b.rich), plain(b.caption), b.children ? blocksText(b.children) : ''].filter(Boolean).join(' '))
+    .filter(Boolean)
+    .join(' ');
+}
+
+export const hubsOfPerson = (personId) => {
+  const ids = [];
+  for (const c of conceptsBy(personId)) for (const h of c.hubs) if (!ids.includes(h)) ids.push(h);
+  return ids.map((id) => hubById[id]).filter(Boolean);
+};
+
+/** Parent chain of a hub, top first. */
+export function hubAncestors(hub) {
+  const chain = [];
+  let cur = hub.parent ? hubById[hub.parent] : null;
+  while (cur && !chain.includes(cur)) { chain.unshift(cur); cur = cur.parent ? hubById[cur.parent] : null; }
+  return chain;
 }

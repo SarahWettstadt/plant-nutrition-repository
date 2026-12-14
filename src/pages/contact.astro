@@ -1,13 +1,17 @@
 ---
+// Canva "Page layouts v2", page 11 (Contact).
 import Layout from '../layouts/Layout.astro';
-import Banner from '../components/Banner.astro';
 import { FORMS } from '../lib/site.js';
 ---
 <Layout title="Contact" description="Get in touch with The Plant Nutrition Repository.">
-  <div class="wrap prose">
-    <Banner title="Contact" subtitle="Questions, ideas or corrections? Get in touch." />
-    <p class="empty">The full page text is being written.</p>
-    <p><a class="button" href={FORMS.contact} target="_blank" rel="noopener">Open the contact form</a></p>
-    <p style="font-size:0.9rem">The form opens in a new tab on Notion.</p>
+  <div class="wrap">
+    <h1 class="page-title">Contact</h1>
+    <div class="split">
+      <div class="prose"><p class="empty">The text from the Notion page “Contact” will appear here: intro, reasons to get in touch, response time, LinkedIn and privacy note.</p></div>
+      <div class="action">
+        <a class="button" href={FORMS.contact} target="_blank" rel="noopener">Send us a message</a>
+        <p style="margin:0.8rem 0 0;font-size:0.9rem">Opens the contact form in a new tab.</p>
+      </div>
+    </div>
   </div>
 </Layout>

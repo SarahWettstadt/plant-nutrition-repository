@@ -1,0 +1,52 @@
+---
+// Canva "Page layouts v2", page 12 (Search results). Runs in the browser; no data leaves the site.
+import Layout from '../layouts/Layout.astro';
+import SearchForm from '../components/SearchForm.astro';
+import { u } from '../lib/site.js';
+---
+<Layout title="Search" description="Search the concepts of The Plant Nutrition Repository.">
+  <div class="wrap">
+    <h1 class="page-title" id="search-title">Search</h1>
+    <SearchForm big id="search-q" />
+    <p class="meta" id="search-count" aria-live="polite" style="margin-top:1rem"></p>
+    <ul class="results" id="search-results"></ul>
+    <noscript><p>Search needs JavaScript. Browse <a href={u('concepts/')}>all concepts</a> instead.</p></noscript>
+  </div>
+</Layout>
+<script define:vars={{ indexUrl: u('search-index.json') }}>
+  const esc = (s) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const q = (new URLSearchParams(location.search).get('q') || '').trim();
+  const title = document.getElementById('search-title');
+  const count = document.getElementById('search-count');
+  const list = document.getElementById('search-results');
+  document.getElementById('search-q').value = q;
+  if (q) {
+    title.textContent = `Search results for “${q}”`;
+    document.title = `Search results for “${q}” | The Plant Nutrition Repository`;
+    fetch(indexUrl).then((r) => r.json()).then((items) => {
+      const words = norm(q).split(/\s+/).filter(Boolean);
+      const scored = items.map((it) => {
+        const hay = { t: norm(it.t), m: norm(it.m), x: norm(it.x) };
+        let score = 0;
+        for (const w of words) {
+          if (!hay.t.includes(w) && !hay.m.includes(w) && !hay.x.includes(w)) return null;
+          score += (hay.t.includes(w) ? 5 : 0) + (hay.m.includes(w) ? 2 : 0) + (hay.x.includes(w) ? 1 : 0);
+        }
+        return { it, score };
+      }).filter(Boolean).sort((a, b) => b.score - a.score);
+      count.textContent = `${scored.length} result${scored.length === 1 ? '' : 's'}`;
+      const re = new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+      list.innerHTML = scored.map(({ it }) => {
+        const text = `${it.m} ${it.x}`;
+        const pos = norm(text).search(new RegExp(words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')));
+        const start = Math.max(0, pos - 60);
+        const snippet = (start > 0 ? '…' : '') + text.slice(start, start + 200) + '…';
+        const hl = esc(snippet).replace(re, '<mark>$1</mark>');
+        return `<li><a href="${it.u}">${it.th ? `<img src="${it.th}" alt="" loading="lazy">` : '<span></span>'}<div><h3>${esc(it.t)}</h3><p class="meta">${esc(it.h)}</p><p>${hl}</p></div></a></li>`;
+      }).join('');
+    });
+  } else {
+    count.textContent = 'Type a word, for example a nutrient or a crop.';
+  }
+</script>

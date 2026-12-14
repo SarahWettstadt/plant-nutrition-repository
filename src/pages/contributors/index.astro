@@ -1,20 +1,12 @@
 ---
+// Canva "Page layouts v2", page 8 (Get to know all scientific contributors).
 import Layout from '../../layouts/Layout.astro';
-import Banner from '../../components/Banner.astro';
-import { u, contributors, contributorUrl, plain } from '../../lib/site.js';
+import PersonCard from '../../components/PersonCard.astro';
+import { contributors } from '../../lib/site.js';
 ---
-<Layout title="Scientific contributors" description="Meet the plant nutrition scientists who explain their field in The Plant Nutrition Repository.">
+<Layout title="Get to know all scientific contributors" description="Meet the plant nutrition scientists who explain their field in The Plant Nutrition Repository.">
   <div class="wrap">
-    <Banner title="Scientific contributors" subtitle="The scientists who explain their field." />
-    {contributors.length ? (
-      <ul class="grid">
-        {contributors.map((p) => (
-          <li class="card"><a class="card-link person-card" href={contributorUrl(p)}>
-            <img src={u(p.headshot.src)} width={p.headshot.width} height={p.headshot.height} alt={p.headshotAlt} loading="lazy" />
-            <div><h3>{p.name}</h3><p class="card-meta">{plain(p.position)}, {plain(p.institution)}<br />{p.countries.join(', ')}</p></div>
-          </a></li>
-        ))}
-      </ul>
-    ) : <p class="empty">No contributors published yet.</p>}
+    <h1 class="page-title">Get to know all scientific contributors</h1>
+    {contributors.length ? <ul class="grid cols-5">{contributors.map((p) => <li><PersonCard person={p} hubs /></li>)}</ul> : <p class="empty">No contributors published yet.</p>}
   </div>
 </Layout>

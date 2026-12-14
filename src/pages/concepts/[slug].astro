@@ -1,4 +1,5 @@
 ---
+// Canva "Page layouts v2", page 2 (Concept item).
 import Layout from '../../layouts/Layout.astro';
 import Blocks from '../../components/Blocks.astro';
 import RichText from '../../components/RichText.astro';
@@ -6,7 +7,7 @@ import Video from '../../components/Video.astro';
 import ConceptCard from '../../components/ConceptCard.astro';
 import {
   SITE_NAME, FORMS, u, concepts, hubById, contributorById, hubUrl, contributorUrl, conceptUrl,
-  formatDate, plain, relatedConcepts,
+  formatDate, plain, conceptsBy, conceptsInHub,
 } from '../../lib/site.js';
 
 export function getStaticPaths() {
@@ -16,11 +17,14 @@ const { c } = Astro.props;
 const person = contributorById[c.contributor];
 const hubList = c.hubs.map((id) => hubById[id]).filter(Boolean);
 const primaryHub = hubList[0];
-const related = relatedConcepts(c);
 const pageUrl = new URL(conceptUrl(c), Astro.site).href;
 const doiUrl = c.doi ? `https://doi.org/${c.doi}` : null;
-const year = c.published?.slice(0, 4);
-const citation = `${person.name} (${year}). ${c.title}. ${SITE_NAME}.${c.doi ? ` https://doi.org/${c.doi}` : ` ${pageUrl}`}`;
+
+// Lower sections: other concepts by the contributor, in the same hub, with the same tags.
+const byPerson = conceptsBy(person.id).filter((o) => o.id !== c.id).slice(0, 3);
+const inHub = primaryHub ? conceptsInHub(primaryHub.id).filter((o) => o.id !== c.id).slice(0, 4) : [];
+const shown = new Set([c.id, ...inHub.map((o) => o.id)]);
+const byTags = concepts.filter((o) => !shown.has(o.id) && o.tags.some((t) => c.tags.includes(t))).slice(0, 4);
 
 const jsonLd: object[] = [
   {
@@ -68,11 +72,7 @@ if (c.faqs.length) {
     mainEntity: c.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
   });
 }
-const share = {
-  linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`,
-  bluesky: `https://bsky.app/intent/compose?text=${encodeURIComponent(`${c.title} ${pageUrl}`)}`,
-  email: `mailto:?subject=${encodeURIComponent(c.title)}&body=${encodeURIComponent(`${c.metadescription}\n\n${pageUrl}`)}`,
-};
+const hubLinks = hubList;
 ---
 <Layout title={c.title} description={c.metadescription} image={c.thumbnail?.src} type="article" jsonLd={jsonLd}>
   <Fragment slot="head">
@@ -84,118 +84,87 @@ const share = {
     {c.doi && <meta name="citation_doi" content={c.doi} />}
   </Fragment>
   <div class="wrap">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href={u('')}>Home</a></li>
-        {primaryHub && <li><a href={hubUrl(primaryHub)}>{primaryHub.name}</a></li>}
-        <li aria-current="page">{c.title}</li>
-      </ol>
-    </nav>
-    <h1>{c.title}</h1>
-    <p class="lead">{c.metadescription}</p>
-    <div class="meta">
-      <span>By <a href={contributorUrl(person)}>{person.name}</a></span>
-      <span>Published {formatDate(c.published)}</span>
-      {c.level && <span class="pill">{c.level}</span>}
-      {doiUrl && <span>DOI: <a href={doiUrl}>{c.doi}</a></span>}
-    </div>
+    <header class="concept-head">
+      <h1>{c.title}</h1>
+      <div class="outline-box"><p class="lead">{c.metadescription}</p></div>
+      <div class="outline-box"><h2>Learning objectives</h2><p><RichText rich={c.learningObjectives} /></p></div>
+    </header>
 
-    <div class="concept-layout">
-      <article class="prose">
-        <Video id={c.youtubeId} title={c.title} thumbnail={c.thumbnail} />
+    <div class="video-wrap"><Video id={c.youtubeId} title={c.title} thumbnail={c.thumbnail} /></div>
 
-        <section class="box">
-          <h2>Learning objectives</h2>
-          <p><RichText rich={c.learningObjectives} /></p>
-        </section>
-
-        <section class="box takeaways">
-          <h2>Key takeaways</h2>
-          <ul>{c.keyTakeaways.map((k) => <li><RichText rich={k} /></li>)}</ul>
-        </section>
-
-        <Blocks blocks={c.body} />
-
-        {c.visual && (
-          <figure>
-            <img src={u(c.visual.src)} width={c.visual.width} height={c.visual.height} alt={c.visualAlt} loading="lazy" decoding="async" />
-            {c.visualCaption && <figcaption><RichText rich={c.visualCaption} /></figcaption>}
-          </figure>
+    <div class="two-col">
+      <section class="outline-box takeaways" aria-label="Key takeaways">
+        <h2 class="visually-hidden">Key takeaways</h2>
+        <ul>{c.keyTakeaways.map((k) => <li><RichText rich={k} /></li>)}</ul>
+      </section>
+      <aside class="side-info" aria-label="About this concept">
+        <p>Video by <a href={contributorUrl(person)}>{person.name}</a>. Text drafted from the transcript with AI assistance, edited by a science communicator and approved by {person.name}.</p>
+        <p>
+          {hubLinks.length > 1 ? 'Hubs' : 'Hub'}: {hubLinks.map((h, i) => <>{i > 0 && ', '}<a href={hubUrl(h)}>{h.name}</a></>)} · Level: {c.level}
+        </p>
+        <p>Published on: {formatDate(c.published)}</p>
+        {(c.reviewedOn || c.version) && (
+          <p>{c.reviewedOn && <>Reviewed on: {formatDate(c.reviewedOn)}</>}{c.reviewedOn && c.version && ' · '}{c.version && <>Version {c.version}</>}</p>
         )}
-
-        {c.faqs.length > 0 && (
-          <section class="faq">
-            <h2>Frequently asked questions</h2>
-            {c.faqs.map((f) => <details><summary>{f.q}</summary><p><RichText rich={f.a} /></p></details>)}
-          </section>
-        )}
-
-        <section>
-          <h2>References</h2>
-          <ol class="references">{c.references.map((r) => <li><RichText rich={r} /></li>)}</ol>
-        </section>
-
-        <section class="box">
-          <h2>How to cite</h2>
-          <p>{citation}</p>
-          <p style="font-size:0.9rem;margin:0">Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>.</p>
-        </section>
-      </article>
-
-      <aside class="sidebar" aria-label="About this concept">
-        <section class="box">
-          <h2>Scientific contributor</h2>
-          <a class="person-card" style="padding:0;text-decoration:none;color:inherit" href={contributorUrl(person)}>
-            <img src={u(person.headshot.src)} width={person.headshot.width} height={person.headshot.height} alt={person.headshotAlt} loading="lazy" />
-            <div><strong>{person.name}</strong><br /><span style="font-size:0.9rem">{plain(person.position)}, {plain(person.institution)}</span></div>
-          </a>
-        </section>
-        <section class="box">
-          <h2>{hubList.length > 1 ? 'Hubs' : 'Hub'}</h2>
-          <ul class="pills">{hubList.map((h) => <li><a class="pill" href={hubUrl(h)}>{h.name}</a></li>)}</ul>
-          {c.tags.length > 0 && <>
-            <h2 style="margin-top:1rem">Tags</h2>
-            <ul class="pills">{c.tags.map((t) => <li><span class="pill" style="background:var(--soft)">{t}</span></li>)}</ul>
-          </>}
-        </section>
-        <section class="box">
-          <h2>Details</h2>
-          <dl>
-            <dt>Published</dt><dd>{formatDate(c.published)}</dd>
-            {c.reviewedOn && <><dt>Reviewed</dt><dd>{formatDate(c.reviewedOn)}</dd></>}
-            {c.version && <><dt>Version</dt><dd>{c.version}</dd></>}
-            {doiUrl && <><dt>DOI</dt><dd><a href={doiUrl}>{c.doi}</a></dd></>}
-          </dl>
-        </section>
-        <section class="box">
-          <h2>Do you have a question about this concept?</h2>
-          <p>Tell us in our feedback form. Please name “{c.title}” in your message.</p>
-          <a class="button" href={FORMS.feedback} target="_blank" rel="noopener">Ask a question</a>
-        </section>
-        <section class="box">
-          <h2>Share</h2>
-          <ul class="share">
-            <li><button type="button" data-copy={pageUrl}>Copy link</button></li>
-            <li><a href={share.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href={share.bluesky} target="_blank" rel="noopener">Bluesky</a></li>
-            <li><a href={share.email}>Email</a></li>
-          </ul>
-        </section>
+        {doiUrl && <p>Cite this concept: <a href={doiUrl}>https://doi.org/{c.doi}</a></p>}
       </aside>
     </div>
 
-    {related.length > 0 && (
-      <section>
-        <h2>Related concepts</h2>
-        <ul class="grid">{related.map((r) => <li><ConceptCard concept={r} /></li>)}</ul>
+    <div class="two-col">
+      <article class="outline-box prose"><Blocks blocks={c.body} /></article>
+      <aside class="side-info">
+        <h2>Learn more about {c.title}</h2>
+        <ol class="references">{c.references.map((r) => <li><RichText rich={r} /></li>)}</ol>
+      </aside>
+    </div>
+
+    {c.visual && (
+      <figure class="visual">
+        <img src={u(c.visual.src)} width={c.visual.width} height={c.visual.height} alt={c.visualAlt} loading="lazy" decoding="async" />
+        {c.visualCaption && <figcaption><RichText rich={c.visualCaption} /></figcaption>}
+      </figure>
+    )}
+
+    {c.faqs.length > 0 && (
+      <section class="faq">
+        <h2>Frequently asked questions</h2>
+        {c.faqs.map((f) => <details><summary>{f.q}</summary><p><RichText rich={f.a} /></p></details>)}
       </section>
     )}
+
+    <div class="two-col led-row">
+      <div class="led-by">
+        <img src={u(person.headshot.src)} width={person.headshot.width} height={person.headshot.height} alt={person.headshotAlt} loading="lazy" />
+        <p>{c.title} was led, evaluated and reviewed by <a href={contributorUrl(person)}>{person.name}</a>{primaryHub && <>, an expert in {primaryHub.name}</>}.</p>
+      </div>
+      {byPerson.length > 0 && (
+        <section>
+          <h2 style="margin-top:0">Watch more videos by {person.name}</h2>
+          <ul class="grid cols-3">{byPerson.map((o) => <li><ConceptCard concept={o} /></li>)}</ul>
+        </section>
+      )}
+    </div>
+
+    {inHub.length > 0 && primaryHub && (
+      <section>
+        <h2>Explore more concepts in {primaryHub.name}</h2>
+        <ul class="grid cols-4">{inHub.map((o) => <li><ConceptCard concept={o} /></li>)}</ul>
+      </section>
+    )}
+
+    {byTags.length > 0 && (
+      <section>
+        <h2>Learn more about {c.tags.join(', ')}</h2>
+        <ul class="grid cols-4">{byTags.map((o) => <li><ConceptCard concept={o} /></li>)}</ul>
+      </section>
+    )}
+
+    <section class="feedback">
+      <h2>Do you have a question about {c.title}?</h2>
+      <div class="outline-box">
+        <p>Tell us what you would like to know, or what was unclear. Please name “{c.title}” in the form so we know which concept you mean.</p>
+        <a class="button" href={FORMS.feedback} target="_blank" rel="noopener">Give feedback</a>
+      </div>
+    </section>
   </div>
 </Layout>
-<script>
-  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
-    b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(b.dataset.copy!); b.textContent = 'Link copied'; } catch { b.textContent = b.dataset.copy!; }
-    });
-  }
-</script>

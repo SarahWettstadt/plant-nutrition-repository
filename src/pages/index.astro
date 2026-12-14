@@ -1,53 +1,43 @@
 ---
+// Canva "Page layouts v2", page 1 (Home).
 import Layout from '../layouts/Layout.astro';
 import ConceptCard from '../components/ConceptCard.astro';
-import { SITE_NAME, TAGLINE, FORMS, u, concepts, hubs, contributors, hubUrl, contributorUrl, conceptsInHub } from '../lib/site.js';
-const latest = concepts.slice(0, 6);
+import HubCard from '../components/HubCard.astro';
+import PersonCard from '../components/PersonCard.astro';
+import { SITE_NAME, TAGLINE, u, concepts, hubs, contributors } from '../lib/site.js';
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'Organization', name: SITE_NAME,
   url: new URL(u(''), Astro.site).href, logo: new URL(u('brand/logo.png'), Astro.site).href,
 }];
 ---
 <Layout title={SITE_NAME} description={`${TAGLINE} Short videos and explainers by plant nutrition scientists.`} jsonLd={jsonLd}>
-  <div class="home-hero">
-    <h1 class="visually-hidden">{SITE_NAME}</h1>
-    <img src={u('brand/home-heading.webp')} width="1600" height="320" alt={TAGLINE} />
-  </div>
   <div class="wrap">
-    <p class="home-intro">Short videos and explainers on plant nutrition, created with the scientists behind the research. Open to everyone and free to reuse.</p>
-
-    <section>
-      <div class="section-head"><h2>Latest concepts</h2><a href={u('concepts/')}>All concepts →</a></div>
-      {latest.length ? <ul class="grid">{latest.map((c) => <li><ConceptCard concept={c} /></li>)}</ul> : <p class="empty">The first concepts are on their way.</p>}
+    <section class="home-intro">
+      <h1>Welcome to The Plant Nutrition Repository</h1>
+      <p>{TAGLINE}</p>
+      <a class="pill-link" href={u('about/')}>About the repository</a>
     </section>
 
     <section>
-      <div class="section-head"><h2>Hubs</h2><a href={u('hubs/')}>All hubs →</a></div>
-      <ul class="grid">
-        {hubs.map((h) => (
-          <li class="card"><a class="card-link" href={hubUrl(h)}><div class="card-body">
-            <h3>{h.name}</h3><p>{h.metadescription}</p>
-            <p class="card-meta">{conceptsInHub(h.id).length} concept{conceptsInHub(h.id).length === 1 ? '' : 's'}</p>
-          </div></a></li>
-        ))}
-      </ul>
+      <div class="section-head"><h2>Explore our latest concepts on plant nutrition</h2><a href={u('concepts/')}>See all concepts</a></div>
+      {concepts.length
+        ? <ul class="grid cols-4">{concepts.slice(0, 4).map((c) => <li><ConceptCard concept={c} /></li>)}</ul>
+        : <p class="empty">The first concepts are on their way.</p>}
     </section>
 
     <section>
-      <div class="section-head"><h2>Scientific contributors</h2><a href={u('contributors/')}>All contributors →</a></div>
-      <ul class="grid">
-        {contributors.map((p) => (
-          <li class="card"><a class="card-link person-card" href={contributorUrl(p)}>
-            <img src={u(p.headshot.src)} width={p.headshot.width} height={p.headshot.height} alt={p.headshotAlt} loading="lazy" />
-            <div><h3>{p.name}</h3><p class="card-meta">{p.countries.join(', ')}</p></div>
-          </a></li>
-        ))}
-      </ul>
+      <div class="section-head"><h2>Explore plant nutrition hubs</h2><a href={u('hubs/')}>See all hubs</a></div>
+      <ul class="grid cols-4">{hubs.slice(0, 8).map((h) => <li><HubCard hub={h} /></li>)}</ul>
     </section>
 
-    <section class="box" style="margin-top:3rem">
-      <h2>Are you a plant nutrition scientist?</h2>
-      <p>Explain a concept from your field in a short video and help students, advisers and farmers understand how plants feed.</p>
+    <section>
+      <div class="section-head"><h2>Get to know our scientific contributors</h2><a href={u('contributors/')}>See all contributors</a></div>
+      <ul class="grid cols-4">{contributors.slice(0, 4).map((p) => <li><PersonCard person={p} /></li>)}</ul>
+    </section>
+
+    <section class="cta">
+      <h2>Are you a plant nutrition scientist motivated to share your expertise?</h2>
+      <p>Explain one concept in a short video and help build an open, expert-led library.</p>
       <a class="button" href={u('contribute/')}>Contribute a concept</a>
     </section>
   </div>

@@ -1,0 +1,16 @@
+---
+// Hub card: name, one-line description, number of concepts.
+import { hubUrl, conceptsInHub } from '../lib/site.js';
+interface Props { hub: any }
+const { hub: h } = Astro.props;
+const n = conceptsInHub(h.id).length;
+---
+<article class="card hub-card">
+  <a href={hubUrl(h)}>
+    <div class="body">
+      <h3>{h.name}</h3>
+      <p>{h.metadescription}</p>
+      <p class="meta">{n} concept{n === 1 ? '' : 's'}</p>
+    </div>
+  </a>
+</article>

@@ -1,15 +1,15 @@
 ---
-// Banner in the style of the REP banner drafts: mint background, logo mark on the
-// left, name in Cinzel Decorative, one line below in Lato.
+// Hub and contributor banner, 3:1 at full content width, in the style of the REP banner
+// template: mint background, logo mark left, name in Cinzel Decorative.
+// Drawn by the website until banner images can be uploaded in Notion.
 import { u } from '../lib/site.js';
-interface Props { title: string; subtitle?: string; kicker?: string }
-const { title, subtitle, kicker } = Astro.props;
+interface Props { title: string; subtitle?: string }
+const { title, subtitle } = Astro.props;
 ---
-<header class="banner">
-  <img class="banner-mark" src={u('brand/logo-mark.png')} width="120" height="120" alt="" />
+<div class="banner" aria-hidden="true">
+  <img src={u('brand/logo-mark.png')} width="240" height="240" alt="" />
   <div>
-    {kicker && <p class="banner-kicker">{kicker}</p>}
-    <h1 class="banner-title">{title}</h1>
-    {subtitle && <p class="banner-sub"><slot name="sub">{subtitle}</slot></p>}
+    <p class="banner-title">{title}</p>
+    {subtitle && <p class="banner-sub">{subtitle}</p>}
   </div>
-</header>
+</div>

@@ -1,12 +1,52 @@
 ---
+// Canva "Page layouts v2", page 9 (Explore all concepts) with Hub, Level, Tag and Contributor filters.
 import Layout from '../../layouts/Layout.astro';
 import ConceptCard from '../../components/ConceptCard.astro';
-import Banner from '../../components/Banner.astro';
-import { concepts } from '../../lib/site.js';
+import { concepts, hubs, contributors } from '../../lib/site.js';
+const levels = ['Beginner', 'Intermediate', 'Advanced'].filter((l) => concepts.some((c) => c.level === l));
+const tags = [...new Set(concepts.flatMap((c) => c.tags))].sort();
+const usedHubs = hubs.filter((h) => concepts.some((c) => c.hubs.includes(h.id)));
+const usedPeople = contributors.filter((p) => concepts.some((c) => c.contributor === p.id));
 ---
-<Layout title="All concepts" description="Every concept in The Plant Nutrition Repository: short videos and explainers by plant nutrition scientists.">
+<Layout title="Explore all concepts" description="Every concept in The Plant Nutrition Repository: short videos and explainers by plant nutrition scientists.">
   <div class="wrap">
-    <Banner title="All concepts" subtitle="Short videos and explainers by plant nutrition scientists." />
-    {concepts.length ? <ul class="grid">{concepts.map((c) => <li><ConceptCard concept={c} /></li>)}</ul> : <p class="empty">No concepts published yet.</p>}
+    <h1 class="page-title">Explore all concepts</h1>
+    <form class="filters" aria-label="Filter concepts">
+      <label><span class="visually-hidden">Hub</span><select name="hub"><option value="">Hub</option>{usedHubs.map((h) => <option value={h.id}>{h.name}</option>)}</select></label>
+      <label><span class="visually-hidden">Level</span><select name="level"><option value="">Level</option>{levels.map((l) => <option value={l}>{l}</option>)}</select></label>
+      <label><span class="visually-hidden">Tag</span><select name="tag"><option value="">Tag</option>{tags.map((t) => <option value={t}>{t}</option>)}</select></label>
+      <label><span class="visually-hidden">Contributor</span><select name="person"><option value="">Contributor</option>{usedPeople.map((p) => <option value={p.id}>{p.name}</option>)}</select></label>
+    </form>
+    <p class="meta" id="count" aria-live="polite"></p>
+    {concepts.length ? (
+      <ul class="grid cols-4" id="concept-list">
+        {concepts.map((c) => (
+          <li data-hubs={c.hubs.join(' ')} data-level={c.level} data-tags={JSON.stringify(c.tags)} data-person={c.contributor}>
+            <ConceptCard concept={c} meta />
+          </li>
+        ))}
+      </ul>
+    ) : <p class="empty">No concepts published yet.</p>}
   </div>
 </Layout>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.filters');
+  const items = [...document.querySelectorAll<HTMLElement>('#concept-list > li')];
+  const count = document.getElementById('count');
+  function apply() {
+    const f = new FormData(form!);
+    const hub = f.get('hub'), level = f.get('level'), tag = f.get('tag'), person = f.get('person');
+    let shown = 0;
+    for (const li of items) {
+      const ok = (!hub || li.dataset.hubs!.split(' ').includes(String(hub)))
+        && (!level || li.dataset.level === level)
+        && (!tag || JSON.parse(li.dataset.tags!).includes(tag))
+        && (!person || li.dataset.person === person);
+      li.hidden = !ok;
+      if (ok) shown++;
+    }
+    const filtered = hub || level || tag || person;
+    count!.textContent = filtered ? `${shown} of ${items.length} concepts` : '';
+  }
+  form?.addEventListener('change', apply);
+</script>
