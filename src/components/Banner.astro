@@ -1,0 +1,15 @@
+---
+// Banner in the style of the REP banner drafts: mint background, logo mark on the
+// left, name in Cinzel Decorative, one line below in Lato.
+import { u } from '../lib/site.js';
+interface Props { title: string; subtitle?: string; kicker?: string }
+const { title, subtitle, kicker } = Astro.props;
+---
+<header class="banner">
+  <img class="banner-mark" src={u('brand/logo-mark.png')} width="120" height="120" alt="" />
+  <div>
+    {kicker && <p class="banner-kicker">{kicker}</p>}
+    <h1 class="banner-title">{title}</h1>
+    {subtitle && <p class="banner-sub"><slot name="sub">{subtitle}</slot></p>}
+  </div>
+</header>

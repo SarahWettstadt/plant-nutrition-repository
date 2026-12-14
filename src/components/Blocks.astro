@@ -1,0 +1,39 @@
+---
+// Renders a Notion page body. Consecutive list items are grouped into one list.
+import RichText from './RichText.astro';
+import Blocks from './Blocks.astro';
+import { u } from '../lib/site.js';
+interface Props { blocks?: any[]; headingOffset?: number }
+const { blocks = [] } = Astro.props;
+const groups: any[] = [];
+for (const b of blocks) {
+  const listType = b.type === 'bulleted_list_item' ? 'ul' : b.type === 'numbered_list_item' ? 'ol' : b.type === 'to_do' ? 'todo' : null;
+  const last = groups[groups.length - 1];
+  if (listType && last?.list === listType) last.items.push(b);
+  else if (listType) groups.push({ list: listType, items: [b] });
+  else groups.push(b);
+}
+---
+{groups.map((g) => {
+  if (g.list === 'ul') return <ul>{g.items.map((i) => <li><RichText rich={i.rich} />{i.children && <Blocks blocks={i.children} />}</li>)}</ul>;
+  if (g.list === 'ol') return <ol>{g.items.map((i) => <li><RichText rich={i.rich} />{i.children && <Blocks blocks={i.children} />}</li>)}</ol>;
+  if (g.list === 'todo') return <ul class="todo">{g.items.map((i) => <li data-checked={i.checked ? 'yes' : 'no'}><RichText rich={i.rich} /></li>)}</ul>;
+  switch (g.type) {
+    case 'paragraph': return <p><RichText rich={g.rich} /></p>;
+    case 'heading_1': return <h2><RichText rich={g.rich} /></h2>;
+    case 'heading_2': return <h2><RichText rich={g.rich} /></h2>;
+    case 'heading_3': return <h3><RichText rich={g.rich} /></h3>;
+    case 'quote': return <blockquote><RichText rich={g.rich} />{g.children && <Blocks blocks={g.children} />}</blockquote>;
+    case 'callout': return <aside class="callout">{g.icon && <span aria-hidden="true">{g.icon}</span>}<div><RichText rich={g.rich} />{g.children && <Blocks blocks={g.children} />}</div></aside>;
+    case 'divider': return <hr />;
+    case 'code': return <pre><code><RichText rich={g.rich.map((r) => ({ ...r, c: false }))} /></code></pre>;
+    case 'toggle': return <details><summary><RichText rich={g.rich} /></summary>{g.children && <Blocks blocks={g.children} />}</details>;
+    case 'image': return (
+      <figure>
+        <img src={u(g.image.src)} width={g.image.width} height={g.image.height} alt={g.caption?.map((c) => c.text).join('') || ''} loading="lazy" decoding="async" />
+        {g.caption?.length > 0 && <figcaption><RichText rich={g.caption} /></figcaption>}
+      </figure>
+    );
+    default: return null;
+  }
+})}

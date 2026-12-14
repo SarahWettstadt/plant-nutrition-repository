@@ -1,0 +1,201 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Blocks from '../../components/Blocks.astro';
+import RichText from '../../components/RichText.astro';
+import Video from '../../components/Video.astro';
+import ConceptCard from '../../components/ConceptCard.astro';
+import {
+  SITE_NAME, FORMS, u, concepts, hubById, contributorById, hubUrl, contributorUrl, conceptUrl,
+  formatDate, plain, relatedConcepts,
+} from '../../lib/site.js';
+
+export function getStaticPaths() {
+  return concepts.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const person = contributorById[c.contributor];
+const hubList = c.hubs.map((id) => hubById[id]).filter(Boolean);
+const primaryHub = hubList[0];
+const related = relatedConcepts(c);
+const pageUrl = new URL(conceptUrl(c), Astro.site).href;
+const doiUrl = c.doi ? `https://doi.org/${c.doi}` : null;
+const year = c.published?.slice(0, 4);
+const citation = `${person.name} (${year}). ${c.title}. ${SITE_NAME}.${c.doi ? ` https://doi.org/${c.doi}` : ` ${pageUrl}`}`;
+
+const jsonLd: object[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: c.title,
+    description: c.metadescription,
+    url: pageUrl,
+    inLanguage: 'en',
+    educationalLevel: c.level,
+    teaches: plain(c.learningObjectives),
+    datePublished: c.published,
+    ...(c.reviewedOn ? { dateModified: c.reviewedOn } : {}),
+    ...(c.version ? { version: String(c.version) } : {}),
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    keywords: [...c.tags, ...hubList.map((h) => h.name)].join(', '),
+    author: {
+      '@type': 'Person', name: person.name, url: new URL(contributorUrl(person), Astro.site).href,
+      jobTitle: plain(person.position), affiliation: { '@type': 'Organization', name: plain(person.institution) },
+      ...(person.orcid ? { sameAs: [person.orcid] } : {}),
+    },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: new URL(u(''), Astro.site).href },
+    ...(c.doi ? { identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: c.doi } } : {}),
+    ...(primaryHub ? { isPartOf: { '@type': 'CreativeWorkSeries', name: primaryHub.name, url: new URL(hubUrl(primaryHub), Astro.site).href } } : {}),
+    video: {
+      '@type': 'VideoObject', name: c.title, description: c.metadescription, uploadDate: c.published,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${c.youtubeId}`,
+      ...(c.thumbnail ? { thumbnailUrl: new URL(u(c.thumbnail.src), Astro.site).href } : {}),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL(u(''), Astro.site).href },
+      ...(primaryHub ? [{ '@type': 'ListItem', position: 2, name: primaryHub.name, item: new URL(hubUrl(primaryHub), Astro.site).href }] : []),
+      { '@type': 'ListItem', position: primaryHub ? 3 : 2, name: c.title, item: pageUrl },
+    ],
+  },
+];
+if (c.faqs.length) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: c.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
+  });
+}
+const share = {
+  linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`,
+  bluesky: `https://bsky.app/intent/compose?text=${encodeURIComponent(`${c.title} ${pageUrl}`)}`,
+  email: `mailto:?subject=${encodeURIComponent(c.title)}&body=${encodeURIComponent(`${c.metadescription}\n\n${pageUrl}`)}`,
+};
+---
+<Layout title={c.title} description={c.metadescription} image={c.thumbnail?.src} type="article" jsonLd={jsonLd}>
+  <Fragment slot="head">
+    <meta name="citation_title" content={c.title} />
+    <meta name="citation_author" content={person.name} />
+    <meta name="citation_publication_date" content={c.published?.replace(/-/g, '/')} />
+    <meta name="citation_publisher" content={SITE_NAME} />
+    <meta name="citation_language" content="en" />
+    {c.doi && <meta name="citation_doi" content={c.doi} />}
+  </Fragment>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href={u('')}>Home</a></li>
+        {primaryHub && <li><a href={hubUrl(primaryHub)}>{primaryHub.name}</a></li>}
+        <li aria-current="page">{c.title}</li>
+      </ol>
+    </nav>
+    <h1>{c.title}</h1>
+    <p class="lead">{c.metadescription}</p>
+    <div class="meta">
+      <span>By <a href={contributorUrl(person)}>{person.name}</a></span>
+      <span>Published {formatDate(c.published)}</span>
+      {c.level && <span class="pill">{c.level}</span>}
+      {doiUrl && <span>DOI: <a href={doiUrl}>{c.doi}</a></span>}
+    </div>
+
+    <div class="concept-layout">
+      <article class="prose">
+        <Video id={c.youtubeId} title={c.title} thumbnail={c.thumbnail} />
+
+        <section class="box">
+          <h2>Learning objectives</h2>
+          <p><RichText rich={c.learningObjectives} /></p>
+        </section>
+
+        <section class="box takeaways">
+          <h2>Key takeaways</h2>
+          <ul>{c.keyTakeaways.map((k) => <li><RichText rich={k} /></li>)}</ul>
+        </section>
+
+        <Blocks blocks={c.body} />
+
+        {c.visual && (
+          <figure>
+            <img src={u(c.visual.src)} width={c.visual.width} height={c.visual.height} alt={c.visualAlt} loading="lazy" decoding="async" />
+            {c.visualCaption && <figcaption><RichText rich={c.visualCaption} /></figcaption>}
+          </figure>
+        )}
+
+        {c.faqs.length > 0 && (
+          <section class="faq">
+            <h2>Frequently asked questions</h2>
+            {c.faqs.map((f) => <details><summary>{f.q}</summary><p><RichText rich={f.a} /></p></details>)}
+          </section>
+        )}
+
+        <section>
+          <h2>References</h2>
+          <ol class="references">{c.references.map((r) => <li><RichText rich={r} /></li>)}</ol>
+        </section>
+
+        <section class="box">
+          <h2>How to cite</h2>
+          <p>{citation}</p>
+          <p style="font-size:0.9rem;margin:0">Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>.</p>
+        </section>
+      </article>
+
+      <aside class="sidebar" aria-label="About this concept">
+        <section class="box">
+          <h2>Scientific contributor</h2>
+          <a class="person-card" style="padding:0;text-decoration:none;color:inherit" href={contributorUrl(person)}>
+            <img src={u(person.headshot.src)} width={person.headshot.width} height={person.headshot.height} alt={person.headshotAlt} loading="lazy" />
+            <div><strong>{person.name}</strong><br /><span style="font-size:0.9rem">{plain(person.position)}, {plain(person.institution)}</span></div>
+          </a>
+        </section>
+        <section class="box">
+          <h2>{hubList.length > 1 ? 'Hubs' : 'Hub'}</h2>
+          <ul class="pills">{hubList.map((h) => <li><a class="pill" href={hubUrl(h)}>{h.name}</a></li>)}</ul>
+          {c.tags.length > 0 && <>
+            <h2 style="margin-top:1rem">Tags</h2>
+            <ul class="pills">{c.tags.map((t) => <li><span class="pill" style="background:var(--soft)">{t}</span></li>)}</ul>
+          </>}
+        </section>
+        <section class="box">
+          <h2>Details</h2>
+          <dl>
+            <dt>Published</dt><dd>{formatDate(c.published)}</dd>
+            {c.reviewedOn && <><dt>Reviewed</dt><dd>{formatDate(c.reviewedOn)}</dd></>}
+            {c.version && <><dt>Version</dt><dd>{c.version}</dd></>}
+            {doiUrl && <><dt>DOI</dt><dd><a href={doiUrl}>{c.doi}</a></dd></>}
+          </dl>
+        </section>
+        <section class="box">
+          <h2>Do you have a question about this concept?</h2>
+          <p>Tell us in our feedback form. Please name “{c.title}” in your message.</p>
+          <a class="button" href={FORMS.feedback} target="_blank" rel="noopener">Ask a question</a>
+        </section>
+        <section class="box">
+          <h2>Share</h2>
+          <ul class="share">
+            <li><button type="button" data-copy={pageUrl}>Copy link</button></li>
+            <li><a href={share.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href={share.bluesky} target="_blank" rel="noopener">Bluesky</a></li>
+            <li><a href={share.email}>Email</a></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    {related.length > 0 && (
+      <section>
+        <h2>Related concepts</h2>
+        <ul class="grid">{related.map((r) => <li><ConceptCard concept={r} /></li>)}</ul>
+      </section>
+    )}
+  </div>
+</Layout>
+<script>
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy!); b.textContent = 'Link copied'; } catch { b.textContent = b.dataset.copy!; }
+    });
+  }
+</script>

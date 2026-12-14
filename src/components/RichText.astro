@@ -1,0 +1,21 @@
+---
+// Renders Notion rich text (bold, italic, code, links) as inline HTML.
+interface Props { rich?: Array<{ text: string; href: string | null; b: boolean; i: boolean; c: boolean; s: boolean; u: boolean }> | null }
+const { rich = [] } = Astro.props;
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const html = (rich || [])
+  .map((r) => {
+    let s = esc(r.text).replace(/\n/g, '<br>');
+    if (r.c) s = `<code>${s}</code>`;
+    if (r.b) s = `<strong>${s}</strong>`;
+    if (r.i) s = `<em>${s}</em>`;
+    if (r.s) s = `<s>${s}</s>`;
+    if (r.href) {
+      const external = /^https?:/.test(r.href);
+      s = `<a href="${esc(r.href)}"${external ? ' rel="noopener" target="_blank"' : ''}>${s}</a>`;
+    }
+    return s;
+  })
+  .join('');
+---
+<Fragment set:html={html} />

@@ -1,0 +1,12 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ConceptCard from '../../components/ConceptCard.astro';
+import Banner from '../../components/Banner.astro';
+import { concepts } from '../../lib/site.js';
+---
+<Layout title="All concepts" description="Every concept in The Plant Nutrition Repository: short videos and explainers by plant nutrition scientists.">
+  <div class="wrap">
+    <Banner title="All concepts" subtitle="Short videos and explainers by plant nutrition scientists." />
+    {concepts.length ? <ul class="grid">{concepts.map((c) => <li><ConceptCard concept={c} /></li>)}</ul> : <p class="empty">No concepts published yet.</p>}
+  </div>
+</Layout>

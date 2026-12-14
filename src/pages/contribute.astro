@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Banner from '../components/Banner.astro';
+import { FORMS } from '../lib/site.js';
+---
+<Layout title="Contribute a concept" description="Explain a concept from your field of plant nutrition in a short video.">
+  <div class="wrap prose">
+    <Banner title="Contribute" subtitle="Explain a concept from your field in a short video." />
+    <p class="empty">The full page text is being written.</p>
+    <p><a class="button" href={FORMS.contribute} target="_blank" rel="noopener">Apply to contribute a concept</a></p>
+    <p style="font-size:0.9rem">The form opens in a new tab on Notion.</p>
+  </div>
+</Layout>

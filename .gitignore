@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+# Written by scripts/fetch-notion.mjs at build time; never committed
+src/data/content.json
+public/media/
+public/build-report.json

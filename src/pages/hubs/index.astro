@@ -1,0 +1,21 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Banner from '../../components/Banner.astro';
+import { hubs, hubUrl, conceptsInHub, hubById } from '../../lib/site.js';
+---
+<Layout title="Hubs" description="Browse plant nutrition concepts by topic hub.">
+  <div class="wrap">
+    <Banner title="Hubs" subtitle="Concepts grouped by topic." />
+    {hubs.length ? (
+      <ul class="grid">
+        {hubs.map((h) => (
+          <li class="card"><a class="card-link" href={hubUrl(h)}><div class="card-body">
+            {h.parent && hubById[h.parent] && <p class="card-kicker">{hubById[h.parent].name}</p>}
+            <h3>{h.name}</h3><p>{h.metadescription}</p>
+            <p class="card-meta">{conceptsInHub(h.id).length} concept{conceptsInHub(h.id).length === 1 ? '' : 's'}</p>
+          </div></a></li>
+        ))}
+      </ul>
+    ) : <p class="empty">No hubs published yet.</p>}
+  </div>
+</Layout>

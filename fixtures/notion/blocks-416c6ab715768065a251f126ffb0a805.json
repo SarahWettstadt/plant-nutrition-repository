@@ -1,0 +1,265 @@
+{
+ "has_more": false,
+ "results": [
+  {
+   "type": "paragraph",
+   "has_children": false,
+   "paragraph": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "Every growing season, farmers apply fertilizer to feed their crops. And every season, much of it never makes it into the harvest. Rice, wheat, and maize typically take up only 40–60% of the nitrogen (N), 10–20% of the phosphorus (P), and 40–80% of the potassium (K) applied as fertilizer. The rest is lost to the environment, tied up in the soil, or simply unused.",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "Every growing season, farmers apply fertilizer to feed their crops. And every season, much of it never makes it into the harvest. Rice, wheat, and maize typically take up only 40–60% of the nitrogen (N), 10–20% of the phosphorus (P), and 40–80% of the potassium (K) applied as fertilizer. The rest is lost to the environment, tied up in the soil, or simply unused.",
+      "href": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "paragraph",
+   "has_children": false,
+   "paragraph": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "As global food demand keeps rising, closing this gap has become one of agriculture’s most pressing challenges. This Issue Brief looks at one part of the solution: breeding crops that contain the genetic setup to potentially take up and use nutrients more efficiently.",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "As global food demand keeps rising, closing this gap has become one of agriculture’s most pressing challenges. This Issue Brief looks at one part of the solution: breeding crops that contain the genetic setup to potentially take up and use nutrients more efficiently.",
+      "href": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "heading_2",
+   "has_children": false,
+   "heading_2": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "Why nutrient use efficiency matters",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "Why nutrient use efficiency matters",
+      "href": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "paragraph",
+   "has_children": false,
+   "paragraph": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "Fertilizer has been essential to feeding a growing world, but overuse comes with real costs: higher production expenses, nitrous oxide and ammonia emissions, nitrate leaching, and nutrient pollution of waterways. Getting more crop output per unit of nutrient applied is the foundation of nutrient use efficiency (NUE).",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "Fertilizer has been essential to feeding a growing world, but overuse comes with real costs: higher production expenses, nitrous oxide and ammonia emissions, nitrate leaching, and nutrient pollution of waterways. Getting more crop output per unit of nutrient applied is the foundation of nutrient use efficiency (NUE).",
+      "href": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "paragraph",
+   "has_children": false,
+   "paragraph": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "For plant breeders, “nutrient use efficiency” isn’t one number; it’s several, each capturing a different part of the plant’s relationship with nutrients.",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "For plant breeders, “nutrient use efficiency” isn’t one number; it’s several, each capturing a different part of the plant’s relationship with nutrients.",
+      "href": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "bulleted_list_item",
+   "has_children": false,
+   "bulleted_list_item": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "Partial factor productivity (PFP) measures grain produced per unit of fertilizer applied",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "Partial factor productivity (PFP) measures grain produced per unit of fertilizer applied",
+      "href": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "bulleted_list_item",
+   "has_children": false,
+   "bulleted_list_item": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "Recovery efficiency (RE) measures how much of the applied nutrient the plant actually takes up.",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "Recovery efficiency (RE) measures how much of the applied nutrient the plant actually takes up.",
+      "href": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "bulleted_list_item",
+   "has_children": false,
+   "bulleted_list_item": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "Internal efficiency (IE) measures how well the plant converts what it has taken up into yield.",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "Internal efficiency (IE) measures how well the plant converts what it has taken up into yield.",
+      "href": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "bulleted_list_item",
+   "has_children": false,
+   "bulleted_list_item": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "Nutrient harvest index (NHI) measures how much of that nutrient ends up in the harvested grain rather than in leaves and stems.",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "Nutrient harvest index (NHI) measures how much of that nutrient ends up in the harvested grain rather than in leaves and stems.",
+      "href": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "paragraph",
+   "has_children": false,
+   "paragraph": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "These four indicators give breeders concrete, measurable targets rather than a vague aspiration.",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "These four indicators give breeders concrete, measurable targets rather than a vague aspiration.",
+      "href": null
+     }
+    ]
+   }
+  }
+ ]
+}

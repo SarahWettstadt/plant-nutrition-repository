@@ -1,0 +1,18 @@
+---
+import { u, conceptUrl, contributorById, hubById, formatDate } from '../lib/site.js';
+interface Props { concept: any }
+const { concept: c } = Astro.props;
+const person = contributorById[c.contributor];
+const hub = hubById[c.hubs[0]];
+---
+<article class="card">
+  <a class="card-link" href={conceptUrl(c)}>
+    {c.thumbnail && <img src={u(c.thumbnail.src)} width={c.thumbnail.width} height={c.thumbnail.height} alt="" loading="lazy" decoding="async" />}
+    <div class="card-body">
+      {hub && <p class="card-kicker">{hub.name}</p>}
+      <h3>{c.title}</h3>
+      <p>{c.metadescription}</p>
+      <p class="card-meta">{person?.name}{c.level && <> · {c.level}</>} · {formatDate(c.published)}</p>
+    </div>
+  </a>
+</article>

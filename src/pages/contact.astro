@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Banner from '../components/Banner.astro';
+import { FORMS } from '../lib/site.js';
+---
+<Layout title="Contact" description="Get in touch with The Plant Nutrition Repository.">
+  <div class="wrap prose">
+    <Banner title="Contact" subtitle="Questions, ideas or corrections? Get in touch." />
+    <p class="empty">The full page text is being written.</p>
+    <p><a class="button" href={FORMS.contact} target="_blank" rel="noopener">Open the contact form</a></p>
+    <p style="font-size:0.9rem">The form opens in a new tab on Notion.</p>
+  </div>
+</Layout>

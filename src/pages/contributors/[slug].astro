@@ -1,0 +1,44 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Banner from '../../components/Banner.astro';
+import Blocks from '../../components/Blocks.astro';
+import RichText from '../../components/RichText.astro';
+import ConceptCard from '../../components/ConceptCard.astro';
+import { u, contributors, conceptsBy, contributorUrl, plain, SITE_NAME } from '../../lib/site.js';
+
+export function getStaticPaths() {
+  return contributors.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const list = conceptsBy(p.id);
+const linkOf = (rich) => rich?.find((r) => r.href)?.href || (plain(rich).startsWith('http') ? plain(rich) : null);
+const links = [
+  p.orcid && ['ORCID', p.orcid],
+  linkOf(p.googleScholar) && ['Google Scholar', linkOf(p.googleScholar)],
+  linkOf(p.linkedin) && ['LinkedIn', linkOf(p.linkedin)],
+  linkOf(p.bluesky) && ['Bluesky', linkOf(p.bluesky)],
+].filter(Boolean);
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'Person', name: p.name,
+  url: new URL(contributorUrl(p), Astro.site).href,
+  jobTitle: plain(p.position),
+  affiliation: { '@type': 'Organization', name: plain(p.institution) },
+  image: new URL(u(p.headshot.src), Astro.site).href,
+  ...(links.length ? { sameAs: links.map((l) => l[1]) } : {}),
+}];
+---
+<Layout title={p.name} description={p.metadescription} image={p.headshot.src} type="profile" jsonLd={jsonLd}>
+  <div class="wrap">
+    <Banner title={p.name} subtitle={`${plain(p.position)}, ${plain(p.institution)}`} kicker="Scientific contributor" />
+    <div class="profile">
+      <img class="headshot" src={u(p.headshot.src)} width={p.headshot.width} height={p.headshot.height} alt={p.headshotAlt} />
+      <div class="prose">
+        <p><strong><RichText rich={p.position} /></strong>, <RichText rich={p.institution} /><br />{p.countries.join(', ')}</p>
+        {links.length > 0 && <ul class="links">{links.map(([label, href]) => <li><a href={href} target="_blank" rel="noopener">{label}</a></li>)}</ul>}
+        <Blocks blocks={p.body} />
+      </div>
+    </div>
+    <h2>Concepts by {p.name}</h2>
+    {list.length ? <ul class="grid">{list.map((c) => <li><ConceptCard concept={c} /></li>)}</ul> : <p class="empty">No concepts published yet.</p>}
+  </div>
+</Layout>

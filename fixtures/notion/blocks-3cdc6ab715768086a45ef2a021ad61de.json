@@ -1,0 +1,57 @@
+{
+ "has_more": false,
+ "results": [
+  {
+   "type": "paragraph",
+   "has_children": false,
+   "paragraph": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "As Chief Scientist, Achim provides strategic scientific advice to IFA and its members on promoting responsible plant nutrition and enhancing nutrient stewardship worldwide.",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "As Chief Scientist, Achim provides strategic scientific advice to IFA and its members on promoting responsible plant nutrition and enhancing nutrient stewardship worldwide.",
+      "href": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "paragraph",
+   "has_children": false,
+   "paragraph": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "He served as Director & CEO of Rothamsted Research in the UK (2014-2019), Deputy Director General of the International Rice Research Institute (IRRI, 2008-2014), Professor of Soil Science and Nutrient Management at the University of Nebraska-Lincoln, USA (2000-2007), and as Soil Nutrient Specialist at IRRI (1992-2000).",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "He served as Director & CEO of Rothamsted Research in the UK (2014-2019), Deputy Director General of the International Rice Research Institute (IRRI, 2008-2014), Professor of Soil Science and Nutrient Management at the University of Nebraska-Lincoln, USA (2000-2007), and as Soil Nutrient Specialist at IRRI (1992-2000).",
+      "href": null
+     }
+    ]
+   }
+  }
+ ]
+}
