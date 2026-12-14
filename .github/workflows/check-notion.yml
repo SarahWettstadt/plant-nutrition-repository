@@ -1,0 +1,16 @@
+yaml
+name: Check Notion connection
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query the three databases
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: |
+          for id in bb5fed83-eaa1-4fbf-9302-adea98b131c1 0a8f9e8e-0b51-465b-8aba-0c91338df2ec 824cbcff-4fb4-4af6-a668-2fb95cfaef81; do
+            code=$(curl -s -o /tmp/out.json -w "%{http_code}" -X POST "https://api.notion.com/v1/data_sources/$id/query" -H "Authorization: Bearer $NOTION_TOKEN" -H "Notion-Version: 2025-09-03" -H "Content-Type: application/json" -d '{"page_size":1}')
+            echo "$id -> HTTP $code"
+            [ "$code" = "200" ] || { cat /tmp/out.json; exit 1; }
+          done
