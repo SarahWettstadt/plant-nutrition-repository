@@ -31,3 +31,20 @@ With a key: `NOTION_TOKEN=... npm run build`.
   property stops the build on purpose, so the old website stays online.
 - Never change a published slug.
 - Search engines stay blocked until `INDEXING=true` is set at launch.
+- Contributor approval: concepts with Progress Published, PDF Ready or Zenodo published are
+  built even without "Approved by contributor", but stay hidden until it is ticked
+  (`noindex, nofollow`, no structured data or citation tags, no DOI line, a review note,
+  not in any list, count, map or the search index). Use `concepts` from `src/lib/site.js`
+  for anything listed or indexed, and `allConcepts` only for building pages. Hubs and
+  contributors whose concepts are all unapproved are hidden the same way (`hubs` /
+  `contributors` vs `allHubs` / `allContributors`). Any future sitemap, RSS, llms.txt or
+  plain-text copy must use the listed sets. The PDF is only built for approved concepts;
+  the build report names live-but-unapproved concepts and skipped PDFs.
+- Page body: toggles and toggle headings whose title starts with "YouTube" (any case) are
+  skipped with their contents, meeting-notes blocks are skipped with a warning, and the
+  "Transcript" toggle is shown after the FAQs.
+- The Notion `ID` property is ignored. There are no SEO keyword or SEO title properties:
+  the page title is the Concept title.
+- Tests: `fixtures/make-fixtures.mjs` writes the test data (approved and unapproved concepts,
+  a hidden hub and contributor). Run `node fixtures/make-fixtures.mjs` after changing it,
+  then `npm run build:fixture`.

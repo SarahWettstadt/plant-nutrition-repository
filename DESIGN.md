@@ -121,6 +121,11 @@ never typed in directly.
 - Case studies are listed with the scientific references.
 - Transcript: in the Notion page body as a toggle (or toggle heading) whose title starts with
   "Transcript"; shown as a collapsed toggle after the FAQ questions.
+- Under review note: while "Approved by contributor" is not ticked, a note sits above the
+  title: "This concept is currently under review and may still change." Centred box (max
+  about 34rem) in pale leaf with a light outline border, 16 px corners, small text, bold,
+  navy; dark mode uses the dark shades of the same tokens. No new colours. While the note
+  shows, the info text leaves out "and approved by [contributor]".
 - The three "more concepts" sections only appear when there is something to show.
 - White space: generous space between sections; concept title area and video narrower than
   the page and centred; one page width, centred.
