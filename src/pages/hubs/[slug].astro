@@ -5,12 +5,13 @@ import Banner from '../../components/Banner.astro';
 import Blocks from '../../components/Blocks.astro';
 import ConceptCard from '../../components/ConceptCard.astro';
 import PersonCard from '../../components/PersonCard.astro';
-import { u, hubs, hubUrl, conceptsInHub, childHubs, hubAncestors, contributorById } from '../../lib/site.js';
+import { u, allHubs, isHubHidden, hubUrl, conceptsInHub, childHubs, hubAncestors, contributorById } from '../../lib/site.js';
 
 export function getStaticPaths() {
-  return hubs.map((h) => ({ params: { slug: h.slug }, props: { h } }));
+  return allHubs.map((h) => ({ params: { slug: h.slug }, props: { h } }));
 }
 const { h } = Astro.props;
+const hidden = isHubHidden(h);
 const list = conceptsInHub(h.id);
 const children = childHubs(h.id);
 const ancestors = hubAncestors(h);
@@ -21,7 +22,7 @@ const jsonLd = [{
     .map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: new URL(x.url, Astro.site).href })),
 }];
 ---
-<Layout title={h.name} description={h.metadescription} image={list.find((c) => c.thumbnail)?.thumbnail.src} jsonLd={jsonLd}>
+<Layout title={h.name} description={h.metadescription} image={list.find((c) => c.thumbnail)?.thumbnail.src} jsonLd={hidden ? [] : jsonLd} noindex={hidden}>
   <div class="wrap">
     <Banner title={h.name} description={h.metadescription} />
     <div class="hub-top">

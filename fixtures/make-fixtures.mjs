@@ -49,6 +49,7 @@ const concept = page(CONCEPT, {
   'Approved by contributor': { type: 'checkbox', checkbox: true },
   Zenodo: empty,
   'Zenodo PDF': files(null),
+  ID: { type: 'unique_id', unique_id: { prefix: 'CI', number: 1 } },
 });
 const hub = page(HUB, {
   Hub: title('Nutrient use efficiency'),
@@ -56,6 +57,7 @@ const hub = page(HUB, {
   Metadescription: rt('Nutrient use efficiency is the that can happen to plants.'),
   Progress: status('Published'),
   'Parent Hub': rel(),
+  ID: { type: 'unique_id', unique_id: { prefix: 'HUB', number: 1 } },
 });
 const person = page(PERSON, {
   'Scientific contributor name': title('Achim Dobermann'),
@@ -71,11 +73,40 @@ const person = page(PERSON, {
   LinkedIn: rt(t('Achim Dobermann', 'https://www.linkedin.com/in/achim-dobermann-2549a36b/')),
   Bluesky: empty,
   Progress: status('Published'),
+  ID: { type: 'unique_id', unique_id: { prefix: 'SC', number: 1 } },
 });
+// Test cases for contributor approval (hand-off of 15 December 2026)
+const HUB2 = '3cdc6ab7-1576-80d0-a04b-000000000002';
+const PERSON2 = '3cdc6ab7-1576-8086-a45e-000000000002';
+const C_REVIEW = '416c6ab7-1576-8065-a251-000000000002';
+const C_PDF = '416c6ab7-1576-8065-a251-000000000003';
+const C_ZEN = '416c6ab7-1576-8065-a251-000000000004';
+const variant = (id, props) => page(id, { ...concept.properties, ...props, ID: { type: 'unique_id', unique_id: { prefix: 'CI', number: 9 } } });
+const conceptReview = variant(C_REVIEW, {
+  'Concept title': title('Under review: root uptake of phosphorus'),
+  Slug: rt('root-uptake-of-phosphorus'),
+  'Approved by contributor': { type: 'checkbox', checkbox: false },
+  Hub: rel(HUB2), 'Scientific contributor': rel(PERSON2),
+  Tags: { type: 'multi_select', multi_select: [{ name: 'Phosphorus' }] },
+});
+const conceptPdf = variant(C_PDF, {
+  'Concept title': title('PDF Ready but not approved'),
+  Slug: rt('pdf-ready-not-approved'), Progress: status('PDF Ready'),
+  'Approved by contributor': { type: 'checkbox', checkbox: false },
+});
+const conceptZen = variant(C_ZEN, {
+  'Concept title': title('Zenodo published but not approved'),
+  Slug: rt('zenodo-published-not-approved'), Progress: status('Zenodo published'),
+  Zenodo: rt('10.5281/zenodo.1234567'),
+  'Approved by contributor': { type: 'checkbox', checkbox: false },
+});
+const hub2 = page(HUB2, { ...hub.properties, Hub: title('Hub with only unapproved concepts'), slug: rt('hub-only-unapproved') });
+const person2 = page(PERSON2, { ...person.properties, 'Scientific contributor name': title('Contributor Under Review'), slug: rt('contributor-under-review'), Country: { type: 'multi_select', multi_select: [{ name: 'Kenya' }] } });
+
 const w = (f, d) => fs.writeFile(`${dir}notion/${f}`, JSON.stringify(d, null, 1));
-await w('query-bb5fed83eaa14fbf9302adea98b131c1.json', { results: [concept], has_more: false });
-await w('query-0a8f9e8e0b51465b8aba0c91338df2ec.json', { results: [hub], has_more: false });
-await w('query-824cbcff4fb44af6a6682fb95cfaef81.json', { results: [person], has_more: false });
+await w('query-bb5fed83eaa14fbf9302adea98b131c1.json', { results: [concept, conceptReview, conceptPdf, conceptZen], has_more: false });
+await w('query-0a8f9e8e0b51465b8aba0c91338df2ec.json', { results: [hub, hub2], has_more: false });
+await w('query-824cbcff4fb44af6a6682fb95cfaef81.json', { results: [person, person2], has_more: false });
 await w(`blocks-${CONCEPT.replace(/-/g, '')}.json`, { has_more: false, results: [
   para('Every growing season, farmers apply fertilizer to feed their crops. And every season, much of it never makes it into the harvest. Rice, wheat, and maize typically take up only 40–60% of the nitrogen (N), 10–20% of the phosphorus (P), and 40–80% of the potassium (K) applied as fertilizer. The rest is lost to the environment, tied up in the soil, or simply unused.'),
   para('As global food demand keeps rising, closing this gap has become one of agriculture’s most pressing challenges. This Issue Brief looks at one part of the solution: breeding crops that contain the genetic setup to potentially take up and use nutrients more efficiently.'),
@@ -89,6 +120,19 @@ await w(`blocks-${CONCEPT.replace(/-/g, '')}.json`, { has_more: false, results: 
   para('These four indicators give breeders concrete, measurable targets rather than a vague aspiration.'),
   { type: 'toggle', has_children: true, toggle: rt('Transcript'), children: [para('Hello, I am Achim Dobermann. In this video I explain how breeders find genes that help crops use nutrients more efficiently…')] },
 ] });
+const tog = (t, ...kids) => ({ type: 'toggle', has_children: true, toggle: rt(t), children: kids });
+await w(`blocks-${C_REVIEW.replace(/-/g, '')}.json`, { has_more: false, results: [
+  { type: 'heading_1', has_children: false, heading_1: rt('Article') },
+  para('Phosphorus moves slowly in soil, so roots must grow towards it.'),
+  tog('YouTube captions', para('CAPTIONS-MUST-NOT-APPEAR')),
+  tog('YouTube description', para('DESCRIPTION-MUST-NOT-APPEAR')),
+  { type: 'heading_3', has_children: true, heading_3: { ...rt('youtube notes'), is_toggleable: true }, children: [para('TOGGLE-HEADING-MUST-NOT-APPEAR')] },
+  { type: 'meeting_notes', has_children: false, meeting_notes: {} },
+  tog('Transcript', para('TRANSCRIPT-SHOULD-APPEAR')),
+] });
+for (const id of [C_PDF, C_ZEN]) await w(`blocks-${id.replace(/-/g, '')}.json`, { has_more: false, results: [para('Test body.')] });
+await w(`blocks-${HUB2.replace(/-/g, '')}.json`, { has_more: false, results: [para('Hub test body.')] });
+await w(`blocks-${PERSON2.replace(/-/g, '')}.json`, { has_more: false, results: [para('Bio test body.')] });
 await w(`blocks-${HUB.replace(/-/g, '')}.json`, { has_more: false, results: [para('Nutrient use efficiency is…')] });
 await w(`blocks-${PERSON.replace(/-/g, '')}.json`, { has_more: false, results: [
   para('As Chief Scientist, Achim provides strategic scientific advice to IFA and its members on promoting responsible plant nutrition and enhancing nutrient stewardship worldwide.'),

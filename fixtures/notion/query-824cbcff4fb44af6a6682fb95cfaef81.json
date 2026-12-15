@@ -201,6 +201,224 @@
      "status": {
       "name": "Published"
      }
+    },
+    "ID": {
+     "type": "unique_id",
+     "unique_id": {
+      "prefix": "SC",
+      "number": 1
+     }
+    }
+   }
+  },
+  {
+   "object": "page",
+   "id": "3cdc6ab7-1576-8086-a45e-000000000002",
+   "properties": {
+    "Scientific contributor name": {
+     "type": "title",
+     "title": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Contributor Under Review",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Contributor Under Review",
+       "href": null
+      }
+     ]
+    },
+    "slug": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "contributor-under-review",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "contributor-under-review",
+       "href": null
+      }
+     ]
+    },
+    "Position (w link)": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Chief Scientist",
+        "link": {
+         "url": "http://www.sprpn.org"
+        }
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Chief Scientist",
+       "href": "http://www.sprpn.org"
+      }
+     ]
+    },
+    "Institution": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "International Fertilizer Association",
+        "link": {
+         "url": "https://www.fertilizer.org/"
+        }
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "International Fertilizer Association",
+       "href": "https://www.fertilizer.org/"
+      }
+     ]
+    },
+    "Country": {
+     "type": "multi_select",
+     "multi_select": [
+      {
+       "name": "Kenya"
+      }
+     ]
+    },
+    "Metadescription": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "This is the metadescription of Achim Dobermann",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "This is the metadescription of Achim Dobermann",
+       "href": null
+      }
+     ]
+    },
+    "Head shot": {
+     "type": "files",
+     "files": [
+      {
+       "name": "headshot.png",
+       "type": "file",
+       "file": {
+        "url": "fixture://headshot.png"
+       }
+      }
+     ]
+    },
+    "Headshot Alt text": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Alt text for Achim Dobermann",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Alt text for Achim Dobermann",
+       "href": null
+      }
+     ]
+    },
+    "Orcid": {
+     "type": "url",
+     "url": "https://orcid.org/0000-0002-3510-2385"
+    },
+    "Google Scholar": {
+     "type": "rich_text",
+     "rich_text": []
+    },
+    "LinkedIn": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Achim Dobermann",
+        "link": {
+         "url": "https://www.linkedin.com/in/achim-dobermann-2549a36b/"
+        }
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Achim Dobermann",
+       "href": "https://www.linkedin.com/in/achim-dobermann-2549a36b/"
+      }
+     ]
+    },
+    "Bluesky": {
+     "type": "rich_text",
+     "rich_text": []
+    },
+    "Progress": {
+     "type": "status",
+     "status": {
+      "name": "Published"
+     }
+    },
+    "ID": {
+     "type": "unique_id",
+     "unique_id": {
+      "prefix": "SC",
+      "number": 1
+     }
     }
    }
   }

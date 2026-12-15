@@ -43,6 +43,8 @@ const report = {
   counts: {},
   skipped: [],
   warnings: [],
+  underReview: [],
+  pdfSkipped: [],
 };
 
 const id = (s) => String(s || '').replace(/-/g, '');
@@ -137,7 +139,7 @@ async function listChildren(blockId, depth = 0) {
 const REQUIRED = {
   'Concept items': ['Concept title', 'Slug', 'Progress', 'Metadescription', 'Level', 'Published',
     'Learning objectives', 'Key takeaway 1', 'Scientific reference 1', 'Hub', 'Scientific contributor',
-    'YouTube URL', 'Approved by contributor'],
+    'YouTube URL', 'Approved by contributor'], // the checkbox must exist; it controls visibility, not whether the page is built
   Hubs: ['Hub', 'slug', 'Metadescription', 'Progress'],
   'Scientific contributors': ['Scientific contributor name', 'slug', 'Position (w link)', 'Institution',
     'Country', 'Metadescription', 'Head shot', 'Headshot Alt text', 'Progress'],
@@ -253,6 +255,14 @@ async function normaliseBlocks(blocks, where) {
     // Columns: keep their content, ignore the column layout
     if (b.type === 'column_list' || b.type === 'column') {
       if (b.children?.length) out.push(...(await normaliseBlocks(b.children, where)));
+      continue;
+    }
+    // Toggles for YouTube (captions, description) are working material, never shown on the website
+    if ((b.type === 'toggle' || (b.type.startsWith('heading_') && b[b.type]?.is_toggleable)) &&
+        /^\s*youtube/i.test(plainOf(richOf(b[b.type]?.rich_text)))) continue;
+    // Meeting notes (raw transcripts) belong on the private task page, never on the website
+    if (b.type === 'meeting_notes' || b.type === 'transcription') {
+      report.warnings.push(`${where}: a meeting-notes block in the page body was left out; it belongs on the task page.`);
       continue;
     }
     // The template's heading "Article" only marks where the article starts
@@ -437,8 +447,8 @@ async function main() {
     };
     c.youtubeId = youtubeId(c.youtubeUrl);
     const rawDoi = r.text('Zenodo');
-    c.doi = progress === 'Zenodo published' ? normaliseDoi(rawDoi) : null;
-    if (progress === 'Zenodo published' && !c.doi) {
+    c.doi = progress === 'Zenodo published' && c.approved ? normaliseDoi(rawDoi) : null;
+    if (progress === 'Zenodo published' && c.approved && !c.doi) {
       report.warnings.push(`Concept "${title}": Progress is "Zenodo published" but the Zenodo field holds no valid DOI, so no DOI link is shown.`);
     }
 
@@ -452,7 +462,6 @@ async function main() {
     if (!c.learningObjectives) missing.push('Learning objectives');
     if (!c.keyTakeaways.length) missing.push('Key takeaway 1');
     if (!c.references.length) missing.push('Scientific reference 1');
-    if (!c.approved) missing.push('Approved by contributor (not ticked)');
     if (!c.youtubeId) missing.push('YouTube URL (missing or not a YouTube link)');
     const liveHubs = c.hubs.filter((h) => hubIds.has(h));
     if (!c.hubs.length) missing.push('Hub');
@@ -482,7 +491,13 @@ async function main() {
       }
       if (!c.thumbnail) report.warnings.push(`${where}: no YouTube thumbnail could be downloaded.`);
     }
-    if (progress === 'PDF Ready' || progress === 'Zenodo published') {
+    if (!c.approved) {
+      // Live but under review: built, but hidden from lists, search, structured data and crawlers
+      report.underReview.push({ title, slug: c.slug, progress });
+      if (progress === 'PDF Ready' || progress === 'Zenodo published') {
+        report.pdfSkipped.push({ title, progress });
+      }
+    } else if (progress === 'PDF Ready' || progress === 'Zenodo published') {
       report.warnings.push(`${where}: Progress is "${progress}", but the PDF export is not built yet (later build step).`);
     }
     seenSlugs.add(c.slug);
@@ -497,6 +512,7 @@ async function main() {
     concepts: concepts.length,
     hubs: hubs.length,
     contributors: contributors.length,
+    underReview: report.underReview.length,
     skipped: report.skipped.length,
     warnings: report.warnings.length,
   };
@@ -506,7 +522,8 @@ async function main() {
     OUT_JSON,
     JSON.stringify({ generatedAt: report.finishedAt, concepts, hubs, contributors }, null, 1)
   );
-  await fs.writeFile(REPORT_JSON, JSON.stringify(report, null, 2));
+  const { underReview, pdfSkipped, ...publicReport } = report;
+  await fs.writeFile(REPORT_JSON, JSON.stringify(publicReport, null, 2));
   await writeSummary();
 }
 
@@ -514,9 +531,20 @@ async function writeSummary() {
   const lines = [
     '## Build report',
     '',
-    `Published: ${report.counts.concepts} concepts, ${report.counts.hubs} hubs, ${report.counts.contributors} contributors.`,
+    `Published: ${report.counts.concepts} concepts (${report.counts.underReview} under review), ${report.counts.hubs} hubs, ${report.counts.contributors} contributors.`,
     '',
   ];
+  if (report.underReview.length) {
+    lines.push('### Live but under review (not approved by the contributor yet)', '');
+    lines.push('Reachable only by their address, hidden from lists, search and search engines.', '');
+    for (const c of report.underReview) lines.push(`- **${c.title}**: /concepts/${c.slug}/ (Progress: ${c.progress})`);
+    lines.push('');
+  }
+  if (report.pdfSkipped.length) {
+    lines.push('### PDF not built: Progress set, but not approved by the contributor', '');
+    for (const c of report.pdfSkipped) lines.push(`- **${c.title}** (Progress: ${c.progress}). Tick "Approved by contributor" first.`);
+    lines.push('');
+  }
   if (report.skipped.length) {
     lines.push('### Left out (fix in Notion, then rebuild)', '');
     for (const s of report.skipped) lines.push(`- **${s.kind} "${s.title}"**: missing or invalid: ${s.reasons.join('; ')}`);

@@ -6,14 +6,15 @@ import RichText from '../../components/RichText.astro';
 import Video from '../../components/Video.astro';
 import ConceptCard from '../../components/ConceptCard.astro';
 import {
-  SITE_NAME, FORMS, u, concepts, hubById, contributorById, hubUrl, contributorUrl, conceptUrl,
+  SITE_NAME, FORMS, u, concepts, allConcepts, isUnderReview, hubById, contributorById, hubUrl, contributorUrl, conceptUrl,
   formatDate, plain, conceptsBy, conceptsInHub, splitTranscript,
 } from '../../lib/site.js';
 
 export function getStaticPaths() {
-  return concepts.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+  return allConcepts.map((c) => ({ params: { slug: c.slug }, props: { c } }));
 }
 const { c } = Astro.props;
+const review = isUnderReview(c);
 const person = contributorById[c.contributor];
 const hubList = c.hubs.map((id) => hubById[id]).filter(Boolean);
 const primaryHub = hubList[0];
@@ -79,17 +80,18 @@ if (c.faqs.length) {
   });
 }
 ---
-<Layout title={c.title} description={c.metadescription} image={c.thumbnail?.src} type="article" jsonLd={jsonLd}>
-  <Fragment slot="head">
+<Layout title={c.title} description={c.metadescription} image={c.thumbnail?.src} type="article" jsonLd={review ? [] : jsonLd} noindex={review}>
+  {!review && <Fragment slot="head">
     <meta name="citation_title" content={c.title} />
     <meta name="citation_author" content={person.name} />
     <meta name="citation_publication_date" content={c.published?.replace(/-/g, '/')} />
     <meta name="citation_publisher" content={SITE_NAME} />
     <meta name="citation_language" content="en" />
     {c.doi && <meta name="citation_doi" content={c.doi} />}
-  </Fragment>
+  </Fragment>}
   <div class="wrap">
     <header class="concept-head">
+      {review && <p class="review-note" role="note">This concept is currently under review and may still change.</p>}
       <h1>{c.title}</h1>
       <p class="lead">{c.metadescription}</p>
       <div class="outline-box">
@@ -117,7 +119,7 @@ if (c.faqs.length) {
         </ul>
         <p class="info-lines">
           Video by <a href={contributorUrl(person)}>{person.name}</a><br />
-          Text drafted from the transcript with AI assistance, edited by Sarah Wettstadt and approved by {person.name}<br />
+          Text drafted from the transcript with AI assistance, edited by Sarah Wettstadt{!review && <> and approved by {person.name}</>}<br />
           {hubList.length > 1 ? 'Hubs' : 'Hub'}: {hubList.map((h, i) => <>{i > 0 && ', '}<a href={hubUrl(h)}>{h.name}</a></>)}<br />
           Level: {c.level}<br />
           Published on: {formatDate(c.published)}

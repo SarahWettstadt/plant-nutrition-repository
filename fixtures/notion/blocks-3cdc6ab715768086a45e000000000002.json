@@ -1,0 +1,31 @@
+{
+ "has_more": false,
+ "results": [
+  {
+   "type": "paragraph",
+   "has_children": false,
+   "paragraph": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "Bio test body.",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "Bio test body.",
+      "href": null
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -13,8 +13,9 @@ interface Props {
   image?: string | null;
   type?: string;
   jsonLd?: object[];
+  noindex?: boolean;
 }
-const { title, description, image, type = 'website', jsonLd = [] } = Astro.props;
+const { title, description, image, type = 'website', jsonLd = [], noindex = false } = Astro.props;
 const fullTitle = title === SITE_NAME ? SITE_NAME : `${title} | ${SITE_NAME}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = abs(image || 'brand/home-heading.webp', Astro.site);
@@ -35,7 +36,7 @@ const nav = [
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {!INDEXING && <meta name="robots" content="noindex, nofollow" />}
+    {(!INDEXING || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/png" sizes="32x32" href={u('brand/favicon-32.png')} />
     <link rel="apple-touch-icon" href={u('brand/apple-touch-icon.png')} />
     <meta name="theme-color" content="#daede4" />

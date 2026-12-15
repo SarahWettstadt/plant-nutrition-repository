@@ -183,6 +183,8 @@ p, ul, ol { margin: 0 0 1em; }
 /* Concept page (SOP section 5) */
 .concept-head { text-align: center; max-width: 42rem; margin: 3rem auto 3rem; }
 .concept-head h1 { margin: 0 0 0.9rem; }
+/* Note on concepts not yet approved by their contributor (SOP section 5): existing outlined box style */
+.review-note { border: 2px solid var(--outline); border-radius: var(--radius); background: var(--leaf-tint); color: var(--navy); font-size: var(--fs-small); font-weight: 700; padding: 0.6rem 1rem; margin: 0 auto 1.5rem; max-width: 34rem; }
 .lead { font-size: var(--fs-lead); line-height: 1.5; margin: 0 0 1.5rem; }
 .concept-head .outline-box { text-align: left; }
 .video-wrap { max-width: 46rem; margin: 0 auto var(--gap-section); }

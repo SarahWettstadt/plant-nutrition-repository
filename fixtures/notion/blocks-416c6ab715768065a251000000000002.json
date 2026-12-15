@@ -1,0 +1,279 @@
+{
+ "has_more": false,
+ "results": [
+  {
+   "type": "heading_1",
+   "has_children": false,
+   "heading_1": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "Article",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "Article",
+      "href": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "paragraph",
+   "has_children": false,
+   "paragraph": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "Phosphorus moves slowly in soil, so roots must grow towards it.",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "Phosphorus moves slowly in soil, so roots must grow towards it.",
+      "href": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "toggle",
+   "has_children": true,
+   "toggle": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "YouTube captions",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "YouTube captions",
+      "href": null
+     }
+    ]
+   },
+   "children": [
+    {
+     "type": "paragraph",
+     "has_children": false,
+     "paragraph": {
+      "type": "rich_text",
+      "rich_text": [
+       {
+        "type": "text",
+        "text": {
+         "content": "CAPTIONS-MUST-NOT-APPEAR",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "CAPTIONS-MUST-NOT-APPEAR",
+        "href": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "toggle",
+   "has_children": true,
+   "toggle": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "YouTube description",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "YouTube description",
+      "href": null
+     }
+    ]
+   },
+   "children": [
+    {
+     "type": "paragraph",
+     "has_children": false,
+     "paragraph": {
+      "type": "rich_text",
+      "rich_text": [
+       {
+        "type": "text",
+        "text": {
+         "content": "DESCRIPTION-MUST-NOT-APPEAR",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "DESCRIPTION-MUST-NOT-APPEAR",
+        "href": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "heading_3",
+   "has_children": true,
+   "heading_3": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "youtube notes",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "youtube notes",
+      "href": null
+     }
+    ],
+    "is_toggleable": true
+   },
+   "children": [
+    {
+     "type": "paragraph",
+     "has_children": false,
+     "paragraph": {
+      "type": "rich_text",
+      "rich_text": [
+       {
+        "type": "text",
+        "text": {
+         "content": "TOGGLE-HEADING-MUST-NOT-APPEAR",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "TOGGLE-HEADING-MUST-NOT-APPEAR",
+        "href": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "meeting_notes",
+   "has_children": false,
+   "meeting_notes": {}
+  },
+  {
+   "type": "toggle",
+   "has_children": true,
+   "toggle": {
+    "type": "rich_text",
+    "rich_text": [
+     {
+      "type": "text",
+      "text": {
+       "content": "Transcript",
+       "link": null
+      },
+      "annotations": {
+       "bold": false,
+       "italic": false,
+       "strikethrough": false,
+       "underline": false,
+       "code": false,
+       "color": "default"
+      },
+      "plain_text": "Transcript",
+      "href": null
+     }
+    ]
+   },
+   "children": [
+    {
+     "type": "paragraph",
+     "has_children": false,
+     "paragraph": {
+      "type": "rich_text",
+      "rich_text": [
+       {
+        "type": "text",
+        "text": {
+         "content": "TRANSCRIPT-SHOULD-APPEAR",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "TRANSCRIPT-SHOULD-APPEAR",
+        "href": null
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
