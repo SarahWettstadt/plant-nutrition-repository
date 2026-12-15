@@ -20,7 +20,7 @@ const jsonLd = [{
     .map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: new URL(x.url, Astro.site).href })),
 }];
 ---
-<Layout title={h.name} description={h.metadescription} jsonLd={jsonLd}>
+<Layout title={h.name} description={h.metadescription} image={list.find((c) => c.thumbnail)?.thumbnail.src} jsonLd={jsonLd}>
   <div class="wrap">
     <Banner title={h.name} description={h.metadescription} />
     <div class="hub-top">
@@ -40,7 +40,7 @@ const jsonLd = [{
     <div class="hub-main">
       <section>
         <h2>All concepts in {h.name}</h2>
-        {list.length ? <ul class="grid cols-4">{list.map((c) => <li><ConceptCard concept={c} /></li>)}</ul> : <p class="empty">No concepts published in this hub yet.</p>}
+        {list.length ? <ul class="grid cols-3">{list.map((c) => <li><ConceptCard concept={c} /></li>)}</ul> : <p class="empty">No concepts published in this hub yet.</p>}
       </section>
       {people.length > 0 && (
         <section>

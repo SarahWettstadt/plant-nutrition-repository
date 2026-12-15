@@ -4,6 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import ConceptCard from '../components/ConceptCard.astro';
 import HubCard from '../components/HubCard.astro';
 import PersonCard from '../components/PersonCard.astro';
+import WorldMap from '../components/WorldMap.astro';
 import { SITE_NAME, TAGLINE, u, concepts, hubs, contributors } from '../lib/site.js';
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'Organization', name: SITE_NAME,
@@ -34,6 +35,13 @@ const jsonLd = [{
       <div class="section-head"><h2>Get to know our scientific contributors</h2><a href={u('contributors/')}>See all contributors</a></div>
       <ul class="grid cols-4">{contributors.slice(0, 4).map((p) => <li><PersonCard person={p} /></li>)}</ul>
     </section>
+
+    {contributors.length > 0 && (
+      <section class="block">
+        <h2>Where our scientific contributors come from</h2>
+        <WorldMap people={contributors} label="World map: countries of our scientific contributors, shaded by number of contributors" />
+      </section>
+    )}
 
     <section class="cta">
       <h2>Are you a plant nutrition scientist motivated to share your expertise?</h2>

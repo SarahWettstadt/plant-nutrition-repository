@@ -5,6 +5,7 @@ import Banner from '../../components/Banner.astro';
 import Blocks from '../../components/Blocks.astro';
 import RichText from '../../components/RichText.astro';
 import ConceptCard from '../../components/ConceptCard.astro';
+import WorldMap from '../../components/WorldMap.astro';
 import { u, contributors, conceptsBy, contributorUrl, hubUrl, hubsOfPerson, plain } from '../../lib/site.js';
 
 export function getStaticPaths() {
@@ -26,7 +27,7 @@ const jsonLd = [{
   sameAs: [p.orcid, scholar, linkedin, bluesky].filter(Boolean),
 }];
 ---
-<Layout title={p.name} description={p.metadescription} image={p.headshot.src} type="profile" jsonLd={jsonLd}>
+<Layout title={p.name} description={p.metadescription} image={list.find((c) => c.thumbnail)?.thumbnail.src || p.headshot.src} type="profile" jsonLd={jsonLd}>
   <div class="wrap">
     <div class="profile-head">
       <Banner title={p.name} description={p.metadescription} expertise={expertise} withPhoto />
@@ -35,15 +36,19 @@ const jsonLd = [{
     <div class="profile">
       <div class="outline-box prose"><Blocks blocks={p.body} /></div>
       <ul class="facts">
-        <li><RichText rich={p.position} /></li>
-        <li><RichText rich={p.institution} /></li>
-        {p.orcid && <li>ORCID: <a href={p.orcid} target="_blank" rel="noopener">{p.orcid.replace('https://orcid.org/', '')}</a></li>}
-        {scholar && <li><a href={scholar} target="_blank" rel="noopener">Google Scholar</a></li>}
-        {linkedin && <li><a href={linkedin} target="_blank" rel="noopener">LinkedIn</a></li>}
-        {bluesky && <li><a href={bluesky} target="_blank" rel="noopener">Bluesky</a></li>}
-        {expertise.length > 0 && <li>Field of expertise: {expertise.map((h, i) => <>{i > 0 && ', '}<a href={hubUrl(h)}>{h.name}</a></>)}</li>}
+        <li><b>Position:</b> <RichText rich={p.position} /></li>
+        <li><b>Institution:</b> <RichText rich={p.institution} /></li>
+        {p.orcid && <li><b>ORCID:</b> <a href={p.orcid} target="_blank" rel="noopener">{p.orcid.replace('https://orcid.org/', '')}</a></li>}
+        {scholar && <li><b>Google Scholar:</b> <a href={scholar} target="_blank" rel="noopener">Profile</a></li>}
+        {linkedin && <li><b>LinkedIn:</b> <a href={linkedin} target="_blank" rel="noopener">{plain(p.linkedin)}</a></li>}
+        {bluesky && <li><b>Bluesky:</b> <a href={bluesky} target="_blank" rel="noopener">{plain(p.bluesky)}</a></li>}
+        {expertise.length > 0 && <li><b>Field of expertise:</b> {expertise.map((h, i) => <>{i > 0 && ', '}<a href={hubUrl(h)}>{h.name}</a></>)}</li>}
       </ul>
     </div>
+    <section class="map-section">
+      <h2>See where {p.name} is based:</h2>
+      <WorldMap people={[p]} highlight={p.countries} list={false} label={`World map showing ${p.countries.join(' and ')}, where ${p.name} is based`} />
+    </section>
     <section class="block">
       <h2>Concepts led by {p.name}</h2>
       {list.length ? <ul class="grid cols-6">{list.map((c) => <li><ConceptCard concept={c} /></li>)}</ul> : <p class="empty">No concepts published yet.</p>}

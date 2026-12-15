@@ -1,0 +1,65 @@
+---
+// World map of contributors' countries, drawn when the site is built (no map service,
+// no outside requests). Countries are shaded by number of contributors; each shaded
+// country links to its entry in the list below the map (SOP section 5).
+import { geoEqualEarth, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import world from 'world-atlas/countries-110m.json';
+import { contributorUrl } from '../lib/site.js';
+
+interface Props { people: any[]; label: string; list?: boolean; highlight?: string[] }
+const { people, label, list = true, highlight } = Astro.props;
+
+// Notion country names that differ from the map data
+const ALIAS: Record<string, string> = { 'Türkiye': 'Turkey', 'United States': 'United States of America' };
+const mapName = (n: string) => ALIAS[n] || n;
+
+const byCountry = new Map<string, any[]>();
+for (const p of people) for (const c of p.countries) {
+  if (!byCountry.has(c)) byCountry.set(c, []);
+  byCountry.get(c)!.push(p);
+}
+const countByMapName = new Map([...byCountry].map(([c, ps]) => [mapName(c), { name: c, n: ps.length }]));
+const highlightSet = highlight ? new Set(highlight.map(mapName)) : null;
+
+const W = 960, H = 470;
+const land = feature(world as any, (world as any).objects.countries) as any;
+land.features = land.features.filter((f: any) => f.properties.name !== 'Antarctica');
+const projection = geoEqualEarth().fitSize([W, H], land);
+const path = geoPath(projection);
+const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-');
+const shade = (n: number) => (n >= 4 ? 'c3' : n >= 2 ? 'c2' : 'c1');
+const countries = land.features.map((f: any) => {
+  const hit = countByMapName.get(f.properties.name);
+  const on = highlightSet ? highlightSet.has(f.properties.name) : !!hit;
+  return {
+    d: path(f),
+    cls: on ? (highlightSet ? 'c3' : shade(hit!.n)) : '',
+    title: hit ? `${hit.name}: ${hit.n} contributor${hit.n === 1 ? '' : 's'}` : f.properties.name,
+    link: on && list && hit ? `#country-${slug(hit.name)}` : null,
+  };
+});
+const sorted = [...byCountry].sort((a, b) => a[0].localeCompare(b[0]));
+---
+<figure class="world-map" aria-label={label}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="map-title">
+    <title id="map-title">{label}</title>
+    {countries.map((c) => c.link
+      ? <a href={c.link}><path d={c.d} class={c.cls}><title>{c.title}</title></path></a>
+      : <path d={c.d} class={c.cls}>{c.cls && <title>{c.title}</title>}</path>)}
+  </svg>
+  {!highlightSet && (
+    <ul class="map-legend" aria-label="Legend">
+      <li><span style="background:var(--map-1)"></span>1 contributor</li>
+      <li><span style="background:var(--map-2)"></span>2 to 3 contributors</li>
+      <li><span style="background:var(--map-3)"></span>4 or more contributors</li>
+    </ul>
+  )}
+</figure>
+{list && sorted.length > 0 && (
+  <ul class="map-list">
+    {sorted.map(([country, ps]) => (
+      <li id={`country-${slug(country)}`}><b>{country}:</b> {ps.map((p, i) => <>{i > 0 && ', '}<a href={contributorUrl(p)}>{p.name}</a></>)}</li>
+    ))}
+  </ul>
+)}

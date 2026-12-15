@@ -10,6 +10,9 @@ skills Apple Design and Hallmark. Everything not mentioned here follows those sk
 
 When two sources disagree, the higher one wins:
 
+The Canva layouts are wireframes: they decide what goes where and the wording. Colours,
+fonts and sizes come from this SOP.
+
 1. Page layouts: the Canva design "Page layouts v2" (13 pages: home, concept, hub, all hubs,
    scientific contributor, all contributors, all concepts, contribute, contact, search
    results, page not found): https://canva.link/aaujvlzxeup9bad
@@ -70,8 +73,24 @@ never typed in directly.
   "Content licence: CC BY 4.0 · © 2026 Sarah Wettstadt".
 - Banners (hub and contributor pages): drawn by the site; a mint box without an outline;
   name in Cinzel Decorative; metadescription; on contributor pages "Field of expertise"
-  with the hub names. No links in the banner. The round headshot overlaps the right edge of
-  the contributor banner (below it on phones).
+  with the hub names. No links in the banner. On contributor pages the round headshot is
+  larger than the banner: it overlaps its right edge and extends into the white space below
+  (centred below the banner on phones).
+- Hub page: breadcrumb (with parent and child hubs) left, description box right; then
+  "All concepts in [hub]" (three cards per row) and "Scientific contributors in [hub]"
+  (two per row) on the right.
+- Contributor page: bio in a box left; right, under the headshot, a list without bullets with
+  labels "Position:" (links to their professional website), "Institution:", "ORCID:",
+  "Google Scholar:", "LinkedIn:", "Bluesky:", "Field of expertise:"; empty lines left out.
+  Then "See where [name] is based:" with the world map (their country shaded), then
+  "Concepts led by [name]" (six per row).
+- Home page: welcome title, intro, "About the repository"; latest concepts (four); hubs (up
+  to eight); contributors (four); "Where our scientific contributors come from" with the
+  world map (countries shaded by number of contributors: 1, 2 to 3, 4 or more; each shaded
+  country links to a list of its contributors below the map); the "Contribute a concept"
+  box, whose button leads to the Contribute page.
+- World map: drawn when the site is built from open map data, no map service. Notion
+  country names must match the map (Türkiye and United States are translated).
 - Cards: concept (thumbnail 16:9 and title; hub and level on "Explore all concepts"), hub
   (name, one-line description, number of concepts), contributor (round headshot, name,
   position and institution; hubs on the all-contributors page). Rounded 16 px, pale card
@@ -84,10 +103,15 @@ never typed in directly.
   videos by [contributor]"; "Explore more concepts in [hub]"; "Learn more about [tags]";
   feedback (no box): heading, "Tell us what you would like to know, or what was unclear.",
   button "Give feedback", note "Clicking this button will open a Notion form in a new tab".
-- Info text: "Video by [contributor]. Text drafted from the transcript with AI assistance,
-  edited by Sarah Wettstadt and approved by [contributor]." Then "Hub: … · Level: …",
-  "Published on: …", "Reviewed on: … · Version …" and, once published on Zenodo,
-  "Cite this concept: [DOI link]".
+- Info text, each item on its own line, no middle dots: "Video by [contributor]", "Text drafted
+  from the transcript with AI assistance, edited by Sarah Wettstadt and approved by
+  [contributor]", "Hub: …", "Level: …", "Published on: …", "Reviewed on: …", "Version …" and,
+  once published on Zenodo, "Cite this concept: [DOI link]".
+- Page body in Notion: only the article and the transcript toggle. A heading "Article" from
+  the template is not shown; content inside Notion columns is shown without the columns.
+- Share previews (LinkedIn, WhatsApp…): the YouTube thumbnail; on hub and contributor pages
+  the thumbnail of their latest concept.
+- Case studies are listed with the scientific references.
 - Transcript: in the Notion page body as a toggle (or toggle heading) whose title starts with
   "Transcript"; shown as a collapsed toggle after the FAQ questions.
 - The three "more concepts" sections only appear when there is something to show.
@@ -125,6 +149,10 @@ never typed in directly.
 - Alt text on every image (empty for decorative ones); logical heading order; text can be
   enlarged to 200 %.
 
+Dark mode follows the visitor's device setting. Page background `#0f1d2b`, text `#e4efe9`
+(14.5:1), links and buttons `#8fd07a` (9.3:1; dark text on buttons), cards `#172a3b`.
+Header, footer and banners keep their mint background and navy text in both modes.
+
 ## 8. Privacy and speed
 
 No cookies. Nothing loads from other websites when a page opens: fonts and images are
@@ -150,7 +178,7 @@ Hallmark is used only in audit mode (its rules and its checker), never its theme
 | Hallmark rule | On this website |
 | --- | --- |
 | Theme, layout and hero from its library | Not used; Canva and this SOP decide |
-| 63: no middle-dot joined text | Kept in footer, "Hub · Level" and the concept info line |
+| 63: no middle-dot joined text | Kept in the footer and "Hub · Level" on concept cards |
 | 58, 44c, 79: hero and words-per-screen rules | Not applied; Canva sets the page structure |
 | 77: number of sections | Not applied (test pages have one entry) |
 | Placeholder photos | Not used |
@@ -179,5 +207,5 @@ hand only after a major update, never automatically.
 
 ## 13. Writing on the website
 
-British English everywhere; no Oxford comma; labels and buttons in sentence case; the site
+British English everywhere (pages declare `en-GB`); no Oxford comma; labels and buttons in sentence case; the site
 name is always "The Plant Nutrition Repository".

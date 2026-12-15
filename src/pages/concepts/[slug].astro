@@ -115,12 +115,15 @@ if (c.faqs.length) {
           <li><a class="button small" href={share.bluesky} target="_blank" rel="noopener">Bluesky</a></li>
           <li><a class="button small" href={share.email}>Email</a></li>
         </ul>
-        <p>Video by <a href={contributorUrl(person)}>{person.name}</a>. Text drafted from the transcript with AI assistance, edited by Sarah Wettstadt and approved by {person.name}.</p>
-        <p>{hubList.length > 1 ? 'Hubs' : 'Hub'}: {hubList.map((h, i) => <>{i > 0 && ', '}<a href={hubUrl(h)}>{h.name}</a></>)} · Level: {c.level}</p>
-        <p>Published on: {formatDate(c.published)}</p>
-        {(c.reviewedOn || c.version) && (
-          <p>{c.reviewedOn && <>Reviewed on: {formatDate(c.reviewedOn)}</>}{c.reviewedOn && c.version && ' · '}{c.version && <>Version {c.version}</>}</p>
-        )}
+        <p class="info-lines">
+          Video by <a href={contributorUrl(person)}>{person.name}</a><br />
+          Text drafted from the transcript with AI assistance, edited by Sarah Wettstadt and approved by {person.name}<br />
+          {hubList.length > 1 ? 'Hubs' : 'Hub'}: {hubList.map((h, i) => <>{i > 0 && ', '}<a href={hubUrl(h)}>{h.name}</a></>)}<br />
+          Level: {c.level}<br />
+          Published on: {formatDate(c.published)}
+          {c.reviewedOn && <><br />Reviewed on: {formatDate(c.reviewedOn)}</>}
+          {c.version && <><br />Version {c.version}</>}
+        </p>
         {doiUrl && <p>Cite this concept: <a href={doiUrl}>https://doi.org/{c.doi}</a></p>}
         <h2 style="margin-top:2rem">Learn more about {c.title}</h2>
         <ol class="references">{c.references.map((r) => <li><RichText rich={r} /></li>)}</ol>

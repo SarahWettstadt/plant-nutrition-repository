@@ -13,6 +13,9 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import sharp from 'sharp';
+import { createRequire } from 'node:module';
+const MAP_NAMES = new Set(createRequire(import.meta.url)('world-atlas/countries-110m.json').objects.countries.geometries.map((g) => g.properties.name));
+const MAP_ALIAS = { 'Türkiye': 'Turkey', 'United States': 'United States of America' };
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT_JSON = path.join(ROOT, 'src/data/content.json');
@@ -246,6 +249,13 @@ const SUPPORTED = new Set([
 async function normaliseBlocks(blocks, where) {
   const out = [];
   for (const b of blocks) {
+    // Columns: keep their content, ignore the column layout
+    if (b.type === 'column_list' || b.type === 'column') {
+      if (b.children?.length) out.push(...(await normaliseBlocks(b.children, where)));
+      continue;
+    }
+    // The template's heading "Article" only marks where the article starts
+    if (b.type.startsWith('heading_') && /^\s*article\s*$/i.test(plainOf(richOf(b[b.type]?.rich_text)))) continue;
     if (!SUPPORTED.has(b.type)) {
       report.warnings.push(`${where}: a "${b.type}" block in the page body is not shown on the website yet.`);
       continue;
@@ -378,6 +388,9 @@ async function main() {
     if (!headshotFile) missing.push('Head shot');
     if (!c.headshotAlt) missing.push('Headshot Alt text');
     if (r.url('Orcid') && !c.orcid) report.warnings.push(`Contributor "${name}": ORCID "${r.url('Orcid')}" is not a valid ORCID iD and is not shown.`);
+    for (const country of c.countries) {
+      if (!MAP_NAMES.has(MAP_ALIAS[country] || country)) report.warnings.push(`Contributor "${name}": the country "${country}" is not on the world map (check the spelling or tell Claude to add it).`);
+    }
     if (missing.length) { skip('Contributor', name, c.id, missing); continue; }
     c.headshot = await trySaveImage(headshotFile.url, `Contributor "${name}"`, { maxWidth: 800 });
     c.body = await normaliseBlocks(await listChildren(page.id), `Contributor "${name}"`);
