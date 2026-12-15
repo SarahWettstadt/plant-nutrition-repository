@@ -60,21 +60,12 @@ const nav = [
         </a>
         <nav class="nav-main" aria-label="Main">
           <ul>
-            {nav.slice(0, 3).map(([href, label]) => (
+            {nav.map(([href, label]) => (
               <li><a href={u(href)} aria-current={path.startsWith(u(href)) ? 'page' : undefined}>{label}</a></li>
             ))}
           </ul>
         </nav>
-        <div class="nav-more">
-          <nav aria-label="About the repository">
-            <ul>
-              {nav.slice(3).map(([href, label]) => (
-                <li><a href={u(href)} aria-current={path.startsWith(u(href)) ? 'page' : undefined}>{label}</a></li>
-              ))}
-            </ul>
-          </nav>
-          <SearchForm id="header-q" />
-        </div>
+        <div class="header-search"><SearchForm id="header-q" /></div>
       </div>
     </header>
     <main id="main">

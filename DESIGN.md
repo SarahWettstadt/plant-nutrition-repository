@@ -67,7 +67,7 @@ never typed in directly.
 - Header: mint bar attached to the top edge, rounded bottom corners, stays visible while
   scrolling and is slightly see-through (solid with reduced transparency). Logo mark left;
   Concepts, Hubs, Contributors, About, Contact and a search field right. On phones two lines:
-  logo with Concepts, Hubs, Contributors; below About, Contact and the search field.
+  logo and search field; below all five links on one line.
 - Footer: mint bar attached to the bottom edge, rounded top corners, as in Canva: logo left;
   right-aligned "The Plant Nutrition Repository is a project by Dr. Sarah Wettstadt",
   About · Contact · Contribute, Legal notice · AI Policy & Privacy, YouTube,
@@ -128,8 +128,8 @@ never typed in directly.
   green, white bold text, fully rounded, at least 44 px high; navy on hover; slight press
   effect. Links in text forest green and underlined.
 - Home section headings: title left, "See all…" right on the same line; on phones the title,
-  then the cards, then "See all…" right-aligned below. Headings wrap into even lines (no single
-  word on the last line).
+  then the cards, then "See all…" right-aligned below. Headings that need two lines fill the first
+  line and never leave a single word on the last line.
 - Phones and tablets: phone up to 760 px, tablet up to 1024 px. Every page works at 390, 768
   and 1280 px without sideways scrolling. Below 1024 px: concept page in one centred column
   (about 44rem) with the explainer without its box; contributor page in one centred column
