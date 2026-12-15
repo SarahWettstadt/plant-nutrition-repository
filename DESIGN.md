@@ -51,7 +51,7 @@ never typed in directly.
 | Banner name | Cinzel Decorative, bold | 44 px | 28 px | 1.2 |
 | Page title | Lato, regular | 40 px | 30 px | 1.2 |
 | Section heading ("Key takeaways:", "Explore more concepts in…") | Lato, bold | 26 px | 22 px | 1.3 |
-| Card title, small heading | Lato, bold | 20 px | 19 px | 1.3 |
+| Card title, small heading | Lato, bold | 20 px | 19 px | 1.2 |
 | Metadescription under the title | Lato, regular | 19 px | 18 px | 1.5 |
 | Body text, lists, explainer, card details | Lato, regular | 17 px | 17 px | 1.65 |
 | Buttons, navigation, search field | Lato | 16 px | 16 px | 1.2 |
@@ -74,21 +74,24 @@ never typed in directly.
 - Banners (hub and contributor pages): drawn by the site; a mint box without an outline;
   name in Cinzel Decorative; metadescription; on contributor pages "Field of expertise"
   with the hub names. No links in the banner. On contributor pages the round headshot is
-  larger than the banner: it overlaps its right edge and extends into the white space below
-  (centred below the banner on phones).
-- Hub page: breadcrumb (with parent and child hubs) left, description box right; then
-  "All concepts in [hub]" (three cards per row) and "Scientific contributors in [hub]"
-  (two per row) on the right.
-- Contributor page: bio in a box left; right, under the headshot, a list without bullets with
+  larger than the banner: its top quarter overlaps the bottom right of the banner, the rest
+  extends into the white space below (centred below the banner on phones).
+- Hub page: a narrow breadcrumb column (with parent and child hubs) left and a wide
+  description box right (about 1 : 2); then "All concepts in [hub]" (three cards per row) and
+  a wide column "Scientific contributors in [hub]" (about 24rem, two per row) on the right.
+- Contributor page: bio in a box left; right (about 22rem wide), under the headshot, a list without bullets with
   labels "Position:" (links to their professional website), "Institution:", "ORCID:",
   "Google Scholar:", "LinkedIn:", "Bluesky:", "Field of expertise:"; empty lines left out.
   Then "See where [name] is based:" with the world map (their country shaded), then
   "Concepts led by [name]" (six per row).
 - Home page: welcome title, intro, "About the repository"; latest concepts (four); hubs (up
   to eight); contributors (four); "Where our scientific contributors come from" with the
-  world map (countries shaded by number of contributors: 1, 2 to 3, 4 or more; each shaded
-  country links to a list of its contributors below the map); the "Contribute a concept"
-  box, whose button leads to the Contribute page.
+  world map; the "Contribute a concept" box, whose button leads to the Contribute page.
+- World map: sea pale leaf, land white, borders navy (light borders in dark mode). Countries
+  shaded by number of contributors: 1 leaf green, 2 to 3 forest green, 4 or more navy, with a
+  legend. Hovering over or tabbing to a shaded country shows a label "Country: names";
+  clicking or tapping it shows that country's contributors (with links) below the map.
+  Without JavaScript the full list is shown.
 - World map: drawn when the site is built from open map data, no map service. Notion
   country names must match the map (Türkiye and United States are translated).
 - Cards: concept (thumbnail 16:9 and title; hub and level on "Explore all concepts"), hub
@@ -97,7 +100,7 @@ never typed in directly.
   background, no shadows, never a card inside a card.
 - Concept page order: title; metadescription as plain text; box "Learning objectives:";
   video; two columns (left: box "Key takeaways:", explainer in a box; right: share buttons,
-  info text, "Learn more about [title]" with references); visual with caption;
+  info text, "Learn more about [title]" with references as an unnumbered list); visual with caption;
   "Frequently asked questions:" with each FAQ and the transcript as toggles; "[title] was
   led, evaluated and reviewed by [contributor], an expert in [hub]" next to "Watch more
   videos by [contributor]"; "Explore more concepts in [hub]"; "Learn more about [tags]";

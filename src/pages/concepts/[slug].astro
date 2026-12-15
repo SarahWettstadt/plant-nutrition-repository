@@ -126,7 +126,7 @@ if (c.faqs.length) {
         </p>
         {doiUrl && <p>Cite this concept: <a href={doiUrl}>https://doi.org/{c.doi}</a></p>}
         <h2 style="margin-top:2rem">Learn more about {c.title}</h2>
-        <ol class="references">{c.references.map((r) => <li><RichText rich={r} /></li>)}</ol>
+        <ul class="references">{c.references.map((r) => <li><RichText rich={r} /></li>)}</ul>
       </aside>
     </div>
 

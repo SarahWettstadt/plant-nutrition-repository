@@ -37,15 +37,18 @@ const countries = land.features.map((f: any) => {
     cls: on ? (highlightSet ? 'c3' : shade(hit!.n)) : '',
     title: hit ? `${hit.name}: ${hit.n} contributor${hit.n === 1 ? '' : 's'}` : f.properties.name,
     link: on && list && hit ? `#country-${slug(hit.name)}` : null,
+    country: hit?.name || null,
+    names: hit ? byCountry.get(hit.name)!.map((p) => p.name).join(', ') : '',
   };
 });
 const sorted = [...byCountry].sort((a, b) => a[0].localeCompare(b[0]));
 ---
-<figure class="world-map" aria-label={label}>
+<figure class="world-map" aria-label={label} data-world-map>
+  <div class="map-tip" role="status" aria-live="polite" hidden></div>
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="map-title">
     <title id="map-title">{label}</title>
     {countries.map((c) => c.link
-      ? <a href={c.link}><path d={c.d} class={c.cls}><title>{c.title}</title></path></a>
+      ? <a href={c.link} data-country={c.country} data-names={c.names} aria-label={`${c.country}: ${c.names}`}><path d={c.d} class={c.cls} /></a>
       : <path d={c.d} class={c.cls}>{c.cls && <title>{c.title}</title>}</path>)}
   </svg>
   {!highlightSet && (
@@ -57,9 +60,42 @@ const sorted = [...byCountry].sort((a, b) => a[0].localeCompare(b[0]));
   )}
 </figure>
 {list && sorted.length > 0 && (
-  <ul class="map-list">
+  <ul class="map-list" data-map-list>
     {sorted.map(([country, ps]) => (
       <li id={`country-${slug(country)}`}><b>{country}:</b> {ps.map((p, i) => <>{i > 0 && ', '}<a href={contributorUrl(p)}>{p.name}</a></>)}</li>
     ))}
   </ul>
 )}
+<script>
+  // Hover or keyboard focus shows a small label; a click or tap shows that country's
+  // contributors below the map. Without JavaScript the full list stays visible.
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-world-map]')) {
+    const tip = fig.querySelector<HTMLElement>('.map-tip')!;
+    const listEl = fig.nextElementSibling?.matches('[data-map-list]') ? fig.nextElementSibling as HTMLElement : null;
+    const items = listEl ? [...listEl.querySelectorAll<HTMLElement>('li')] : [];
+    if (listEl) { listEl.classList.add('js'); for (const li of items) li.hidden = true; }
+    const show = (a: Element, x?: number, y?: number) => {
+      tip.textContent = `${a.getAttribute('data-country')}: ${a.getAttribute('data-names')}`;
+      tip.hidden = false;
+      const box = fig.getBoundingClientRect();
+      const r = a.getBoundingClientRect();
+      const left = (x ?? r.left + r.width / 2) - box.left;
+      const top = (y ?? r.top) - box.top;
+      tip.style.left = `${Math.min(Math.max(left, 80), box.width - 80)}px`;
+      tip.style.top = `${Math.max(top - 12, 8)}px`;
+    };
+    const hide = () => { tip.hidden = true; };
+    for (const a of fig.querySelectorAll('a[data-country]')) {
+      a.addEventListener('mousemove', (e) => show(a, (e as MouseEvent).clientX, (e as MouseEvent).clientY));
+      a.addEventListener('mouseleave', hide);
+      a.addEventListener('focus', () => show(a));
+      a.addEventListener('blur', hide);
+      a.addEventListener('click', (e) => {
+        if (!listEl) return;
+        e.preventDefault();
+        const id = (a.getAttribute('href') || '').slice(1);
+        for (const li of items) li.hidden = li.id !== id;
+      });
+    }
+  }
+</script>
