@@ -5,3 +5,5 @@ dist/
 src/data/content.json
 public/media/
 public/build-report.json
+# Hallmark checker output (local screenshots)
+.hallmark/
