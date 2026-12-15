@@ -61,6 +61,7 @@ async function api(method, route, body) {
         'Content-Type': 'application/json',
       },
       body: body ? JSON.stringify(body) : undefined,
+      signal: AbortSignal.timeout(60_000), // a hanging request must not block the build
     });
     if (res.ok) return res.json();
     if ((res.status === 429 || res.status >= 500) && attempt < 5) {
@@ -209,7 +210,7 @@ async function saveImage(url, { maxWidth = 1600 } = {}) {
   if (url.startsWith('fixture://')) {
     buf = await fs.readFile(path.join(FIXTURE_DIR, 'files', url.slice('fixture://'.length)));
   } else {
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: AbortSignal.timeout(60_000) });
     if (!res.ok) throw new Error(`Image download failed (HTTP ${res.status})`);
     buf = Buffer.from(await res.arrayBuffer());
   }

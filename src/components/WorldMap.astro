@@ -26,7 +26,7 @@ const W = 960, H = 470;
 const land = feature(world as any, (world as any).objects.countries) as any;
 land.features = land.features.filter((f: any) => f.properties.name !== 'Antarctica');
 const projection = geoEqualEarth().fitSize([W, H], land);
-const path = geoPath(projection);
+const path = geoPath(projection).digits(1);
 const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-');
 const shade = (n: number) => (n >= 4 ? 'c3' : n >= 2 ? 'c2' : 'c1');
 const countries = land.features.map((f: any) => {

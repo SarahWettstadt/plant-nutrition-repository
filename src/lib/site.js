@@ -27,7 +27,6 @@ export const abs = (p, site) => new URL(u(p), site).href;
 export const concepts = content.concepts;
 export const hubs = content.hubs;
 export const contributors = content.contributors;
-export const generatedAt = content.generatedAt;
 
 export const hubById = Object.fromEntries(hubs.map((h) => [h.id, h]));
 export const contributorById = Object.fromEntries(contributors.map((c) => [c.id, c]));
@@ -46,20 +45,6 @@ export const formatDate = (iso) =>
   iso
     ? new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
     : '';
-
-/** Concepts that share tags (or the primary hub) with this one. */
-export function relatedConcepts(c, max = 3) {
-  return concepts
-    .filter((o) => o.id !== c.id)
-    .map((o) => ({
-      o,
-      score: o.tags.filter((t) => c.tags.includes(t)).length * 2 + (o.hubs[0] === c.hubs[0] ? 1 : 0),
-    }))
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, max)
-    .map((x) => x.o);
-}
 
 /** Plain text of a Notion page body (for search). */
 export function blocksText(blocks = []) {

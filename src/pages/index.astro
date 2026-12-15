@@ -19,20 +19,23 @@ const jsonLd = [{
       <a class="button small" href={u('about/')}>About the repository</a>
     </section>
 
-    <section class="block">
-      <div class="section-head"><h2>Explore our latest concepts on plant nutrition</h2><a href={u('concepts/')}>See all concepts</a></div>
+    <section class="block home-section">
+      <h2>Explore our latest concepts on plant nutrition</h2>
+      <a class="see-all" href={u('concepts/')}>See all concepts</a>
       {concepts.length
         ? <ul class="grid cols-4">{concepts.slice(0, 4).map((c) => <li><ConceptCard concept={c} /></li>)}</ul>
         : <p class="empty">The first concepts are on their way.</p>}
     </section>
 
-    <section class="block">
-      <div class="section-head"><h2>Explore plant nutrition hubs</h2><a href={u('hubs/')}>See all hubs</a></div>
+    <section class="block home-section">
+      <h2>Learn about plant nutrition hubs</h2>
+      <a class="see-all" href={u('hubs/')}>See all hubs</a>
       <ul class="grid cols-4">{hubs.slice(0, 8).map((h) => <li><HubCard hub={h} /></li>)}</ul>
     </section>
 
-    <section class="block">
-      <div class="section-head"><h2>Get to know our scientific contributors</h2><a href={u('contributors/')}>See all contributors</a></div>
+    <section class="block home-section">
+      <h2>Get to know our scientific contributors</h2>
+      <a class="see-all" href={u('contributors/')}>See all contributors</a>
       <ul class="grid cols-4">{contributors.slice(0, 4).map((p) => <li><PersonCard person={p} /></li>)}</ul>
     </section>
 

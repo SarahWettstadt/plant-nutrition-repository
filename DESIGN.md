@@ -66,7 +66,8 @@ never typed in directly.
 
 - Header: mint bar attached to the top edge, rounded bottom corners, stays visible while
   scrolling and is slightly see-through (solid with reduced transparency). Logo mark left;
-  Concepts, Hubs, Contributors, About, Contact and a search field right.
+  Concepts, Hubs, Contributors, About, Contact and a search field right. On phones two lines:
+  logo with Concepts, Hubs, Contributors; below About, Contact and the search field.
 - Footer: mint bar attached to the bottom edge, rounded top corners, as in Canva: logo left;
   right-aligned "The Plant Nutrition Repository is a project by Dr. Sarah Wettstadt",
   About · Contact · Contribute, Legal notice · AI Policy & Privacy, YouTube,
@@ -84,8 +85,8 @@ never typed in directly.
   "Google Scholar:", "LinkedIn:", "Bluesky:", "Field of expertise:"; empty lines left out.
   Then "See where [name] is based:" with the world map (their country shaded), then
   "Concepts led by [name]" (six per row).
-- Home page: welcome title, intro, "About the repository"; latest concepts (four); hubs (up
-  to eight); contributors (four); "Where our scientific contributors come from" with the
+- Home page: welcome title, intro, "About the repository"; "Explore our latest concepts on
+  plant nutrition" (four); "Learn about plant nutrition hubs" (up to eight); contributors (four); "Where our scientific contributors come from" with the
   world map; the "Contribute a concept" box, whose button leads to the Contribute page.
 - World map: sea pale leaf, land white, borders navy (light borders in dark mode). Countries
   shaded by number of contributors: 1 leaf green, 2 to 3 forest green, 4 or more navy, with a
@@ -126,7 +127,13 @@ never typed in directly.
 - Buttons: one style everywhere (also share buttons and "About the repository"): forest
   green, white bold text, fully rounded, at least 44 px high; navy on hover; slight press
   effect. Links in text forest green and underlined.
-- Phones and tablets: every page works at 390, 768 and 1280 px without sideways scrolling.
+- Home section headings: title left, "See all…" right on the same line; on phones the title,
+  then the cards, then "See all…" right-aligned below. Headings wrap into even lines (no single
+  word on the last line).
+- Phones and tablets: phone up to 760 px, tablet up to 1024 px. Every page works at 390, 768
+  and 1280 px without sideways scrolling. Below 1024 px: concept page in one centred column
+  (about 44rem) with the explainer without its box; contributor page in one centred column
+  (about 42rem) with the details first and the bio below without its box.
   No swipe or drag gestures; if a sideways-scrolling row is ever added, use CSS scroll snap.
 
 ## 6. Images

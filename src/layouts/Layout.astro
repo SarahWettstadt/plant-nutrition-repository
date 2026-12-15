@@ -58,10 +58,17 @@ const nav = [
         <a class="brand" href={u('')} aria-label={`${SITE_NAME}, home`}>
           <img src={u('brand/logo-mark.png')} width="44" height="44" alt="" />
         </a>
-        <div class="header-nav">
-          <nav aria-label="Main">
+        <nav class="nav-main" aria-label="Main">
+          <ul>
+            {nav.slice(0, 3).map(([href, label]) => (
+              <li><a href={u(href)} aria-current={path.startsWith(u(href)) ? 'page' : undefined}>{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div class="nav-more">
+          <nav aria-label="About the repository">
             <ul>
-              {nav.map(([href, label]) => (
+              {nav.slice(3).map(([href, label]) => (
                 <li><a href={u(href)} aria-current={path.startsWith(u(href)) ? 'page' : undefined}>{label}</a></li>
               ))}
             </ul>
