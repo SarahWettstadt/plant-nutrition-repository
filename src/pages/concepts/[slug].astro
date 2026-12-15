@@ -78,7 +78,6 @@ if (c.faqs.length) {
     mainEntity: c.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
   });
 }
-const hubLinks = hubList;
 ---
 <Layout title={c.title} description={c.metadescription} image={c.thumbnail?.src} type="article" jsonLd={jsonLd}>
   <Fragment slot="head">
@@ -92,50 +91,38 @@ const hubLinks = hubList;
   <div class="wrap">
     <header class="concept-head">
       <h1>{c.title}</h1>
-      <div class="outline-box"><p class="lead">{c.metadescription}</p></div>
-      <div class="outline-box"><h2>Learning objectives</h2><p><RichText rich={c.learningObjectives} /></p></div>
+      <p class="lead">{c.metadescription}</p>
+      <div class="outline-box">
+        <p class="box-label">Learning objectives:</p>
+        <p><RichText rich={c.learningObjectives} /></p>
+      </div>
     </header>
 
-    <div class="video-wrap">
-      <Video id={c.youtubeId} title={c.title} thumbnail={c.thumbnail} />
-      <ul class="share" aria-label="Share this concept">
-        <li><button type="button" data-copy={pageUrl}>Copy link</button></li>
-        <li><a href={share.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href={share.bluesky} target="_blank" rel="noopener">Bluesky</a></li>
-        <li><a href={share.email}>Email</a></li>
-      </ul>
-    </div>
+    <div class="video-wrap"><Video id={c.youtubeId} title={c.title} thumbnail={c.thumbnail} /></div>
 
-    <div class="two-col">
-      <section class="outline-box takeaways" aria-label="Key takeaways">
-        <h2 class="visually-hidden">Key takeaways</h2>
-        <ul>{c.keyTakeaways.map((k) => <li><RichText rich={k} /></li>)}</ul>
-      </section>
+    <div class="concept-cols">
+      <div>
+        <section class="outline-box takeaways" aria-labelledby="takeaways-h">
+          <h2 class="box-label" id="takeaways-h">Key takeaways:</h2>
+          <ul>{c.keyTakeaways.map((k) => <li><RichText rich={k} /></li>)}</ul>
+        </section>
+        <article class="outline-box prose"><Blocks blocks={body} /></article>
+      </div>
       <aside class="side-info" aria-label="About this concept">
-        <p>Video by <a href={contributorUrl(person)}>{person.name}</a>. Text drafted from the transcript with AI assistance, edited by a science communicator and approved by {person.name}.</p>
-        <p>
-          {hubLinks.length > 1 ? 'Hubs' : 'Hub'}: {hubLinks.map((h, i) => <>{i > 0 && ', '}<a href={hubUrl(h)}>{h.name}</a></>)} · Level: {c.level}
-        </p>
+        <ul class="share" aria-label="Share this concept">
+          <li><button type="button" class="button small" data-copy={pageUrl}>Copy link</button></li>
+          <li><a class="button small" href={share.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a class="button small" href={share.bluesky} target="_blank" rel="noopener">Bluesky</a></li>
+          <li><a class="button small" href={share.email}>Email</a></li>
+        </ul>
+        <p>Video by <a href={contributorUrl(person)}>{person.name}</a>. Text drafted from the transcript with AI assistance, edited by Sarah Wettstadt and approved by {person.name}.</p>
+        <p>{hubList.length > 1 ? 'Hubs' : 'Hub'}: {hubList.map((h, i) => <>{i > 0 && ', '}<a href={hubUrl(h)}>{h.name}</a></>)} · Level: {c.level}</p>
         <p>Published on: {formatDate(c.published)}</p>
         {(c.reviewedOn || c.version) && (
           <p>{c.reviewedOn && <>Reviewed on: {formatDate(c.reviewedOn)}</>}{c.reviewedOn && c.version && ' · '}{c.version && <>Version {c.version}</>}</p>
         )}
         {doiUrl && <p>Cite this concept: <a href={doiUrl}>https://doi.org/{c.doi}</a></p>}
-      </aside>
-    </div>
-
-    <div class="two-col">
-      <div>
-        <article class="outline-box prose"><Blocks blocks={body} /></article>
-        {transcript && (
-          <details class="transcript">
-            <summary>Transcript</summary>
-            <div class="prose">{transcript.children ? <Blocks blocks={transcript.children} /> : <p class="empty">No transcript yet.</p>}</div>
-          </details>
-        )}
-      </div>
-      <aside class="side-info">
-        <h2>Learn more about {c.title}</h2>
+        <h2 style="margin-top:2rem">Learn more about {c.title}</h2>
         <ol class="references">{c.references.map((r) => <li><RichText rich={r} /></li>)}</ol>
       </aside>
     </div>
@@ -147,46 +134,51 @@ const hubLinks = hubList;
       </figure>
     )}
 
-    {c.faqs.length > 0 && (
+    {(c.faqs.length > 0 || transcript) && (
       <section class="faq">
-        <h2>Frequently asked questions</h2>
+        <h2>Frequently asked questions:</h2>
         {c.faqs.map((f) => <details><summary>{f.q}</summary><p><RichText rich={f.a} /></p></details>)}
+        {transcript && (
+          <details>
+            <summary>Transcript</summary>
+            <div class="prose">{transcript.children ? <Blocks blocks={transcript.children} /> : <p class="empty">No transcript yet.</p>}</div>
+          </details>
+        )}
       </section>
     )}
 
-    <div class="two-col led-row">
+    <div class="led-row">
       <div class="led-by">
         <img src={u(person.headshot.src)} width={person.headshot.width} height={person.headshot.height} alt={person.headshotAlt} loading="lazy" />
         <p>{c.title} was led, evaluated and reviewed by <a href={contributorUrl(person)}>{person.name}</a>{primaryHub && <>, an expert in {primaryHub.name}</>}.</p>
       </div>
       {byPerson.length > 0 && (
         <section>
-          <h2 style="margin-top:0">Watch more videos by {person.name}</h2>
+          <h2>Watch more videos by {person.name}</h2>
           <ul class="grid cols-3">{byPerson.map((o) => <li><ConceptCard concept={o} /></li>)}</ul>
         </section>
       )}
     </div>
 
     {inHub.length > 0 && primaryHub && (
-      <section>
+      <section class="block">
         <h2>Explore more concepts in {primaryHub.name}</h2>
         <ul class="grid cols-4">{inHub.map((o) => <li><ConceptCard concept={o} /></li>)}</ul>
       </section>
     )}
 
     {byTags.length > 0 && (
-      <section>
-        <h2>Learn more about {c.tags.join(', ')}</h2>
+      <section class="block">
+        <h2>Learn more about {c.tags.length > 1 ? `${c.tags.slice(0, -1).join(', ')} and ${c.tags.at(-1)}` : c.tags[0]}</h2>
         <ul class="grid cols-4">{byTags.map((o) => <li><ConceptCard concept={o} /></li>)}</ul>
       </section>
     )}
 
     <section class="feedback">
       <h2>Do you have a question about {c.title}?</h2>
-      <div class="outline-box">
-        <p>Tell us what you would like to know, or what was unclear. Please name “{c.title}” in the form so we know which concept you mean.</p>
-        <a class="button" href={FORMS.feedback} target="_blank" rel="noopener">Give feedback</a>
-      </div>
+      <p>Tell us what you would like to know, or what was unclear.</p>
+      <a class="button" href={FORMS.feedback} target="_blank" rel="noopener">Give feedback</a>
+      <p class="note">Clicking this button will open a Notion form in a new tab.</p>
     </section>
   </div>
 </Layout>

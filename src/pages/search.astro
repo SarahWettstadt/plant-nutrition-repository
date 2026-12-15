@@ -43,7 +43,7 @@ import { u } from '../lib/site.js';
         const start = Math.max(0, pos - 60);
         const snippet = (start > 0 ? '…' : '') + text.slice(start, start + 200) + '…';
         const hl = esc(snippet).replace(re, '<mark>$1</mark>');
-        return `<li><a href="${it.u}">${it.th ? `<img src="${it.th}" alt="" loading="lazy">` : '<span></span>'}<div><h3>${esc(it.t)}</h3><p class="meta">${esc(it.h)}</p><p>${hl}</p></div></a></li>`;
+        return `<li><a href="${it.u}">${it.th ? `<img src="${it.th}" alt="" loading="lazy">` : '<span></span>'}<div><h2>${esc(it.t)}</h2><p class="meta">${esc(it.h)}</p><p>${hl}</p></div></a></li>`;
       }).join('');
     });
   } else {

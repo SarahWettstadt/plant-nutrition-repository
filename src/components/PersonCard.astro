@@ -1,15 +1,16 @@
 ---
 // Contributor card: headshot, name, position and institution, optionally hub(s).
 import { u, contributorUrl, plain, hubsOfPerson } from '../lib/site.js';
-interface Props { person: any; hubs?: boolean }
-const { person: p, hubs = false } = Astro.props;
+interface Props { person: any; hubs?: boolean; level?: 2 | 3 }
+const { level = 3, person: p, hubs = false } = Astro.props;
 const hubNames = hubs ? hubsOfPerson(p.id).map((h) => h.name).join(', ') : '';
+const H = level === 2 ? 'h2' : 'h3';
 ---
 <article class="card person-card">
   <a href={contributorUrl(p)}>
     <img class="headshot" src={u(p.headshot.src)} width={p.headshot.width} height={p.headshot.height} alt={p.headshotAlt} loading="lazy" />
     <div class="body">
-      <h3>{p.name}</h3>
+      <H>{p.name}</H>
       <p>{plain(p.position)}, {plain(p.institution)}</p>
       {hubNames && <p class="meta">{hubNames}</p>}
     </div>

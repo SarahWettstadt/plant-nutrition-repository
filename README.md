@@ -4,7 +4,7 @@ Website for The Plant Nutrition Repository. Content is written in Notion; this r
 only holds the code that turns it into a static website (Astro), built and published by
 GitHub Actions on GitHub Pages.
 
-The full plan is in the Notion page "Technical concept of Plant Nutrition Repository".
+The full plan is in the Notion page "Technical concept of Plant Nutrition Repository". Design rules: read `DESIGN.md` before changing how the site looks.
 
 ## How it works
 

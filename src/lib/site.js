@@ -5,6 +5,9 @@ export const TAGLINE = 'How plants feed, explained by the scientists who worked 
 // Search engines stay out until launch day (technical concept, 14.1).
 export const INDEXING = import.meta.env.INDEXING === 'true' || process.env.INDEXING === 'true';
 
+// Footer year: set by hand, changed only after a major update of the site (SOP section 12).
+export const FOOTER_YEAR = 2026;
+
 export const YOUTUBE_CHANNEL = 'https://www.youtube.com/@ScientificPlantNutritionRep';
 
 export const FORMS = {

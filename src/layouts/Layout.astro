@@ -5,7 +5,7 @@ import '@fontsource/lato/700.css';
 import '@fontsource/cinzel-decorative/700.css';
 import '../styles/global.css';
 import SearchForm from '../components/SearchForm.astro';
-import { SITE_NAME, INDEXING, YOUTUBE_CHANNEL, u, abs } from '../lib/site.js';
+import { SITE_NAME, INDEXING, YOUTUBE_CHANNEL, FOOTER_YEAR, u, abs } from '../lib/site.js';
 
 interface Props {
   title: string;
@@ -26,7 +26,6 @@ const nav = [
   ['about/', 'About'],
   ['contact/', 'Contact'],
 ];
-const year = new Date().getFullYear();
 ---
 <!doctype html>
 <html lang="en">
@@ -53,8 +52,8 @@ const year = new Date().getFullYear();
   <body>
     <a class="skip" href="#main">Skip to content</a>
     {!INDEXING && <div class="test-banner">Test version: not public yet and hidden from search engines.</div>}
-    <header class="site-header wrap">
-      <div class="header-bar">
+    <header class="site-header">
+      <div class="header-bar wrap">
         <a class="brand" href={u('')} aria-label={`${SITE_NAME}, home`}>
           <img src={u('brand/logo-mark.png')} width="44" height="44" alt="" />
         </a>
@@ -73,8 +72,8 @@ const year = new Date().getFullYear();
     <main id="main">
       <slot />
     </main>
-    <footer class="site-footer wrap">
-      <div class="footer-bar">
+    <footer class="site-footer">
+      <div class="footer-bar wrap">
         <img src={u('brand/logo.png')} width="220" height="220" alt={SITE_NAME} loading="lazy" />
         <div class="footer-text">
           <p>The Plant Nutrition Repository is a project by Dr. Sarah Wettstadt</p>
@@ -83,7 +82,7 @@ const year = new Date().getFullYear();
             <a href={u('about/#legal-notice')}>Legal notice</a> · <a href={u('ai-policy-privacy/')}>AI Policy &amp; Privacy</a><br />
             <a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener">YouTube</a>
           </p>
-          <p>Content licence: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a> · © {year} Sarah Wettstadt</p>
+          <p>Content licence: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a> · © {FOOTER_YEAR} Sarah Wettstadt</p>
         </div>
       </div>
     </footer>

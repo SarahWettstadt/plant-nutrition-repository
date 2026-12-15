@@ -44,7 +44,7 @@ const jsonLd = [{
         {expertise.length > 0 && <li>Field of expertise: {expertise.map((h, i) => <>{i > 0 && ', '}<a href={hubUrl(h)}>{h.name}</a></>)}</li>}
       </ul>
     </div>
-    <section>
+    <section class="block">
       <h2>Concepts led by {p.name}</h2>
       {list.length ? <ul class="grid cols-6">{list.map((c) => <li><ConceptCard concept={c} /></li>)}</ul> : <p class="empty">No concepts published yet.</p>}
     </section>

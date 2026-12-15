@@ -1,0 +1,183 @@
+# Design rules: The Plant Nutrition Repository
+
+Copy of the Notion SOP "Plant Nutrition Design and Branding" (15 December 2026).
+The Notion page is the original; update this file after every change there.
+Read this before any change to how the site looks or behaves. It records only what is
+specific to this site: brand, page rules and where we deliberately differ from the design
+skills Apple Design and Hallmark. Everything not mentioned here follows those skills.
+
+## 1. Sources and order of priority
+
+When two sources disagree, the higher one wins:
+
+1. Page layouts: the Canva design "Page layouts v2" (13 pages: home, concept, hub, all hubs,
+   scientific contributor, all contributors, all concepts, contribute, contact, search
+   results, page not found): https://canva.link/aaujvlzxeup9bad
+2. This SOP.
+3. The skills Apple Design and Hallmark, with the exceptions in sections 9 and 10.
+4. The technical set-up in the Notion page "Technical concept of Plant Nutrition Repository".
+
+## 2. Colours
+
+| Colour | Hex | Token | Used for |
+| --- | --- | --- | --- |
+| Mint green | #daede4 | `--mint` | Header, footer, banners |
+| Leaf green | #6bb554 | `--leaf` | Accents and outlines only, never text |
+| Navy | #122846 | `--navy` | Headings and main text |
+| Forest green | #1c5635 | `--forest` | Links, buttons |
+
+Shades made from the brand colours: pale leaf `#e2f1d6` (call-to-action boxes, search and
+filter fields), light outline `#bfe0aa` (outlined boxes), pale card `#f2f8f5` (cards),
+page white `#fbfdfc`. Every colour is used through its token in `src/styles/global.css`,
+never typed in directly.
+
+## 3. Logos
+
+- Full logo with the name: footer (`public/brand/logo.png`), Canva designs, social media.
+- Logo mark (the plant without the name): header (`public/brand/logo-mark.png`).
+- Favicon: `public/brand/favicon-32.png` and `apple-touch-icon.png`, made from the logo.
+- Never stretch, recolour or put the logo on a dark or busy background.
+
+## 4. Fonts and sizes
+
+- Cinzel Decorative (bold) only for the names in banners. Lato (regular, italic, bold) for
+  everything else. Both are stored with the site (no Google Fonts).
+
+| Text | Font | Desktop | Phone | Line height |
+| --- | --- | --- | --- | --- |
+| Banner name | Cinzel Decorative, bold | 44 px | 28 px | 1.2 |
+| Page title | Lato, regular | 40 px | 30 px | 1.2 |
+| Section heading ("Key takeaways:", "Explore more concepts in…") | Lato, bold | 26 px | 22 px | 1.3 |
+| Card title, small heading | Lato, bold | 20 px | 19 px | 1.3 |
+| Metadescription under the title | Lato, regular | 19 px | 18 px | 1.5 |
+| Body text, lists, explainer, card details | Lato, regular | 17 px | 17 px | 1.65 |
+| Buttons, navigation, search field | Lato | 16 px | 16 px | 1.2 |
+| Small text (captions, notes, footer) | Lato, regular | 15 px | 15 px | 1.5 |
+
+- Sizes change smoothly between phone and desktop and are set in rem (tokens `--fs-*`).
+- Body text never below 16 px, small text never below 14 px.
+- Headings of 32 px and larger get slightly tighter letter spacing; all other text normal.
+- Bold for emphasis; no text in all capitals.
+
+## 5. Page rules
+
+- Header: mint bar attached to the top edge, rounded bottom corners, stays visible while
+  scrolling and is slightly see-through (solid with reduced transparency). Logo mark left;
+  Concepts, Hubs, Contributors, About, Contact and a search field right.
+- Footer: mint bar attached to the bottom edge, rounded top corners, as in Canva: logo left;
+  right-aligned "The Plant Nutrition Repository is a project by Dr. Sarah Wettstadt",
+  About · Contact · Contribute, Legal notice · AI Policy & Privacy, YouTube,
+  "Content licence: CC BY 4.0 · © 2026 Sarah Wettstadt".
+- Banners (hub and contributor pages): drawn by the site; a mint box without an outline;
+  name in Cinzel Decorative; metadescription; on contributor pages "Field of expertise"
+  with the hub names. No links in the banner. The round headshot overlaps the right edge of
+  the contributor banner (below it on phones).
+- Cards: concept (thumbnail 16:9 and title; hub and level on "Explore all concepts"), hub
+  (name, one-line description, number of concepts), contributor (round headshot, name,
+  position and institution; hubs on the all-contributors page). Rounded 16 px, pale card
+  background, no shadows, never a card inside a card.
+- Concept page order: title; metadescription as plain text; box "Learning objectives:";
+  video; two columns (left: box "Key takeaways:", explainer in a box; right: share buttons,
+  info text, "Learn more about [title]" with references); visual with caption;
+  "Frequently asked questions:" with each FAQ and the transcript as toggles; "[title] was
+  led, evaluated and reviewed by [contributor], an expert in [hub]" next to "Watch more
+  videos by [contributor]"; "Explore more concepts in [hub]"; "Learn more about [tags]";
+  feedback (no box): heading, "Tell us what you would like to know, or what was unclear.",
+  button "Give feedback", note "Clicking this button will open a Notion form in a new tab".
+- Info text: "Video by [contributor]. Text drafted from the transcript with AI assistance,
+  edited by Sarah Wettstadt and approved by [contributor]." Then "Hub: … · Level: …",
+  "Published on: …", "Reviewed on: … · Version …" and, once published on Zenodo,
+  "Cite this concept: [DOI link]".
+- Transcript: in the Notion page body as a toggle (or toggle heading) whose title starts with
+  "Transcript"; shown as a collapsed toggle after the FAQ questions.
+- The three "more concepts" sections only appear when there is something to show.
+- White space: generous space between sections; concept title area and video narrower than
+  the page and centred; one page width, centred.
+- Buttons: one style everywhere (also share buttons and "About the repository"): forest
+  green, white bold text, fully rounded, at least 44 px high; navy on hover; slight press
+  effect. Links in text forest green and underlined.
+- Phones and tablets: every page works at 390, 768 and 1280 px without sideways scrolling.
+  No swipe or drag gestures; if a sideways-scrolling row is ever added, use CSS scroll snap.
+
+## 6. Images
+
+- YouTube thumbnail 16:9 (1280 × 720). Headshot square, at least 600 × 600, face centred.
+  Scientific visual at least 1200 px wide, always with alt text and caption (with credit).
+- Only real material: no stock photos, invented figures, logos or quotes.
+
+## 7. Accessibility
+
+| Text on background | Contrast | Use |
+| --- | --- | --- |
+| Navy on white | 14.8:1 | Yes |
+| Navy on mint | 12.1:1 | Yes |
+| Forest on white | 8.6:1 | Yes |
+| Forest on mint | 7.1:1 | Yes |
+| White on forest | 8.6:1 | Yes (buttons) |
+| White on navy | 14.8:1 | Yes (buttons on hover) |
+| Navy on leaf green | 5.9:1 | Bold text only |
+| White on leaf green | 2.5:1 | No |
+| Leaf green on white | 2.5:1 | No |
+
+- Keyboard focus: navy outline on every link, button and field.
+- Form fields have a forest-green edge (contrast at least 3:1).
+- Device settings respected: reduce motion, reduce transparency, more contrast.
+- Alt text on every image (empty for decorative ones); logical heading order; text can be
+  enlarged to 200 %.
+
+## 8. Privacy and speed
+
+No cookies. Nothing loads from other websites when a page opens: fonts and images are
+stored with the site, YouTube loads after a click, Notion forms only when opened, search
+runs in the browser.
+
+## 9. Where we differ from Apple Design
+
+| Apple Design says | On this website |
+| --- | --- |
+| System font | Lato and Cinzel Decorative |
+| Drag, swipe, springs, momentum | Not used (no gesture-driven elements) |
+| Sound and haptics | Not used |
+| Translucent toolbars and sheets | Only the header |
+
+Followed: instant press feedback, size-specific letter spacing and line height, reduced
+motion, reduced transparency, more contrast, clear wayfinding.
+
+## 10. Where we differ from Hallmark
+
+Hallmark is used only in audit mode (its rules and its checker), never its themes or layouts.
+
+| Hallmark rule | On this website |
+| --- | --- |
+| Theme, layout and hero from its library | Not used; Canva and this SOP decide |
+| 63: no middle-dot joined text | Kept in footer, "Hub · Level" and the concept info line |
+| 58, 44c, 79: hero and words-per-screen rules | Not applied; Canva sets the page structure |
+| 77: number of sections | Not applied (test pages have one entry) |
+| Placeholder photos | Not used |
+
+The stamp at the top of `src/styles/global.css` records these exceptions so the checker
+accepts them. Run the checker before publishing design changes:
+
+```
+node <hallmark>/skills/hallmark/scripts/sloplint.mjs src/styles/global.css --genre editorial \
+  --url http://localhost:4321/plant-nutrition-repository/ (one --url per page type)
+```
+
+Expected result: no findings except rule 58 (accepted above).
+
+## 11. How to change the design
+
+1. Change the Canva layout (layout) or the Notion SOP (rules, colours, fonts) first.
+2. Update the website, pointing to the changed page or section.
+3. Check on a phone and a computer; record any new exception in section 9 or 10.
+4. Update this file.
+
+## 12. Footer year
+
+Shows © 2026, the year the site was set up (`FOOTER_YEAR` in `src/lib/site.js`). Changed by
+hand only after a major update, never automatically.
+
+## 13. Writing on the website
+
+British English everywhere; no Oxford comma; labels and buttons in sentence case; the site
+name is always "The Plant Nutrition Repository".

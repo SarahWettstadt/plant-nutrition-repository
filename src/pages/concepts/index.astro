@@ -22,7 +22,7 @@ const usedPeople = contributors.filter((p) => concepts.some((c) => c.contributor
       <ul class="grid cols-4" id="concept-list">
         {concepts.map((c) => (
           <li data-hubs={c.hubs.join(' ')} data-level={c.level} data-tags={JSON.stringify(c.tags)} data-person={c.contributor}>
-            <ConceptCard concept={c} meta />
+            <ConceptCard concept={c} meta level={2} />
           </li>
         ))}
       </ul>

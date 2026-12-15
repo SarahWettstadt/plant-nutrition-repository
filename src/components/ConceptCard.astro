@@ -1,15 +1,16 @@
 ---
 // Concept card: YouTube thumbnail + title (Canva "Page layouts v2"); optional "Hub · Level" line.
 import { u, conceptUrl, hubById } from '../lib/site.js';
-interface Props { concept: any; meta?: boolean }
-const { concept: c, meta = false } = Astro.props;
+interface Props { concept: any; meta?: boolean; level?: 2 | 3 }
+const { level = 3, concept: c, meta = false } = Astro.props;
 const hub = hubById[c.hubs[0]];
+const H = level === 2 ? 'h2' : 'h3';
 ---
 <article class="card">
   <a href={conceptUrl(c)}>
     {c.thumbnail && <img class="thumb" src={u(c.thumbnail.src)} width={c.thumbnail.width} height={c.thumbnail.height} alt="" loading="lazy" decoding="async" />}
     <div class="body">
-      <h3>{c.title}</h3>
+      <H>{c.title}</H>
       {meta && <p class="meta">{[hub?.name, c.level].filter(Boolean).join(' · ')}</p>}
     </div>
   </a>

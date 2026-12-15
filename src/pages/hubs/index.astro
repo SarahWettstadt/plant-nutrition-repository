@@ -7,6 +7,6 @@ import { hubs } from '../../lib/site.js';
 <Layout title="Explore all hubs" description="Browse plant nutrition concepts by topic hub.">
   <div class="wrap">
     <h1 class="page-title">Explore all hubs</h1>
-    {hubs.length ? <ul class="grid cols-5">{hubs.map((h) => <li><HubCard hub={h} /></li>)}</ul> : <p class="empty">No hubs published yet.</p>}
+    {hubs.length ? <ul class="grid cols-5">{hubs.map((h) => <li><HubCard hub={h} level={2} /></li>)}</ul> : <p class="empty">No hubs published yet.</p>}
   </div>
 </Layout>

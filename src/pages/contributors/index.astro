@@ -7,6 +7,6 @@ import { contributors } from '../../lib/site.js';
 <Layout title="Get to know all scientific contributors" description="Meet the plant nutrition scientists who explain their field in The Plant Nutrition Repository.">
   <div class="wrap">
     <h1 class="page-title">Get to know all scientific contributors</h1>
-    {contributors.length ? <ul class="grid cols-5">{contributors.map((p) => <li><PersonCard person={p} hubs /></li>)}</ul> : <p class="empty">No contributors published yet.</p>}
+    {contributors.length ? <ul class="grid cols-5">{contributors.map((p) => <li><PersonCard person={p} hubs level={2} /></li>)}</ul> : <p class="empty">No contributors published yet.</p>}
   </div>
 </Layout>

@@ -11,7 +11,7 @@ const { id, title, thumbnail } = Astro.props;
       ? <img src={u(thumbnail.src)} width={thumbnail.width} height={thumbnail.height} alt="" loading="eager" />
       : <span class="video-fallback">{title}</span>}
     <span class="video-icon" aria-hidden="true">
-      <svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55.2.3 34 .3 34 .3S12.8.3 7.5 1.7a8.6 8.6 0 0 0-6 6C0 13 0 24 0 24s0 11 1.5 16.3a8.6 8.6 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.6 8.6 0 0 0 6-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#122846"/><path d="M27 34.5 45 24 27 13.5z" fill="#fff"/></svg>
+      <svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55.2.3 34 .3 34 .3S12.8.3 7.5 1.7a8.6 8.6 0 0 0-6 6C0 13 0 24 0 24s0 11 1.5 16.3a8.6 8.6 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.6 8.6 0 0 0 6-6C68 35 68 24 68 24s0-11-1.5-16.3z" class="bg"/><path class="fg" d="M27 34.5 45 24 27 13.5z"/></svg>
     </span>
   </button>
   <p class="video-note">The video loads from YouTube when you press play. <a href={`https://www.youtube.com/watch?v=${id}`} rel="noopener" target="_blank">Watch on YouTube</a></p>
