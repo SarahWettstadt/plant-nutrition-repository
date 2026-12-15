@@ -4,7 +4,8 @@ import Layout from '../../layouts/Layout.astro';
 import Banner from '../../components/Banner.astro';
 import Blocks from '../../components/Blocks.astro';
 import ConceptCard from '../../components/ConceptCard.astro';
-import { u, hubs, hubUrl, conceptsInHub, childHubs, hubAncestors, contributorById, contributorUrl } from '../../lib/site.js';
+import PersonCard from '../../components/PersonCard.astro';
+import { u, hubs, hubUrl, conceptsInHub, childHubs, hubAncestors, contributorById } from '../../lib/site.js';
 
 export function getStaticPaths() {
   return hubs.map((h) => ({ params: { slug: h.slug }, props: { h } }));
@@ -45,11 +46,7 @@ const jsonLd = [{
       {people.length > 0 && (
         <section>
           <h2>Scientific contributors in {h.name}</h2>
-          <ul class="mini-people">
-            {people.map((p) => (
-              <li><a href={contributorUrl(p)}><img src={u(p.headshot.src)} width={p.headshot.width} height={p.headshot.height} alt={p.headshotAlt} loading="lazy" />{p.name}</a></li>
-            ))}
-          </ul>
+          <ul class="grid mini-people">{people.map((p) => <li><PersonCard person={p} compact /></li>)}</ul>
         </section>
       )}
     </div>

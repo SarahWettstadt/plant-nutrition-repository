@@ -74,8 +74,8 @@ never typed in directly.
 - Banners (hub and contributor pages): drawn by the site; a mint box without an outline;
   name in Cinzel Decorative; metadescription; on contributor pages "Field of expertise"
   with the hub names. No links in the banner. On contributor pages the round headshot is
-  larger than the banner: its top quarter overlaps the bottom right of the banner, the rest
-  extends into the white space below (centred below the banner on phones).
+  larger than the banner: its top three quarters overlap the right end of the banner, the
+  bottom quarter extends into the white space below (centred below the banner on phones).
 - Hub page: a narrow breadcrumb column (with parent and child hubs) left and a wide
   description box right (about 1 : 2); then "All concepts in [hub]" (three cards per row) and
   a wide column "Scientific contributors in [hub]" (about 24rem, two per row) on the right.
@@ -97,10 +97,13 @@ never typed in directly.
 - Cards: concept (thumbnail 16:9 and title; hub and level on "Explore all concepts"), hub
   (name, one-line description, number of concepts), contributor (round headshot, name,
   position and institution; hubs on the all-contributors page). Rounded 16 px, pale card
-  background, no shadows, never a card inside a card.
+  background, no shadows, never a card inside a card. Every card (also the small contributor
+  cards on hub pages) has the same title style: card title size, navy, not underlined; on hover
+  forest green and underlined.
 - Concept page order: title; metadescription as plain text; box "Learning objectives:";
   video; two columns (left: box "Key takeaways:", explainer in a box; right: share buttons,
-  info text, "Learn more about [title]" with references as an unnumbered list); visual with caption;
+  info text, "Learn more about [title]" with the references one per line, no bullets or numbers, styled
+  like the info text); visual with caption;
   "Frequently asked questions:" with each FAQ and the transcript as toggles; "[title] was
   led, evaluated and reviewed by [contributor], an expert in [hub]" next to "Watch more
   videos by [contributor]"; "Explore more concepts in [hub]"; "Learn more about [tags]";

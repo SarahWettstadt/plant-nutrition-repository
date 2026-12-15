@@ -177,8 +177,8 @@ p, ul, ol { margin: 0 0 1em; }
 @media (max-width: 900px) { .concept-cols { grid-template-columns: minmax(0, 1fr); } }
 .side-info p { margin: 0 0 0.6rem; }
 .side-info h2 { font-size: var(--fs-card); margin: 0 0 0.6rem; }
-.references { padding-left: 1.2rem; margin: 0; }
-.references li { margin-bottom: 0.6rem; overflow-wrap: anywhere; }
+.references { list-style: none; padding: 0; margin: 0; }
+.references li { margin: 0 0 0.6rem; overflow-wrap: anywhere; }
 .takeaways ul { margin: 0; padding-left: 1.2rem; }
 .takeaways li { margin-bottom: 0.5rem; }
 .takeaways li:last-child { margin-bottom: 0; }
@@ -229,20 +229,18 @@ p, ul, ol { margin: 0 0 1em; }
 .hub-main { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: 2rem 3.5rem; align-items: start; }
 .hub-main h2 { margin-top: 0; }
 @media (max-width: 860px) { .hub-top, .hub-main { grid-template-columns: minmax(0, 1fr); } }
-.mini-people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; list-style: none; padding: 0; margin: 0; }
-.mini-people a { display: block; text-align: center; background: var(--card); border-radius: var(--radius); padding: 0.9rem 0.5rem; text-decoration: none; color: var(--navy); font-weight: 700; transition: transform 100ms ease-out; }
-.mini-people a:active { transform: scale(0.98); }
-.mini-people img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; margin: 0 auto 0.4rem; }
+.mini-people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mini-people .person-card img.headshot { width: 72px; height: 72px; margin-top: 1rem; }
+.mini-people .person-card .body { padding: 0.6rem 0.6rem 1rem; }
 
 /* Contributor page */
 .profile-head { position: relative; }
-.profile-head { margin-bottom: 3rem; }
+.profile-head { margin-bottom: 5.5rem; }
 .profile-head .banner { margin-bottom: 0; }
-.profile-head .headshot { position: absolute; right: 2rem; bottom: -12rem; width: 16rem; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 5px solid var(--white); }
-.profile-head + .profile { min-height: 9rem; }
+.profile-head .headshot { position: absolute; right: 2rem; bottom: -4rem; width: 16rem; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 5px solid var(--white); }
 @media (max-width: 760px) { .profile-head .headshot { position: static; width: 12rem; margin: -1.5rem auto 0; } .profile-head { margin-bottom: 2rem; } }
 .profile { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 2rem 3.5rem; align-items: start; }
-.profile .facts { padding-top: 10rem; }
+.profile .facts { padding-top: 0; }
 .facts { list-style: none; padding-left: 0; margin: 0; }
 .facts b { font-weight: 700; }
 .facts li { margin-bottom: 0.3rem; overflow-wrap: anywhere; }
