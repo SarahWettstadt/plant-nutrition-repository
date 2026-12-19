@@ -65,7 +65,8 @@ never typed in directly.
 ## 5. Page rules
 
 - Header: mint bar attached to the top edge, rounded bottom corners, stays visible while
-  scrolling and is slightly see-through (solid with reduced transparency). Logo mark left;
+  scrolling and is slightly see-through (solid with reduced transparency). Logo mark left (54 px;
+  header about 80 px tall on computers);
   Concepts, Hubs, Contributors, About, Contact and a search field right. On phones two lines:
   logo and search field; below all five links on one line.
 - Footer: mint bar attached to the bottom edge, rounded top corners, as in Canva: logo left;
