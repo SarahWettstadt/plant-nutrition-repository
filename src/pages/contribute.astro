@@ -1,17 +1,54 @@
 ---
-// Canva "Page layouts v2", page 10 (Contribute a concept).
+// Canva "Page layouts v2", page 10 (Contribute a concept): centred title, the text from the
+// Notion page "Contribute", then the green box with the application button.
+// Text copied from Notion on 19 December 2026; update here when the Notion page changes.
 import Layout from '../layouts/Layout.astro';
-import { FORMS } from '../lib/site.js';
+import { FORMS, YOUTUBE_CHANNEL, u } from '../lib/site.js';
+const formLink = { href: FORMS.contribute, target: '_blank', rel: 'noopener' };
 ---
-<Layout title="Contribute a concept" description="Explain a concept from your field of plant nutrition in a short video.">
+<Layout
+  title="Contribute a concept"
+  seoTitle="Contribute a concept to The Plant Nutrition Repository"
+  description="Plant nutrition scientists: explain one concept in a brief video and leave a citable, open scientific legacy."
+>
   <div class="wrap">
     <h1 class="page-title">Contribute a concept</h1>
-    <div class="split">
-      <div class="prose"><p class="empty">The text from the Notion page “Contribute” will appear here: headline, why contribute, what a concept includes, how it works, time commitment and who can apply.</p></div>
-      <div class="action">
-        <a class="button" href={FORMS.contribute} target="_blank" rel="noopener">Apply to contribute</a>
-        <p style="margin:0.8rem 0 0;font-size:0.9rem">Opens the application form in a new tab.</p>
-      </div>
+    <div class="page-text prose">
+      <p class="lead center"><strong>Your expertise, preserved and open to everyone</strong></p>
+      <p>Much of what we know about plant nutrition lives in papers, lecture slides and the experience of the scientists who worked it out. Students, advisers and policymakers increasingly look for answers online and through AI tools, and they deserve answers grounded in expert knowledge. The Plant Nutrition Repository makes that knowledge open to everyone, one concept at a time, explained by the scientists who know it best.</p>
+      <p class="center"><a class="button" {...formLink}>Apply to contribute</a></p>
+
+      <h2>Why contribute?</h2>
+      <ul>
+        <li><strong>A citable scientific legacy.</strong> Each concept is deposited on Zenodo with its own DOI and names you as the author, so it can be cited like any other publication.</li>
+        <li><strong>Your own profile.</strong> Every contributor has a profile page with their headshot, bio, position, institution, ORCID and links, and appears on our contributor map.</li>
+        <li><strong>Reach beyond academia.</strong> Concepts are written for students and professionals and built to be found by search engines, Google Scholar and AI tools, always with you named as the expert behind them.</li>
+        <li><strong>Open and credited.</strong> Concepts are published under CC BY 4.0: anyone can reuse them, as long as they credit you.</li>
+        <li><strong>Little time, full control.</strong> It takes about an hour of your time, and nothing becomes public until you have approved it.</li>
+      </ul>
+
+      <h2>What we need from you</h2>
+      <p>One concept explained in a 3–5 minute video. Not a lecture, but one clearly defined topic (a mechanism, an application or a challenge), explained at the level we agree together: beginner, intermediate or advanced.</p>
+      <p>Along with the video, send any references, case studies, figures or slides you would like us to draw on. Our science communicator, Dr Sarah Wettstadt, turns your video and material into the explainer article, key takeaways, FAQs and a visual, using only what you provide.</p>
+
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Apply.</strong> Share your concept idea through the form. We will get back to you within two weeks.</li>
+        <li><strong>Agree the scope.</strong> In a short call or by email, we agree on the topic, scope and level.</li>
+        <li><strong>Record.</strong> You script and record the video and send it to us with your references and supporting material.</li>
+        <li><strong>We build the concept page.</strong> We create the transcript, explainer article, key takeaways, FAQs and visual. AI helps with transcription and first drafts, which we then edit (see our <a href={u('ai-policy-privacy/')}>AI Policy</a>).</li>
+        <li><strong>You review.</strong> You see the full page before anyone else and approve it or ask for changes. Once you have approved it, we deposit it on Zenodo, where it receives its DOI. Zenodo records are permanent.</li>
+        <li><strong>Publish and share.</strong> The concept goes live and the video is published on the repository and our <a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener">YouTube channel</a>, which you are welcome to share and embed. We also share it on social media.</li>
+      </ol>
+      <p>Once a year, we will ask you to check that your concept is still up to date. A short contributor agreement covers publication, the Zenodo deposit and the licence.</p>
+
+      <h2>Who can contribute?</h2>
+      <p>Researchers, lecturers and experienced practitioners in plant nutrition and related fields such as soil science, plant physiology, agronomy and microbiology. Postdoctoral researchers are welcome to apply, and we will review your track record before agreeing on a concept.</p>
     </div>
+
+    <section class="cta">
+      <a class="button" {...formLink}>Propose your concept</a>
+      <p class="note">Clicking this button will open a Notion form in a new tab.</p>
+    </section>
   </div>
 </Layout>

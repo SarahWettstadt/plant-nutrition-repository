@@ -275,6 +275,11 @@ p, ul, ol { margin: 0 0 1em; }
 @media (max-width: 760px) { .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Contribute and Contact */
+/* Page texts (Contribute…): one centred column, like the concept page on tablets */
+.page-text { max-width: 44rem; margin: 0 auto; }
+.page-text h2 { margin-top: 3rem; }
+.page-text li { margin-bottom: 0.5rem; }
+.cta .note { font-size: var(--fs-small); margin: 0.8rem 0 0; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: start; }
 .split .action { background: var(--leaf-tint); border-radius: var(--radius); padding: 2.5rem 2rem; text-align: center; }
 @media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); } }

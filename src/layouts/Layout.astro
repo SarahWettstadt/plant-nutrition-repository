@@ -14,9 +14,11 @@ interface Props {
   type?: string;
   jsonLd?: object[];
   noindex?: boolean;
+  /** Full browser-tab title, used as is (page texts with their own SEO title). */
+  seoTitle?: string;
 }
-const { title, description, image, type = 'website', jsonLd = [], noindex = false } = Astro.props;
-const fullTitle = title === SITE_NAME ? SITE_NAME : `${title} | ${SITE_NAME}`;
+const { title, description, image, type = 'website', jsonLd = [], noindex = false, seoTitle } = Astro.props;
+const fullTitle = seoTitle ?? (title === SITE_NAME ? SITE_NAME : `${title} | ${SITE_NAME}`);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = abs(image || 'brand/home-heading.webp', Astro.site);
 const path = Astro.url.pathname;
