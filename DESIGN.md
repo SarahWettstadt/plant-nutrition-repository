@@ -54,7 +54,8 @@ never typed in directly.
 | Card title, small heading | Lato, bold | 20 px | 19 px | 1.2 |
 | Metadescription under the title | Lato, regular | 19 px | 18 px | 1.5 |
 | Body text, lists, explainer, card details | Lato, regular | 17 px | 17 px | 1.65 |
-| Buttons, navigation, search field | Lato | 16 px | 16 px | 1.2 |
+| Header menu links | Lato | 17 px | 17 px (16 px on phones up to 400 px) | 1.2 |
+| Buttons, search field | Lato | 16 px | 16 px | 1.2 |
 | Small text (captions, notes, footer) | Lato, regular | 15 px | 15 px | 1.5 |
 
 - Sizes change smoothly between phone and desktop and are set in rem (tokens `--fs-*`).
