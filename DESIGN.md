@@ -10,8 +10,9 @@ skills Apple Design and Hallmark. Everything not mentioned here follows those sk
 
 When two sources disagree, the higher one wins:
 
-The Canva layouts are wireframes: they decide what goes where and the wording. Colours,
-fonts and sizes come from this SOP.
+The Canva layouts are wireframes: they decide what goes where. The wording comes from the
+Notion pages and this SOP; text in Canva can be out of date. Colours, fonts and sizes come
+from this SOP.
 
 1. Page layouts: the Canva design "Page layouts v2" (13 pages: home, concept, hub, all hubs,
    scientific contributor, all contributors, all concepts, contribute, contact, search
@@ -185,7 +186,8 @@ Header, footer and banners keep their mint background and navy text in both mode
 
 No cookies. Nothing loads from other websites when a page opens: fonts and images are
 stored with the site, YouTube loads after a click, Notion forms only when opened, search
-runs in the browser.
+runs in the browser. Visitor statistics are decided together with the domain; the preferred
+option loads nothing in the visitor's browser (technical concept, section 9).
 
 ## 9. Where we differ from Apple Design
 
@@ -235,5 +237,5 @@ hand only after a major update, never automatically.
 
 ## 13. Writing on the website
 
-British English everywhere (pages declare `en-GB`); no Oxford comma; labels and buttons in sentence case; the site
+British English everywhere (pages declare `en-GB`); "Dr" without a full stop; no Oxford comma; labels and buttons in sentence case; the site
 name is always "The Plant Nutrition Repository".
