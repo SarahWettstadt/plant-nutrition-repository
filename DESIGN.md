@@ -14,7 +14,7 @@ The Canva layouts are wireframes: they decide what goes where. The wording comes
 Notion pages and this SOP; text in Canva can be out of date. Colours, fonts and sizes come
 from this SOP.
 
-1. Page layouts: the Canva design "Page layouts v2" (a "Read me" page, then 13 layouts: home, concept, hub, all hubs,
+1. Page layouts (what goes where): the Canva design "Page layouts v2" (a "Read me" page, then 13 layouts: home, concept, hub, all hubs,
    scientific contributor, all contributors, all concepts, contribute, contact, search
    results, page not found): https://canva.link/aaujvlzxeup9bad
 2. This SOP.
@@ -97,8 +97,7 @@ never typed in directly.
   legend. Hovering over or tabbing to a shaded country shows a label "Country: names";
   clicking or tapping it shows that country's contributors (with links) below the map.
   Without JavaScript the full list is shown.
-- World map: drawn when the site is built from open map data, no map service. Notion
-  country names must match the map (Türkiye and United States are translated).
+- World map: drawn when the site is built from open map data, no map service.
 - Cards: concept (thumbnail 16:9 and title; hub and level on "Explore all concepts"), hub
   (name, one-line description, number of concepts), contributor (round headshot, name,
   position and institution; hubs on the all-contributors page). Rounded 16 px, pale card
@@ -116,10 +115,11 @@ never typed in directly.
   button "Give feedback", then the form note (below).
 - Info text, each item on its own line, no middle dots: "Video by [contributor]", "Text drafted
   from the transcript with AI assistance, edited by Sarah Wettstadt and approved by
-  [contributor]", "Hub: …", "Level: …", "Published on: …", "Reviewed on: …", "Version …" and,
-  once published on Zenodo, "Cite this concept: [DOI link]".
-- Page body in Notion: only the article and the transcript toggle. A heading "Article" from
-  the template is not shown; content inside Notion columns is shown without the columns.
+  [contributor]", "Hub: …" ("Hubs:" when there are several), "Level: …", "Published on: …", "Reviewed on: …", "Version …" and,
+  once published on Zenodo and approved by the contributor, "Cite this concept: [DOI link]".
+- Page body: only the article and the transcript toggle are shown. The template heading
+  "Article", toggles whose title starts with "YouTube" and meeting notes are left out; content
+  inside Notion columns is shown without the columns.
 - Share previews (LinkedIn, WhatsApp…): the YouTube thumbnail; on hub and contributor pages
   the thumbnail of their latest concept.
 - Case studies are listed with the scientific references.
@@ -142,7 +142,7 @@ never typed in directly.
   how we handle your data in our AI Policy & Privacy." (component `FormNote.astro`).
 - Contribute and Contact pages: title centred, the Notion text in one centred column (about
   44rem), then the green box with the form button and the form note. The Contribute page also
-  has "Apply to contribute" after its first paragraph. The text is copied into the code.
+  has "Apply to contribute", with the form note, after its first paragraph.
 - Home section headings: title left, "See all…" right on the same line; on phones the title,
   then the cards, then "See all…" right-aligned below. Headings that need two lines fill the first
   line and never leave a single word on the last line.
@@ -186,8 +186,7 @@ Header, footer and banners keep their mint background and navy text in both mode
 
 No cookies. Nothing loads from other websites when a page opens: fonts and images are
 stored with the site, YouTube loads after a click, Notion forms only when opened, search
-runs in the browser. Visitor statistics are decided together with the domain; the preferred
-option loads nothing in the visitor's browser (technical concept, section 9).
+runs in the browser.
 
 ## 9. Where we differ from Apple Design
 
@@ -208,7 +207,11 @@ Hallmark is used only in audit mode (its rules and its checker), never its theme
 | Hallmark rule | On this website |
 | --- | --- |
 | Theme, layout and hero from its library | Not used; Canva and this SOP decide |
-| 63: no middle-dot joined text | Kept in the footer and "Hub · Level" on concept cards |
+| 63: no middle-dot joined text | Kept in the footer, "Hub · Level" on concept cards and the page-not-found links |
+| 42: standard header and footer named in the stamp | Named; they follow the Canva layout |
+| 78: section headings at least 40 px | Not applied; section headings are 26 px (section 4) |
+| 25: text lines of 45 to 75 characters | Not applied; explainer and FAQ lines run to about 85 characters in the Canva column widths |
+| 49b: links and labels must not wrap | Not applied; long institution names wrap at tablet width, never shortened |
 | 58, 44c, 79: hero and words-per-screen rules | Not applied; Canva sets the page structure |
 | 77: thin sections (text narrower than three quarters of the page) | Not applied: text columns stay narrow on purpose so lines are easy to read |
 | Placeholder photos | Not used |
@@ -229,6 +232,9 @@ Expected result: no findings except rule 58 (accepted above).
 2. Update the website, pointing to the changed page or section.
 3. Check on a phone and a computer; record any new exception in section 9 or 10.
 4. Update this file.
+
+Other agents do not edit the SOP or this file: they leave requests in the agent inbox of the
+technical concept (section 15), and Claude works them in.
 
 ## 12. Footer year
 
