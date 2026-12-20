@@ -4,7 +4,9 @@ Website for The Plant Nutrition Repository. Content is written in Notion; this r
 only holds the code that turns it into a static website (Astro), built and published by
 GitHub Actions on GitHub Pages.
 
-The full plan is in the Notion page "Technical concept of Plant Nutrition Repository". Design rules: read `DESIGN.md` before changing how the site looks.
+The full plan is in the Notion page "Technical concept of Plant Nutrition Repository"
+(section 14 has the exact facts for building agents; section 15 is the inbox where other
+agents leave change requests). Design rules: read `DESIGN.md` before changing how the site looks.
 
 ## How it works
 
@@ -13,7 +15,9 @@ The full plan is in the Notion page "Technical concept of Plant Nutrition Reposi
    `src/data/content.json`. Incomplete entries are left out and listed in the build report.
 2. `astro build` turns that data into the website in `dist/`.
 3. `.github/workflows/deploy.yml` publishes `dist/` to GitHub Pages. It runs on every code
-   change, every night, on "Run workflow" (Actions tab) and on a Notion webhook.
+   change, every night and on "Run workflow" (Actions tab). It also listens for a
+   `repository_dispatch` event, but instant publishing from Notion is not used
+   (technical concept, section 4).
 
 ## Working locally
 

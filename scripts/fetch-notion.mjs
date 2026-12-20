@@ -332,7 +332,7 @@ function skip(kind, title, notionId, reasons) {
 
 async function main() {
   if (!FIXTURE && !TOKEN) {
-    throw new Error('NOTION_TOKEN is not set. Add it as a GitHub secret (see the technical concept, section 13).');
+    throw new Error('NOTION_TOKEN is not set. Add it as a GitHub secret (see the technical concept, section 14.1).');
   }
   await fs.rm(MEDIA_DIR, { recursive: true, force: true });
   await fs.mkdir(MEDIA_DIR, { recursive: true });
