@@ -3,7 +3,7 @@
 /* Hallmark · waive 42 · nav and footer named in the stamp · chrome follows the Canva layout (SOP section 5) */
 /* Hallmark · waive 44c · page opens with the Canva intro, not a full-screen hero · Sarah wants a short title area so the video and cards start high on the page */
 /* Hallmark · waive 79 · space below the opening block on short test pages · layouts are fixed in Canva; fills with real content */
-/* Hallmark · waive 77 · section count and thin sections on test pages with one entry · count reflects one test concept; real content adds the sections */
+/* Hallmark · waive 77 · thin sections · text columns stay narrow on purpose for readable line length (SOP section 10) */
 /* Hallmark · waive 78 · card titles at 20px under a 40px page title on overview pages · sizes set in SOP section 4 */
 /* Hallmark · waive 25 · explainer and FAQ lines about 85 characters in the Canva column width · Sarah chose the column widths in Canva */
 /* Hallmark · waive 49b · long institution names wrap at tablet width · real names from Notion, never shortened */
@@ -278,6 +278,7 @@ p, ul, ol { margin: 0 0 1em; }
 /* Contribute and Contact */
 /* Page texts (Contribute…): one centred column, like the concept page on tablets */
 .page-text { max-width: 44rem; margin: 0 auto; }
+.form-action { margin: 1.5rem 0; } .form-action .note { margin: 0.8rem auto 0; max-width: 36rem; font-size: var(--fs-small); }
 .not-found { padding: 2rem 0 1rem; } .nf-links, .search-count { margin-top: 1rem; }
 .page-text h2 { margin-top: 3rem; }
 .page-text li { margin-bottom: 0.5rem; }

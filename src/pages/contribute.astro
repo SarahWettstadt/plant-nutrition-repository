@@ -1,7 +1,7 @@
 ---
 // Canva "Page layouts v2", page 10 (Contribute a concept): centred title, the text from the
 // Notion page "Contribute", then the green box with the application button.
-// Text copied from Notion on 19 December 2026; update here when the Notion page changes.
+// Text copied from Notion on 19 December 2026 (one sentence changed 20 December 2026); update here when the Notion page changes.
 import Layout from '../layouts/Layout.astro';
 import FormNote from '../components/FormNote.astro';
 import { FORMS, YOUTUBE_CHANNEL, u } from '../lib/site.js';
@@ -17,7 +17,7 @@ const formLink = { href: FORMS.contribute, target: '_blank', rel: 'noopener' };
     <div class="page-text prose">
       <p class="lead center"><strong>Your expertise, preserved and open to everyone</strong></p>
       <p>Much of what we know about plant nutrition lives in papers, lecture slides and the experience of the scientists who worked it out. Students, advisers and policymakers increasingly look for answers online and through AI tools, and they deserve answers grounded in expert knowledge. The Plant Nutrition Repository makes that knowledge open to everyone, one concept at a time, explained by the scientists who know it best.</p>
-      <p class="center"><a class="button" {...formLink}>Apply to contribute</a></p>
+      <div class="center form-action"><a class="button" {...formLink}>Apply to contribute</a><FormNote /></div>
 
       <h2>Why contribute?</h2>
       <ul>
@@ -25,7 +25,7 @@ const formLink = { href: FORMS.contribute, target: '_blank', rel: 'noopener' };
         <li><strong>Your own profile.</strong> Every contributor has a profile page with their headshot, bio, position, institution, ORCID and links, and appears on our contributor map.</li>
         <li><strong>Reach beyond academia.</strong> Concepts are written for students and professionals and built to be found by search engines, Google Scholar and AI tools, always with you named as the expert behind them.</li>
         <li><strong>Open and credited.</strong> Concepts are published under CC BY 4.0: anyone can reuse them, as long as they credit you.</li>
-        <li><strong>Little time, full control.</strong> It takes about an hour of your time, and nothing becomes public until you have approved it.</li>
+        <li><strong>Little time, full control.</strong> It takes about an hour of your time, and nothing is listed or findable until you have approved it.</li>
       </ul>
 
       <h2>What we need from you</h2>

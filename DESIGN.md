@@ -71,7 +71,7 @@ never typed in directly.
   Concepts, Hubs, Contributors, About, Contact and a search field right. On phones two lines:
   logo and search field; below all five links on one line.
 - Footer: mint bar attached to the bottom edge, rounded top corners, as in Canva: logo left;
-  right-aligned "The Plant Nutrition Repository is a project by Dr. Sarah Wettstadt",
+  right-aligned "The Plant Nutrition Repository is a project by Dr Sarah Wettstadt",
   About · Contact · Contribute, Legal notice · AI Policy & Privacy, YouTube,
   "Content licence: CC BY 4.0 · © 2026 Sarah Wettstadt".
 - Banners (hub and contributor pages): drawn by the site; a mint box without an outline;
@@ -135,11 +135,10 @@ never typed in directly.
 - Buttons: one style everywhere (also share buttons and "About the repository"): forest
   green, white bold text, fully rounded, at least 44 px high; navy on hover; slight press
   effect. Links in text forest green and underlined.
-- Form note, the same on every page, under the buttons that open a Notion form (Give feedback,
-  Propose your concept, Send us a message): "Clicking this button will open a Notion form in a
+- Form note, the same on every page, under every button that opens a Notion form (Give
+  feedback, Apply to contribute, Propose your concept, Send us a message): "Clicking this button will open a Notion form in a
   new tab. All personal data you share with us, we use only to get in contact with you. Read
-  how we handle your data in our AI Policy & Privacy." (component `FormNote.astro`). The
-  "Apply to contribute" button inside the Contribute text has no note.
+  how we handle your data in our AI Policy & Privacy." (component `FormNote.astro`).
 - Contribute and Contact pages: title centred, the Notion text in one centred column (about
   44rem), then the green box with the form button and the form note. The Contribute page also
   has "Apply to contribute" after its first paragraph. The text is copied into the code.
@@ -209,7 +208,7 @@ Hallmark is used only in audit mode (its rules and its checker), never its theme
 | Theme, layout and hero from its library | Not used; Canva and this SOP decide |
 | 63: no middle-dot joined text | Kept in the footer and "Hub · Level" on concept cards |
 | 58, 44c, 79: hero and words-per-screen rules | Not applied; Canva sets the page structure |
-| 77: number of sections | Not applied (test pages have one entry) |
+| 77: thin sections (text narrower than three quarters of the page) | Not applied: text columns stay narrow on purpose so lines are easy to read |
 | Placeholder photos | Not used |
 
 The stamp at the top of `src/styles/global.css` records these exceptions so the checker
