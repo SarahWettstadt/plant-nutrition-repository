@@ -11,9 +11,9 @@ export const FOOTER_YEAR = 2026;
 export const YOUTUBE_CHANNEL = 'https://www.youtube.com/@ScientificPlantNutritionRep';
 
 export const FORMS = {
-  feedback: 'https://microcomms.notion.site/38d72ef449e04812a51e777fd0471d8e',
+  feedback: 'https://microcomms.notion.site/43cc6ab71576807e8359e8b34a1908bf',
   contribute: 'https://microcomms.notion.site/434c6ab71576816f969de555ac778631',
-  contact: 'https://microcomms.notion.site/434c6ab71576817ba5f2ccd0dca594b8',
+  contact: 'https://microcomms.notion.site/43cc6ab71576808298f1da82fa8846c6',
 };
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');

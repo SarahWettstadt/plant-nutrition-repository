@@ -1,6 +1,7 @@
 ---
 // Canva "Page layouts v2", page 2 (Concept item).
 import Layout from '../../layouts/Layout.astro';
+import FormNote from '../../components/FormNote.astro';
 import Blocks from '../../components/Blocks.astro';
 import RichText from '../../components/RichText.astro';
 import Video from '../../components/Video.astro';
@@ -183,7 +184,7 @@ if (c.faqs.length) {
       <h2>Do you have a question about {c.title}?</h2>
       <p>Tell us what you would like to know, or what was unclear.</p>
       <a class="button" href={FORMS.feedback} target="_blank" rel="noopener">Give feedback</a>
-      <p class="note">Clicking this button will open a Notion form in a new tab.</p>
+      <FormNote />
     </section>
   </div>
 </Layout>

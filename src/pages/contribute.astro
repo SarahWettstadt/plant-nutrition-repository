@@ -3,6 +3,7 @@
 // Notion page "Contribute", then the green box with the application button.
 // Text copied from Notion on 19 December 2026; update here when the Notion page changes.
 import Layout from '../layouts/Layout.astro';
+import FormNote from '../components/FormNote.astro';
 import { FORMS, YOUTUBE_CHANNEL, u } from '../lib/site.js';
 const formLink = { href: FORMS.contribute, target: '_blank', rel: 'noopener' };
 ---
@@ -48,7 +49,7 @@ const formLink = { href: FORMS.contribute, target: '_blank', rel: 'noopener' };
 
     <section class="cta">
       <a class="button" {...formLink}>Propose your concept</a>
-      <p class="note">Clicking this button will open a Notion form in a new tab.</p>
+      <FormNote />
     </section>
   </div>
 </Layout>

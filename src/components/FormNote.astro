@@ -1,0 +1,6 @@
+---
+// Note under every button that opens a Notion form (decided 20 December 2026).
+// An extra sentence can be passed as the slot (Contact page).
+import { u } from '../lib/site.js';
+---
+<p class="note">Clicking this button will open a Notion form in a new tab. <slot />Read how we handle your data in our <a href={u('ai-policy-privacy/')}>AI Policy & Privacy</a>.</p>

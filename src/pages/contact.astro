@@ -1,17 +1,28 @@
 ---
-// Canva "Page layouts v2", page 11 (Contact).
+// Canva "Page layouts v2", page 11 (Contact): centred title, the text from the Notion page
+// "Contact", then the green box with the button to the form "Reach out to us".
+// Text copied from Notion on 20 December 2026; update here when the Notion page changes.
 import Layout from '../layouts/Layout.astro';
-import { FORMS } from '../lib/site.js';
+import FormNote from '../components/FormNote.astro';
+import { FORMS, u } from '../lib/site.js';
 ---
-<Layout title="Contact" description="Get in touch with The Plant Nutrition Repository.">
+<Layout
+  title="Get in touch"
+  seoTitle="Contact The Plant Nutrition Repository"
+  description="Ask a question, report an error, suggest a topic or give feedback on The Plant Nutrition Repository."
+>
   <div class="wrap">
-    <h1 class="page-title">Contact</h1>
-    <div class="split">
-      <div class="prose"><p class="empty">The text from the Notion page “Contact” will appear here: intro, reasons to get in touch, response time, LinkedIn and privacy note.</p></div>
-      <div class="action">
-        <a class="button" href={FORMS.contact} target="_blank" rel="noopener">Send us a message</a>
-        <p style="margin:0.8rem 0 0;font-size:0.9rem">Opens the contact form in a new tab.</p>
-      </div>
+    <h1 class="page-title">Get in touch</h1>
+    <div class="page-text prose">
+      <p class="lead center"><strong>Questions, corrections or ideas for a concept?</strong></p>
+      <p>Whether you are learning, teaching or researching plant nutrition, we would like to hear from you. Tell us what you would like explained, point out an error, suggest a topic or ask about working with us. Your question could become our next concept.</p>
+      <p>We read every message and reply within two weeks.</p>
+      <p>Would you like to contribute a video? Read our <a href={u('contribute/')}>Contribute</a> page and apply through the form there.</p>
     </div>
+
+    <section class="cta">
+      <a class="button" href={FORMS.contact} target="_blank" rel="noopener">Send us a message</a>
+      <FormNote>We use your name and email address only to reply to your message. </FormNote>
+    </section>
   </div>
 </Layout>
