@@ -1,6 +1,6 @@
 # Design rules: The Plant Nutrition Repository
 
-Copy of the Notion SOP "Plant Nutrition Design and Branding" (15 December 2026).
+Copy of the Notion SOP "Plant Nutrition Design and Branding" (20 December 2026).
 The Notion page is the original; update this file after every change there.
 Read this before any change to how the site looks or behaves. It records only what is
 specific to this site: brand, page rules and where we deliberately differ from the design
@@ -88,7 +88,8 @@ never typed in directly.
   Then "See where [name] is based:" with the world map (their country shaded), then
   "Concepts led by [name]" (six per row).
 - Home page: welcome title, intro, "About the repository"; "Explore our latest concepts on
-  plant nutrition" (four); "Learn about plant nutrition hubs" (up to eight); contributors (four); "Where our scientific contributors come from" with the
+  plant nutrition" (four); "Learn about plant nutrition hubs" (up to eight); "Get to know our
+  scientific contributors" (four); "Where our scientific contributors come from" with the
   world map; the "Contribute a concept" box, whose button leads to the Contribute page.
 - World map: sea pale leaf, land white, borders navy (light borders in dark mode). Countries
   shaded by number of contributors: 1 leaf green, 2 to 3 forest green, 4 or more navy, with a
@@ -134,6 +135,14 @@ never typed in directly.
 - Buttons: one style everywhere (also share buttons and "About the repository"): forest
   green, white bold text, fully rounded, at least 44 px high; navy on hover; slight press
   effect. Links in text forest green and underlined.
+- Form note, the same on every page, under the buttons that open a Notion form (Give feedback,
+  Propose your concept, Send us a message): "Clicking this button will open a Notion form in a
+  new tab. All personal data you share with us, we use only to get in contact with you. Read
+  how we handle your data in our AI Policy & Privacy." (component `FormNote.astro`). The
+  "Apply to contribute" button inside the Contribute text has no note.
+- Contribute and Contact pages: title centred, the Notion text in one centred column (about
+  44rem), then the green box with the form button and the form note. The Contribute page also
+  has "Apply to contribute" after its first paragraph. The text is copied into the code.
 - Home section headings: title left, "See all…" right on the same line; on phones the title,
   then the cards, then "See all…" right-aligned below. Headings that need two lines fill the first
   line and never leave a single word on the last line.
@@ -164,11 +173,6 @@ never typed in directly.
 | Leaf green on white | 2.5:1 | No |
 
 - Keyboard focus: navy outline on every link, button and field.
-- Form note, the same under every form button in a green box or at the end of a page (Give
-  feedback, Propose your concept, Send us a message): "Clicking this button will open a Notion
-  form in a new tab. All personal data you share with us, we use only to get in contact with
-  you. Read how we handle your data in our AI Policy & Privacy." (component `FormNote.astro`).
-  The "Apply to contribute" button inside the Contribute text has no note.
 - Form fields have a forest-green edge (contrast at least 3:1).
 - Device settings respected: reduce motion, reduce transparency, more contrast.
 - Alt text on every image (empty for decorative ones); logical heading order; text can be
