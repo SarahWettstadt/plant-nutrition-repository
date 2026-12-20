@@ -5,10 +5,10 @@ import SearchForm from '../components/SearchForm.astro';
 import { u } from '../lib/site.js';
 ---
 <Layout title="Page not found" description="This page does not exist.">
-  <div class="wrap center" style="padding:2rem 0 1rem">
+  <div class="wrap center not-found">
     <h1 class="page-title">Page not found</h1>
     <p>This page may have moved. Search for it, or start from one of these pages.</p>
     <SearchForm big id="nf-q" />
-    <p style="margin-top:1rem"><a href={u('concepts/')}>Concepts</a> · <a href={u('hubs/')}>Hubs</a> · <a href={u('contributors/')}>Contributors</a> · <a href={u('')}>Home</a></p>
+    <p class="nf-links"><a href={u('concepts/')}>Concepts</a> · <a href={u('hubs/')}>Hubs</a> · <a href={u('contributors/')}>Contributors</a> · <a href={u('')}>Home</a></p>
   </div>
 </Layout>

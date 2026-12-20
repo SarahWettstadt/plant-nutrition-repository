@@ -53,9 +53,9 @@ const sorted = [...byCountry].sort((a, b) => a[0].localeCompare(b[0]));
   </svg>
   {!highlightSet && (
     <ul class="map-legend" aria-label="Legend">
-      <li><span style="background:var(--map-1)"></span>1 contributor</li>
-      <li><span style="background:var(--map-2)"></span>2 to 3 contributors</li>
-      <li><span style="background:var(--map-3)"></span>4 or more contributors</li>
+      <li><span class="m1"></span>1 contributor</li>
+      <li><span class="m2"></span>2 to 3 contributors</li>
+      <li><span class="m3"></span>4 or more contributors</li>
     </ul>
   )}
 </figure>
