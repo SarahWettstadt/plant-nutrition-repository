@@ -145,7 +145,9 @@ never typed in directly.
   has "Apply to contribute", with the form note, after its first paragraph.
 - Home section headings: title left, "See all…" right on the same line; on phones the title,
   then the cards, then "See all…" right-aligned below. Headings that need two lines fill the first
-  line and never leave a single word on the last line.
+  line and never leave a single word on the last line. Words and names never break across lines,
+  hyphenated ones included (only long web addresses may break). Both are applied after the
+  build by `scripts/no-orphans.mjs`; headings inside cards are left as they are.
 - Phones and tablets: phone up to 760 px, tablet up to 1024 px. Every page works at 390, 768
   and 1280 px without sideways scrolling. Below 1024 px: concept page in one centred column
   (about 44rem) with the explainer without its box; contributor page in one centred column
@@ -210,7 +212,7 @@ Hallmark is used only in audit mode (its rules and its checker), never its theme
 | 63: no middle-dot joined text | Kept in the footer, "Hub · Level" on concept cards and the page-not-found links |
 | 42: standard header and footer named in the stamp | Named; they follow the Canva layout |
 | 78: section headings at least 40 px | Not applied; section headings are 26 px (section 4) |
-| 25: text lines of 45 to 75 characters | Not applied; explainer and FAQ lines run to about 85 characters in the Canva column widths |
+| 25: text lines of 45 to 75 characters | Applied to the FAQ (about 70 characters a line); not applied to the explainer, the heart of each concept, which keeps its wider column (about 85 characters) |
 | 49b: links and labels must not wrap | Not applied; long institution names wrap at tablet width, never shortened |
 | 58, 44c, 79: hero and words-per-screen rules | Not applied; Canva sets the page structure |
 | 77: thin sections (text narrower than three quarters of the page) | Not applied: text columns stay narrow on purpose so lines are easy to read |

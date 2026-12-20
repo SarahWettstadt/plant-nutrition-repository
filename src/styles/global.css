@@ -5,7 +5,7 @@
 /* Hallmark · waive 79 · space below the opening block on short test pages · layouts are fixed in Canva; fills with real content */
 /* Hallmark · waive 77 · thin sections · text columns stay narrow on purpose for readable line length (SOP section 10) */
 /* Hallmark · waive 78 · section headings at 26px, below the 40px Hallmark expects · sizes set in SOP section 4 */
-/* Hallmark · waive 25 · explainer and FAQ lines about 85 characters in the Canva column width · Sarah chose the column widths in Canva */
+/* Hallmark · waive 25 · explainer lines about 85 characters in the Canva column width · the explainer is the heart of each concept and keeps its space (SOP section 10); FAQ answers follow the rule */
 /* Hallmark · waive 49b · long institution names wrap at tablet width · real names from Notion, never shortened */
 /* Hallmark exception (Floor 58, not waivable in Hallmark, accepted by the SOP section 10): concept and contributor pages carry more text per screen and more blocks above the first action than Hallmark allows; content and order follow the Canva layout */
 
@@ -66,7 +66,7 @@ img { max-width: 100%; height: auto; display: block; }
 ::selection { background: var(--mint); color: var(--ink); }
 a { color: var(--forest); text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
 a:hover { color: var(--navy); }
-h1, h2, h3 { color: var(--navy); margin: 1.6em 0 0.5em; overflow-wrap: break-word; min-width: 0; text-wrap: pretty; }
+h1, h2, h3 { color: var(--navy); margin: 1.6em 0 0.5em; min-width: 0; text-wrap: pretty; }
 h1 { font-size: var(--fs-title); font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
 h2 { font-size: var(--fs-section); font-weight: 700; line-height: 1.3; }
 h3 { font-size: var(--fs-card); font-weight: 700; line-height: 1.2; }
@@ -199,7 +199,7 @@ p, ul, ol { margin: 0 0 1em; }
 .side-info h2 { font-size: var(--fs-card); margin: 0 0 0.6rem; }
 .side-info .refs-title { margin-top: 2rem; }
 .references { list-style: none; padding: 0; margin: 0; }
-.references li { margin: 0 0 0.6rem; overflow-wrap: anywhere; }
+.references li { margin: 0 0 0.6rem; }
 .takeaways ul { margin: 0; padding-left: 1.2rem; }
 .takeaways li { margin-bottom: 0.5rem; }
 .takeaways li:last-child { margin-bottom: 0; }
@@ -212,7 +212,8 @@ p, ul, ol { margin: 0 0 1em; }
 .visual { max-width: 40rem; margin: var(--gap-section) auto; text-align: center; }
 .visual img { margin: 0 auto; border-radius: var(--radius-s); }
 .visual figcaption { font-size: var(--fs-small); color: var(--muted); margin-top: 0.6rem; }
-.faq { max-width: 46rem; margin: var(--gap-section) 0; }
+/* FAQ answers follow Hallmark rule 25 (45 to 75 characters a line); the explainer keeps its wider column */
+.faq { max-width: 54ch; margin-block: var(--gap-section); }
 .faq h2 { margin: 0 0 0.6rem; }
 .faq details { border-bottom: 1px solid var(--line); padding: 0.8rem 0; }
 .faq summary, .toggle > summary { cursor: pointer; font-weight: 700; color: var(--navy); }
@@ -263,7 +264,10 @@ p, ul, ol { margin: 0 0 1em; }
 .profile .facts { padding-top: 0; }
 .facts { list-style: none; padding-left: 0; margin: 0; }
 .facts b { font-weight: 700; }
-.facts li { margin-bottom: 0.3rem; overflow-wrap: anywhere; }
+.facts li { margin-bottom: 0.3rem; }
+/* Words and names never break inside; only long web addresses may break */
+.references a, .facts a { overflow-wrap: anywhere; }
+.nowrap { white-space: nowrap; } /* hyphenated words, set by scripts/no-orphans.mjs */
 @media (max-width: 1024px) {
   .profile { grid-template-columns: minmax(0, 1fr); max-width: 42rem; margin-left: auto; margin-right: auto; }
   .profile .facts { order: -1; }
