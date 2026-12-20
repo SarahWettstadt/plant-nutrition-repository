@@ -14,7 +14,7 @@ The Canva layouts are wireframes: they decide what goes where. The wording comes
 Notion pages and this SOP; text in Canva can be out of date. Colours, fonts and sizes come
 from this SOP.
 
-1. Page layouts: the Canva design "Page layouts v2" (13 pages: home, concept, hub, all hubs,
+1. Page layouts: the Canva design "Page layouts v2" (a "Read me" page, then 13 layouts: home, concept, hub, all hubs,
    scientific contributor, all contributors, all concepts, contribute, contact, search
    results, page not found): https://canva.link/aaujvlzxeup9bad
 2. This SOP.
