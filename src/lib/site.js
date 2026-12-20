@@ -2,7 +2,7 @@ import content from '../data/content.json';
 
 export const SITE_NAME = 'The Plant Nutrition Repository';
 export const TAGLINE = 'How plants feed, explained by the scientists who worked it out.';
-// Search engines stay out until launch day (technical concept, 14.4).
+// Search engines stay out until launch day (technical concept, 13.4).
 export const INDEXING = import.meta.env.INDEXING === 'true' || process.env.INDEXING === 'true';
 
 // Footer year: set by hand, changed only after a major update of the site (SOP section 12).

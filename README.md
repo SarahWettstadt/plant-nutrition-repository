@@ -5,7 +5,7 @@ only holds the code that turns it into a static website (Astro), built and publi
 GitHub Actions on GitHub Pages.
 
 The full plan is in the Notion page "Technical concept of Plant Nutrition Repository"
-(section 14 has the exact facts for building agents; section 15 is the inbox where other
+(section 13 has the exact facts for building agents; section 99 is the inbox where other
 agents leave change requests). Design rules: read `DESIGN.md` before changing how the site looks.
 
 ## How it works

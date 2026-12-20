@@ -236,7 +236,7 @@ Expected result: no findings except rule 58 (accepted above).
 4. Update this file.
 
 Other agents do not edit the SOP or this file: they leave requests in the agent inbox of the
-technical concept (section 15), and Claude works them in.
+technical concept (section 99), and Claude works them in.
 
 ## 12. Footer year
 

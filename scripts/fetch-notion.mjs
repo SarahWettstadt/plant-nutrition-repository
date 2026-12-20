@@ -4,7 +4,7 @@
 // Runs before `astro build`. Needs the read-only NOTION_TOKEN (GitHub secret).
 // With NOTION_FIXTURE=1 it reads local test data from fixtures/ instead of Notion.
 //
-// Safety rules (see the technical concept, section 14.2):
+// Safety rules (see the technical concept, section 13.2):
 // - only entries with a published Progress are read;
 // - a published entry that lacks an essential field is skipped and named in the build report;
 // - a renamed or deleted Notion property stops the build, so the old website stays online.
@@ -332,7 +332,7 @@ function skip(kind, title, notionId, reasons) {
 
 async function main() {
   if (!FIXTURE && !TOKEN) {
-    throw new Error('NOTION_TOKEN is not set. Add it as a GitHub secret (see the technical concept, section 14.1).');
+    throw new Error('NOTION_TOKEN is not set. Add it as a GitHub secret (see the technical concept, section 13.1).');
   }
   await fs.rm(MEDIA_DIR, { recursive: true, force: true });
   await fs.mkdir(MEDIA_DIR, { recursive: true });
