@@ -164,12 +164,11 @@ never typed in directly.
 | Leaf green on white | 2.5:1 | No |
 
 - Keyboard focus: navy outline on every link, button and field.
-- Form note under the form buttons in green boxes and at the end of pages (Give feedback,
-  Propose your concept, Send us a message): "Clicking this button will open a Notion form in
-  a new tab. Read how we handle your data in our AI Policy & Privacy." (component
-  `FormNote.astro`). The Contact page adds "We use your name and email address only to reply
-  to your message." before the last sentence. The "Apply to contribute" button inside the
-  Contribute text has no note.
+- Form note, the same under every form button in a green box or at the end of a page (Give
+  feedback, Propose your concept, Send us a message): "Clicking this button will open a Notion
+  form in a new tab. All personal data you share with us, we use only to get in contact with
+  you. Read how we handle your data in our AI Policy & Privacy." (component `FormNote.astro`).
+  The "Apply to contribute" button inside the Contribute text has no note.
 - Form fields have a forest-green edge (contrast at least 3:1).
 - Device settings respected: reduce motion, reduce transparency, more contrast.
 - Alt text on every image (empty for decorative ones); logical heading order; text can be
