@@ -13,7 +13,8 @@ agents leave change requests). Design rules: read `DESIGN.md` before changing ho
 1. `scripts/fetch-notion.mjs` reads every published concept, hub and contributor from Notion
    (read-only key in the `NOTION_TOKEN` secret), downloads and optimises the images and writes
    `src/data/content.json`. Incomplete entries are left out and listed in the build report.
-2. `astro build` turns that data into the website in `dist/`.
+2. `astro build` turns that data into the website in `dist/`; `scripts/no-orphans.mjs` then keeps
+   the last two words of every heading together (no heading ends on a single word).
 3. `.github/workflows/deploy.yml` publishes `dist/` to GitHub Pages. It runs on every code
    change, every night and on "Run workflow" (Actions tab). It also listens for a
    `repository_dispatch` event, but instant publishing from Notion is not used

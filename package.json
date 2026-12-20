@@ -6,8 +6,8 @@
   "description": "The Plant Nutrition Repository website, built from Notion with Astro.",
   "scripts": {
     "fetch": "node scripts/fetch-notion.mjs",
-    "build": "node scripts/fetch-notion.mjs && astro build",
-    "build:fixture": "NOTION_FIXTURE=1 node scripts/fetch-notion.mjs && astro build",
+    "build": "node scripts/fetch-notion.mjs && astro build && node scripts/no-orphans.mjs",
+    "build:fixture": "NOTION_FIXTURE=1 node scripts/fetch-notion.mjs && astro build && node scripts/no-orphans.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
