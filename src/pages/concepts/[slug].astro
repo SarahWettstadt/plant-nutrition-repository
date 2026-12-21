@@ -53,7 +53,7 @@ const jsonLd = structuredData(Astro.site).concept(c, person, hubList);
       <h1>{c.title}</h1>
       <p class="lead">{c.metadescription}</p>
       <div class="outline-box">
-        <p class="box-label">Learning objectives:</p>
+        <p class="box-label">Learning objectives</p>
         <p><RichText rich={c.learningObjectives} /></p>
       </div>
     </header>
@@ -63,7 +63,7 @@ const jsonLd = structuredData(Astro.site).concept(c, person, hubList);
     <div class="concept-cols">
       <div>
         <section class="outline-box takeaways" aria-labelledby="takeaways-h">
-          <h2 class="box-label" id="takeaways-h">Key takeaways:</h2>
+          <h2 class="box-label" id="takeaways-h">Key takeaways</h2>
           <ul>{c.keyTakeaways.map((k) => <li><RichText rich={k} /></li>)}</ul>
         </section>
         <article class="outline-box prose"><Blocks blocks={body} /></article>
@@ -99,7 +99,7 @@ const jsonLd = structuredData(Astro.site).concept(c, person, hubList);
 
     {(c.faqs.length > 0 || transcript) && (
       <section class="faq">
-        <h2>Frequently asked questions:</h2>
+        <h2>Frequently asked questions</h2>
         {c.faqs.map((f) => <details><summary>{f.q}</summary><p><RichText rich={f.a} /></p></details>)}
         {transcript && (
           <details>

@@ -39,7 +39,7 @@ const jsonLd = structuredData(Astro.site).person(p);
       </ul>
     </div>
     <section class="map-section">
-      <h2>See where {p.name} is based:</h2>
+      <h2>See where {p.name} is based</h2>
       <WorldMap people={[p]} highlight={p.countries} list={false} label={`World map showing ${p.countries.join(' and ')}, where ${p.name} is based`} />
     </section>
     <section class="block">

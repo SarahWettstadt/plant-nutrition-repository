@@ -51,7 +51,7 @@ never typed in directly.
 | --- | --- | --- | --- | --- |
 | Banner name | Cinzel Decorative, bold | 44 px | 28 px | 1.2 |
 | Page title | Lato, regular | 40 px | 30 px | 1.2 |
-| Section heading ("Key takeaways:", "Explore more concepts in…") | Lato, bold | 26 px | 22 px | 1.3 |
+| Section heading ("Key takeaways", "Explore more concepts in…") | Lato, bold | 26 px | 22 px | 1.3 |
 | Card title, small heading | Lato, bold | 20 px | 19 px | 1.2 |
 | Metadescription under the title | Lato, regular | 19 px | 18 px | 1.5 |
 | Body text, lists, explainer, card details | Lato, regular | 17 px | 17 px | 1.65 |
@@ -105,10 +105,10 @@ never typed in directly.
   cards on hub pages) has the same title style: card title size, navy, not underlined; on hover
   forest green and underlined.
 - Concept page order: title; metadescription as plain text; box "Learning objectives:";
-  video; two columns (left: box "Key takeaways:", explainer in a box; right: share buttons,
+  video; two columns (left: box "Key takeaways", explainer in a box; right: share buttons,
   info text, "Learn more about [title]" with the references one per line, no bullets or numbers, styled
   like the info text); visual with caption;
-  "Frequently asked questions:" with each FAQ and the transcript as toggles; "[title] was
+  "Frequently asked questions" with each FAQ and the transcript as toggles; "[title] was
   led, evaluated and reviewed by [contributor], an expert in [hub]" next to "Watch more
   videos by [contributor]"; "Explore more concepts in [hub]"; "Learn more about [tags]";
   feedback (no box): heading, "Tell us what you would like to know, or what was unclear.",
@@ -245,5 +245,5 @@ hand only after a major update, never automatically.
 
 ## 13. Writing on the website
 
-British English everywhere (pages declare `en-GB`); "Dr" without a full stop; no Oxford comma; labels and buttons in sentence case; the site
+British English everywhere (pages declare `en-GB`); "Dr" without a full stop; no Oxford comma; labels and buttons in sentence case; headings and labels never end in a colon; the site
 name is always "The Plant Nutrition Repository".
