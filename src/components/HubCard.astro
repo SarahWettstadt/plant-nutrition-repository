@@ -1,10 +1,9 @@
 ---
-// Hub card: name, one-line description, number of concepts.
+// Hub card: name and one-line description.
 import type { Hub } from '../lib/types';
-import { hubUrl, conceptsInHub } from '../lib/site.js';
+import { hubUrl } from '../lib/site.js';
 interface Props { hub: Hub; level?: 2 | 3 }
 const { level = 3, hub: h } = Astro.props;
-const n = conceptsInHub(h.id).length;
 const H = `h${level}`;
 ---
 <article class="card hub-card">
@@ -12,7 +11,6 @@ const H = `h${level}`;
     <div class="body">
       <H>{h.name}</H>
       <p>{h.metadescription}</p>
-      <p class="meta">{n} concept{n === 1 ? '' : 's'}</p>
     </div>
   </a>
 </article>

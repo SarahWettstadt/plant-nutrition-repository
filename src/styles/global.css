@@ -140,7 +140,7 @@ p, ul, ol { margin: 0 0 1em; }
 .home-section > h2 { grid-area: title; margin: 0 0 1rem; }
 .home-section > .see-all { grid-area: more; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .home-section > .see-all:hover { text-decoration: underline; }
-.home-section > .section-intro { grid-area: intro; margin: -0.4rem 0 1.25rem; max-width: 40rem; }
+.home-section > .section-intro { grid-area: intro; margin: -0.4rem 0 1.25rem; }
 .home-section > .grid, .home-section > .empty { grid-area: list; }
 @media (max-width: 760px) {
   .home-section { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'title' 'intro' 'list' 'more'; }

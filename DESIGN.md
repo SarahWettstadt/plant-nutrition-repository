@@ -100,8 +100,8 @@ never typed in directly.
   clicking or tapping it shows that country's contributors (with links) below the map.
   Without JavaScript the full list is shown.
 - World map: drawn when the site is built from open map data, no map service.
-- Cards: concept (thumbnail 16:9 and title; hub and level on "Explore all concepts"), hub
-  (name, one-line description, number of concepts), contributor (round headshot, name,
+- Cards: concept (thumbnail 16:9 and title; hub and level on the home page and "Explore all concepts"), hub
+  (name, one-line description), contributor (round headshot, name,
   position and institution; hubs on the all-contributors page). Rounded 16 px, pale card
   background, no shadows, never a card inside a card. Every card (also the small contributor
   cards on hub pages) has the same title style: card title size, navy, not underlined; on hover
