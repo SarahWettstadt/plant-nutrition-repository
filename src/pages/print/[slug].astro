@@ -1,0 +1,111 @@
+---
+// Print version of a concept, turned into /pdf/[slug].pdf by scripts/pdf.mjs and then deleted
+// from the site. Layout: Canva "Page layouts v2", page 15 (PDF export). Only concepts with a
+// PDF (approved, PDF Ready or Zenodo published, DOI reserved) get one.
+import '@fontsource/lato/400.css';
+import '@fontsource/lato/400-italic.css';
+import '@fontsource/lato/700.css';
+import '@fontsource/cinzel-decorative/700.css';
+import '../../styles/print.css';
+import Blocks from '../../components/Blocks.astro';
+import RichText from '../../components/RichText.astro';
+import Img from '../../components/Img.astro';
+import {
+  SITE_NAME, allConcepts, hubById, contributorById, conceptUrl, formatDate, splitTranscript, u,
+} from '../../lib/site.js';
+import { citation, LICENCE } from '../../lib/pdf.js';
+
+export function getStaticPaths() {
+  return allConcepts.filter((c) => c.pdfDoi).map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const person = contributorById[c.contributor];
+const hubNames = c.hubs.map((id) => hubById[id]?.name).filter(Boolean);
+const { body } = splitTranscript(c.body);
+const doiUrl = `https://doi.org/${c.pdfDoi}`;
+const pageUrl = new URL(conceptUrl(c), Astro.site).href;
+const videoUrl = `https://www.youtube.com/watch?v=${c.youtubeId}`;
+const cite = citation(c, person);
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{c.title}</title>
+    <meta name="author" content={person.name} />
+    <meta name="description" content={c.metadescription} />
+  </head>
+  <body class="print">
+    <header class="banner">
+      <img src={u('brand/logo-mark.png')} alt="" width="64" height="64" />
+      <p>{SITE_NAME}</p>
+    </header>
+
+    <main>
+      <h1>{c.title}</h1>
+      <p class="lines">
+        Video by {person.name}<br />
+        <RichText rich={person.position.map((r) => ({ ...r, href: null }))} />, <RichText rich={person.institution.map((r) => ({ ...r, href: null }))} />
+        {person.orcid && <><br />ORCID: <a href={person.orcid}>{person.orcid}</a></>}
+        <br />DOI: <a href={doiUrl}>{doiUrl}</a>
+      </p>
+
+      <p class="lead">{c.metadescription}</p>
+
+      <p class="lines">
+        The video can be watched at <a href={videoUrl}>{videoUrl}</a>.<br />
+        The full concept is available at <a href={pageUrl}>{pageUrl}</a>.
+      </p>
+
+      <p class="lines">
+        Text drafted from the transcript with AI assistance, edited by Sarah Wettstadt and approved by {person.name}<br />
+        {hubNames.length > 1 ? 'Hubs' : 'Hub'}: {hubNames.join(', ')}<br />
+        Level: {c.level}<br />
+        Published on: {formatDate(c.published)}
+        {c.reviewedOn && <><br />Reviewed on: {formatDate(c.reviewedOn)}</>}
+        {c.version && <><br />Version {c.version}</>}
+      </p>
+
+      <section>
+        <h2>Learning objectives</h2>
+        <p><RichText rich={c.learningObjectives} /></p>
+      </section>
+
+      <section>
+        <h2>Key takeaways</h2>
+        <ul class="plain">{c.keyTakeaways.map((k) => <li><RichText rich={k} /></li>)}</ul>
+      </section>
+
+      <article class="explainer">
+        <h2>{c.title}</h2>
+        <Blocks blocks={body} level={3} />
+      </article>
+
+      {c.visual && (
+        <figure>
+          <Img image={c.visual} alt={c.visualAlt} loading="eager" />
+          {c.visualCaption && <figcaption><RichText rich={c.visualCaption} /></figcaption>}
+        </figure>
+      )}
+
+      {c.faqs.length > 0 && (
+        <section>
+          <h2>Frequently asked questions</h2>
+          {c.faqs.map((f) => <><h3>{f.q}</h3><p><RichText rich={f.a} /></p></>)}
+        </section>
+      )}
+
+      <section>
+        <h2>References</h2>
+        <ul class="plain references">{c.references.map((r) => <li><RichText rich={r} /></li>)}</ul>
+      </section>
+
+      <section class="keep">
+        <h2>How to cite this concept</h2>
+        <p>{cite}</p>
+        <p>Licence: {LICENCE.name}, <a href={LICENCE.url}>{LICENCE.url}</a>. You may share and adapt this work if you credit the author.</p>
+      </section>
+    </main>
+  </body>
+</html>

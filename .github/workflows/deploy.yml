@@ -32,6 +32,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Browser for the concept PDFs. If this fails, the website is still built and published;
+      # the build report names the PDFs that could not be made.
+      - name: Install the PDF browser
+        continue-on-error: true
+        run: npx playwright install --with-deps --only-shell chromium
       - name: Read Notion and build the website
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}

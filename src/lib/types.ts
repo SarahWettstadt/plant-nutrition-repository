@@ -45,6 +45,8 @@ export interface Concept {
   youtubeUrl: string; youtubeId: string; thumbnail: Image | null;
   /** Shown only when Progress is Zenodo published and the contributor has approved. */
   doi: string | null;
+  /** Set only when a PDF is built: approved, PDF Ready or Zenodo published, DOI reserved. */
+  pdfDoi: string | null;
   approved: boolean;
   body: Block[];
 }

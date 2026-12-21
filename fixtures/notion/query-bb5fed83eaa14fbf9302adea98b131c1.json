@@ -2430,6 +2430,1232 @@
      }
     }
    }
+  },
+  {
+   "object": "page",
+   "id": "416c6ab7-1576-8065-a251-000000000005",
+   "properties": {
+    "Concept title": {
+     "type": "title",
+     "title": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Breeding for nutrient use efficiency",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Breeding for nutrient use efficiency",
+       "href": null
+      }
+     ]
+    },
+    "Slug": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "breeding-for-nutrient-use-efficiency",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "breeding-for-nutrient-use-efficiency",
+       "href": null
+      }
+     ]
+    },
+    "Progress": {
+     "type": "status",
+     "status": {
+      "name": "PDF Ready"
+     }
+    },
+    "Metadescription": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "These four indicators give breeders concrete, measurable targets rather than a vague aspiration.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "These four indicators give breeders concrete, measurable targets rather than a vague aspiration.",
+       "href": null
+      }
+     ]
+    },
+    "Level": {
+     "type": "select",
+     "select": {
+      "name": "Intermediate"
+     }
+    },
+    "Published": {
+     "type": "date",
+     "date": {
+      "start": "2026-11-12"
+     }
+    },
+    "Reviewed on": {
+     "type": "date",
+     "date": {
+      "start": "2026-11-12"
+     }
+    },
+    "Version No": {
+     "type": "number",
+     "number": 2
+    },
+    "Learning objectives": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Learn about genetic improvement about plants.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Learn about genetic improvement about plants.",
+       "href": null
+      }
+     ]
+    },
+    "Key takeaway 1": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Researchers screen genetic resources, such as gene banks, breeding lines, and wild relatives, to identify genes or alleles associated with better nutrient uptake or utilization",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Researchers screen genetic resources, such as gene banks, breeding lines, and wild relatives, to identify genes or alleles associated with better nutrient uptake or utilization",
+       "href": null
+      }
+     ]
+    },
+    "Key takeaway 2": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "They then introduce these genes into high-performing elite cultivars, either through marker-assisted selection or genetic engineering methods such as gene editing",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "They then introduce these genes into high-performing elite cultivars, either through marker-assisted selection or genetic engineering methods such as gene editing",
+       "href": null
+      }
+     ]
+    },
+    "Key takeaway 3": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Candidate lines undergo rigorous, multi-season, multi-location field testing to confirm the gains hold up under real growing conditions",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Candidate lines undergo rigorous, multi-season, multi-location field testing to confirm the gains hold up under real growing conditions",
+       "href": null
+      }
+     ]
+    },
+    "Key takeaway 4": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Test Run 1",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Test Run 1",
+       "href": null
+      }
+     ]
+    },
+    "Scientific reference 1": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Issue Brief “",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Issue Brief “",
+       "href": null
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": "Genetic Approaches for Improving Nutrient Use Efficiency in Crops",
+        "link": {
+         "url": "https://sprpn.org/issue-brief/genetic-approaches-for-improving-nutrient-use-efficiency-in-crops/"
+        }
+       },
+       "annotations": {
+        "bold": true,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Genetic Approaches for Improving Nutrient Use Efficiency in Crops",
+       "href": "https://sprpn.org/issue-brief/genetic-approaches-for-improving-nutrient-use-efficiency-in-crops/"
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": "”. SPRPN. 2026",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "”. SPRPN. 2026",
+       "href": null
+      }
+     ]
+    },
+    "Scientific reference 2": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Issue Brief “",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Issue Brief “",
+       "href": null
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": "Genetic Approaches for Improving Nutrient Use Efficiency in Crops",
+        "link": {
+         "url": "https://sprpn.org/issue-brief/genetic-approaches-for-improving-nutrient-use-efficiency-in-crops/"
+        }
+       },
+       "annotations": {
+        "bold": true,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Genetic Approaches for Improving Nutrient Use Efficiency in Crops",
+       "href": "https://sprpn.org/issue-brief/genetic-approaches-for-improving-nutrient-use-efficiency-in-crops/"
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": "”. SPRPN. 2026",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "”. SPRPN. 2026",
+       "href": null
+      }
+     ]
+    },
+    "Scientific reference 3": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Issue Brief “",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Issue Brief “",
+       "href": null
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": "Genetic Approaches for Improving Nutrient Use Efficiency in Crops",
+        "link": {
+         "url": "https://sprpn.org/issue-brief/genetic-approaches-for-improving-nutrient-use-efficiency-in-crops/"
+        }
+       },
+       "annotations": {
+        "bold": true,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Genetic Approaches for Improving Nutrient Use Efficiency in Crops",
+       "href": "https://sprpn.org/issue-brief/genetic-approaches-for-improving-nutrient-use-efficiency-in-crops/"
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": "”. SPRPN. 2026",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "”. SPRPN. 2026",
+       "href": null
+      }
+     ]
+    },
+    "Scientific reference 4": {
+     "type": "rich_text",
+     "rich_text": []
+    },
+    "Scientific reference 5": {
+     "type": "rich_text",
+     "rich_text": []
+    },
+    "Scientific reference 6": {
+     "type": "rich_text",
+     "rich_text": []
+    },
+    "FAQ question 1": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Is this a test run 1?",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Is this a test run 1?",
+       "href": null
+      }
+     ]
+    },
+    "FAQ answer 1": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Yes! 1",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Yes! 1",
+       "href": null
+      }
+     ]
+    },
+    "FAQ question 2": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Is this a test run 2?",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Is this a test run 2?",
+       "href": null
+      }
+     ]
+    },
+    "FAQ answer 2": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Yes! 2",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Yes! 2",
+       "href": null
+      }
+     ]
+    },
+    "Tags": {
+     "type": "multi_select",
+     "multi_select": [
+      {
+       "name": "Phosphorus"
+      },
+      {
+       "name": "Nitrogen"
+      }
+     ]
+    },
+    "Hub": {
+     "type": "relation",
+     "relation": [
+      {
+       "id": "3cdc6ab7-1576-80d0-a04b-f06d40e6be0d"
+      }
+     ],
+     "has_more": false
+    },
+    "Scientific contributor": {
+     "type": "relation",
+     "relation": [
+      {
+       "id": "3cdc6ab7-1576-8086-a45e-f2a021ad61de"
+      }
+     ],
+     "has_more": false
+    },
+    "Scientific visual": {
+     "type": "files",
+     "files": [
+      {
+       "name": "visual.png",
+       "type": "file",
+       "file": {
+        "url": "fixture://visual.png"
+       }
+      }
+     ]
+    },
+    "Scientific visual Alt text": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "This is the Alt text for the visual",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "This is the Alt text for the visual",
+       "href": null
+      }
+     ]
+    },
+    "Scientific visual caption": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "This infographic was created by Sarah Wettstadt using Canva.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "This infographic was created by Sarah Wettstadt using Canva.",
+       "href": null
+      }
+     ]
+    },
+    "YouTube URL": {
+     "type": "url",
+     "url": "https://youtu.be/8S4PEgSuBTA?si=o7GdIeqYLSR6kgcB"
+    },
+    "YouTube thumbnail": {
+     "type": "files",
+     "files": [
+      {
+       "name": "thumb.png",
+       "type": "file",
+       "file": {
+        "url": "fixture://thumb.png"
+       }
+      }
+     ]
+    },
+    "Approved by contributor": {
+     "type": "checkbox",
+     "checkbox": true
+    },
+    "Zenodo": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "https://doi.org/10.5281/zenodo.7654321",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "https://doi.org/10.5281/zenodo.7654321",
+       "href": null
+      }
+     ]
+    },
+    "Zenodo PDF": {
+     "type": "files",
+     "files": []
+    },
+    "ID": {
+     "type": "unique_id",
+     "unique_id": {
+      "prefix": "CI",
+      "number": 9
+     }
+    }
+   }
+  },
+  {
+   "object": "page",
+   "id": "416c6ab7-1576-8065-a251-000000000006",
+   "properties": {
+    "Concept title": {
+     "type": "title",
+     "title": [
+      {
+       "type": "text",
+       "text": {
+        "content": "PDF Ready without a DOI",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "PDF Ready without a DOI",
+       "href": null
+      }
+     ]
+    },
+    "Slug": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "pdf-ready-without-doi",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "pdf-ready-without-doi",
+       "href": null
+      }
+     ]
+    },
+    "Progress": {
+     "type": "status",
+     "status": {
+      "name": "PDF Ready"
+     }
+    },
+    "Metadescription": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "These four indicators give breeders concrete, measurable targets rather than a vague aspiration.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "These four indicators give breeders concrete, measurable targets rather than a vague aspiration.",
+       "href": null
+      }
+     ]
+    },
+    "Level": {
+     "type": "select",
+     "select": {
+      "name": "Intermediate"
+     }
+    },
+    "Published": {
+     "type": "date",
+     "date": {
+      "start": "2026-11-12"
+     }
+    },
+    "Reviewed on": {
+     "type": "date",
+     "date": {
+      "start": "2026-11-12"
+     }
+    },
+    "Version No": {
+     "type": "number",
+     "number": 1
+    },
+    "Learning objectives": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Learn about genetic improvement about plants.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Learn about genetic improvement about plants.",
+       "href": null
+      }
+     ]
+    },
+    "Key takeaway 1": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Researchers screen genetic resources, such as gene banks, breeding lines, and wild relatives, to identify genes or alleles associated with better nutrient uptake or utilization",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Researchers screen genetic resources, such as gene banks, breeding lines, and wild relatives, to identify genes or alleles associated with better nutrient uptake or utilization",
+       "href": null
+      }
+     ]
+    },
+    "Key takeaway 2": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "They then introduce these genes into high-performing elite cultivars, either through marker-assisted selection or genetic engineering methods such as gene editing",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "They then introduce these genes into high-performing elite cultivars, either through marker-assisted selection or genetic engineering methods such as gene editing",
+       "href": null
+      }
+     ]
+    },
+    "Key takeaway 3": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Candidate lines undergo rigorous, multi-season, multi-location field testing to confirm the gains hold up under real growing conditions",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Candidate lines undergo rigorous, multi-season, multi-location field testing to confirm the gains hold up under real growing conditions",
+       "href": null
+      }
+     ]
+    },
+    "Key takeaway 4": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Test Run 1",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Test Run 1",
+       "href": null
+      }
+     ]
+    },
+    "Scientific reference 1": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Issue Brief “",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Issue Brief “",
+       "href": null
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": "Genetic Approaches for Improving Nutrient Use Efficiency in Crops",
+        "link": {
+         "url": "https://sprpn.org/issue-brief/genetic-approaches-for-improving-nutrient-use-efficiency-in-crops/"
+        }
+       },
+       "annotations": {
+        "bold": true,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Genetic Approaches for Improving Nutrient Use Efficiency in Crops",
+       "href": "https://sprpn.org/issue-brief/genetic-approaches-for-improving-nutrient-use-efficiency-in-crops/"
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": "”. SPRPN. 2026",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "”. SPRPN. 2026",
+       "href": null
+      }
+     ]
+    },
+    "Scientific reference 2": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Issue Brief “",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Issue Brief “",
+       "href": null
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": "Genetic Approaches for Improving Nutrient Use Efficiency in Crops",
+        "link": {
+         "url": "https://sprpn.org/issue-brief/genetic-approaches-for-improving-nutrient-use-efficiency-in-crops/"
+        }
+       },
+       "annotations": {
+        "bold": true,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Genetic Approaches for Improving Nutrient Use Efficiency in Crops",
+       "href": "https://sprpn.org/issue-brief/genetic-approaches-for-improving-nutrient-use-efficiency-in-crops/"
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": "”. SPRPN. 2026",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "”. SPRPN. 2026",
+       "href": null
+      }
+     ]
+    },
+    "Scientific reference 3": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Issue Brief “",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Issue Brief “",
+       "href": null
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": "Genetic Approaches for Improving Nutrient Use Efficiency in Crops",
+        "link": {
+         "url": "https://sprpn.org/issue-brief/genetic-approaches-for-improving-nutrient-use-efficiency-in-crops/"
+        }
+       },
+       "annotations": {
+        "bold": true,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Genetic Approaches for Improving Nutrient Use Efficiency in Crops",
+       "href": "https://sprpn.org/issue-brief/genetic-approaches-for-improving-nutrient-use-efficiency-in-crops/"
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": "”. SPRPN. 2026",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "”. SPRPN. 2026",
+       "href": null
+      }
+     ]
+    },
+    "Scientific reference 4": {
+     "type": "rich_text",
+     "rich_text": []
+    },
+    "Scientific reference 5": {
+     "type": "rich_text",
+     "rich_text": []
+    },
+    "Scientific reference 6": {
+     "type": "rich_text",
+     "rich_text": []
+    },
+    "FAQ question 1": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Is this a test run 1?",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Is this a test run 1?",
+       "href": null
+      }
+     ]
+    },
+    "FAQ answer 1": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Yes! 1",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Yes! 1",
+       "href": null
+      }
+     ]
+    },
+    "FAQ question 2": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Is this a test run 2?",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Is this a test run 2?",
+       "href": null
+      }
+     ]
+    },
+    "FAQ answer 2": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Yes! 2",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Yes! 2",
+       "href": null
+      }
+     ]
+    },
+    "Tags": {
+     "type": "multi_select",
+     "multi_select": [
+      {
+       "name": "Phosphorus"
+      },
+      {
+       "name": "Nitrogen"
+      }
+     ]
+    },
+    "Hub": {
+     "type": "relation",
+     "relation": [
+      {
+       "id": "3cdc6ab7-1576-80d0-a04b-f06d40e6be0d"
+      }
+     ],
+     "has_more": false
+    },
+    "Scientific contributor": {
+     "type": "relation",
+     "relation": [
+      {
+       "id": "3cdc6ab7-1576-8086-a45e-f2a021ad61de"
+      }
+     ],
+     "has_more": false
+    },
+    "Scientific visual": {
+     "type": "files",
+     "files": [
+      {
+       "name": "visual.png",
+       "type": "file",
+       "file": {
+        "url": "fixture://visual.png"
+       }
+      }
+     ]
+    },
+    "Scientific visual Alt text": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "This is the Alt text for the visual",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "This is the Alt text for the visual",
+       "href": null
+      }
+     ]
+    },
+    "Scientific visual caption": {
+     "type": "rich_text",
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "This infographic was created by Sarah Wettstadt using Canva.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "This infographic was created by Sarah Wettstadt using Canva.",
+       "href": null
+      }
+     ]
+    },
+    "YouTube URL": {
+     "type": "url",
+     "url": "https://youtu.be/8S4PEgSuBTA?si=o7GdIeqYLSR6kgcB"
+    },
+    "YouTube thumbnail": {
+     "type": "files",
+     "files": [
+      {
+       "name": "thumb.png",
+       "type": "file",
+       "file": {
+        "url": "fixture://thumb.png"
+       }
+      }
+     ]
+    },
+    "Approved by contributor": {
+     "type": "checkbox",
+     "checkbox": true
+    },
+    "Zenodo": {
+     "type": "rich_text",
+     "rich_text": []
+    },
+    "Zenodo PDF": {
+     "type": "files",
+     "files": []
+    },
+    "ID": {
+     "type": "unique_id",
+     "unique_id": {
+      "prefix": "CI",
+      "number": 9
+     }
+    }
+   }
   }
  ],
  "has_more": false

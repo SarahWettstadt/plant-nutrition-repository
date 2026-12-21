@@ -22,7 +22,7 @@ export function skip(kind, title, notionId, reasons) {
   report.skipped.push({ kind, title: title || '(untitled)', notionId, reasons });
 }
 export const noteUnderReview = (title, slug, progress) => report.underReview.push({ title, slug, progress });
-export const notePdfSkipped = (title, progress) => report.pdfSkipped.push({ title, progress });
+export const notePdfSkipped = (title, progress, fix) => report.pdfSkipped.push({ title, progress, fix });
 
 /** Finishes the report and writes both versions; returns the finishing time. */
 export async function writeReport({ concepts, hubs, contributors }) {
@@ -55,8 +55,8 @@ function summaryText() {
     ...section('Live but under review (not approved by the contributor yet)',
       'Reachable only by their address, hidden from lists, search and search engines.',
       report.underReview.map((c) => `**${c.title}**: /concepts/${c.slug}/ (Progress: ${c.progress})`)),
-    ...section('PDF not built: Progress set, but not approved by the contributor', null,
-      report.pdfSkipped.map((c) => `**${c.title}** (Progress: ${c.progress}). Tick "Approved by contributor" first.`)),
+    ...section('PDF not built', null,
+      report.pdfSkipped.map((c) => `**${c.title}** (Progress: ${c.progress}). ${c.fix}`)),
     ...section('Left out (fix in Notion, then rebuild)', null,
       report.skipped.map((s) => `**${s.kind} "${s.title}"**: missing or invalid: ${s.reasons.join('; ')}`)),
     ...section('Warnings', null, report.warnings),

@@ -158,6 +158,9 @@ async function readConcept(page, { hubIds, contributorIds, slugs }) {
 
   // The DOI line appears only once the Zenodo record is published and the contributor has approved.
   c.doi = c.progress === 'Zenodo published' && c.approved ? doiOf(r.text('Zenodo')) : null;
+  // The PDF prints the DOI reserved in the Zenodo draft, so it is read for the PDF even before
+  // the record is published (technical concept, section 7a).
+  const reservedDoi = doiOf(r.text('Zenodo'));
   if (c.progress === 'Zenodo published' && c.approved && !c.doi) {
     warn(`${where}: Progress is "Zenodo published" but the Zenodo field holds no valid DOI, so no DOI link is shown.`);
   }
@@ -189,11 +192,15 @@ async function readConcept(page, { hubIds, contributorIds, slugs }) {
   c.thumbnail = (await saveImage(r.file('YouTube thumbnail'), where, { maxWidth: 1280 })) || (await youtubeThumbnail(c.youtubeId, where));
 
   // Not yet approved: live for the contributor's review, but hidden (technical concept, section 4).
+  // PDF: only for approved concepts with PDF Ready or Zenodo published and a reserved DOI.
+  c.pdfDoi = null;
   if (!c.approved) {
     noteUnderReview(title, c.slug, c.progress);
-    if (wantsPdf) notePdfSkipped(title, c.progress);
+    if (wantsPdf) notePdfSkipped(title, c.progress, 'Tick "Approved by contributor" first.');
+  } else if (wantsPdf && !reservedDoi) {
+    notePdfSkipped(title, c.progress, 'Reserve the DOI in the Zenodo draft and paste it into the Zenodo field first.');
   } else if (wantsPdf) {
-    warn(`${where}: Progress is "${c.progress}", but the PDF export is not built yet (later build step).`);
+    c.pdfDoi = reservedDoi;
   }
   slugs.add(c.slug);
   return c;

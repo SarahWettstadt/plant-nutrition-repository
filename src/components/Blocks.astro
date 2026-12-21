@@ -4,8 +4,9 @@ import type { Block } from '../lib/types';
 import RichText from './RichText.astro';
 import Blocks from './Blocks.astro';
 import Img from './Img.astro';
-interface Props { blocks?: Block[] }
-const { blocks = [] } = Astro.props;
+/** `level`: the heading level of Notion's headings 1 and 2 (headings 3 are one below). */
+interface Props { blocks?: Block[]; level?: 2 | 3 }
+const { blocks = [], level = 2 } = Astro.props;
 const LIST: Record<string, 'ul' | 'ol' | 'todo'> = { bulleted_list_item: 'ul', numbered_list_item: 'ol', to_do: 'todo' };
 type Group = Block | { list: 'ul' | 'ol' | 'todo'; items: Block[] };
 const groups: Group[] = [];
@@ -19,7 +20,7 @@ for (const b of blocks) {
 {groups.map((g) => {
   if (g.list === 'ul' || g.list === 'ol') {
     const L = g.list;
-    return <L>{g.items.map((i) => <li><RichText rich={i.rich} />{i.children && <Blocks blocks={i.children} />}</li>)}</L>;
+    return <L>{g.items.map((i) => <li><RichText rich={i.rich} />{i.children && <Blocks blocks={i.children} level={level} />}</li>)}</L>;
   }
   if (g.list === 'todo') return <ul class="todo">{g.items.map((i) => <li data-checked={i.checked ? 'yes' : 'no'}><RichText rich={i.rich} /></li>)}</ul>;
   switch (g.type) {
@@ -27,15 +28,15 @@ for (const b of blocks) {
     case 'heading_1':
     case 'heading_2':
     case 'heading_3': {
-      const H = g.type === 'heading_3' ? 'h3' : 'h2';
-      if (g.toggleable) return <details class="toggle"><summary><H><RichText rich={g.rich} /></H></summary>{g.children && <Blocks blocks={g.children} />}</details>;
+      const H = `h${g.type === 'heading_3' ? level + 1 : level}`;
+      if (g.toggleable) return <details class="toggle"><summary><H><RichText rich={g.rich} /></H></summary>{g.children && <Blocks blocks={g.children} level={level} />}</details>;
       return <H><RichText rich={g.rich} /></H>;
     }
-    case 'quote': return <blockquote><RichText rich={g.rich} />{g.children && <Blocks blocks={g.children} />}</blockquote>;
-    case 'callout': return <aside class="callout">{g.icon && <span aria-hidden="true">{g.icon}</span>}<div><RichText rich={g.rich} />{g.children && <Blocks blocks={g.children} />}</div></aside>;
+    case 'quote': return <blockquote><RichText rich={g.rich} />{g.children && <Blocks blocks={g.children} level={level} />}</blockquote>;
+    case 'callout': return <aside class="callout">{g.icon && <span aria-hidden="true">{g.icon}</span>}<div><RichText rich={g.rich} />{g.children && <Blocks blocks={g.children} level={level} />}</div></aside>;
     case 'divider': return <hr />;
     case 'code': return <pre><code><RichText rich={g.rich.map((r) => ({ ...r, c: false }))} /></code></pre>;
-    case 'toggle': return <details class="toggle"><summary><RichText rich={g.rich} /></summary>{g.children && <Blocks blocks={g.children} />}</details>;
+    case 'toggle': return <details class="toggle"><summary><RichText rich={g.rich} /></summary>{g.children && <Blocks blocks={g.children} level={level} />}</details>;
     case 'image': return (
       <figure>
         <Img image={g.image} alt={g.caption?.map((c) => c.text).join('') || ''} decoding="async" />

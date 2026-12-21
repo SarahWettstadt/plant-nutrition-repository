@@ -100,14 +100,26 @@ const conceptZen = variant(C_ZEN, {
   Zenodo: rt('10.5281/zenodo.1234567'),
   'Approved by contributor': { type: 'checkbox', checkbox: false },
 });
+// Approved with a reserved DOI: a PDF is built. Approved without a DOI: named in the report.
+const C_PDFOK = '416c6ab7-1576-8065-a251-000000000005';
+const C_NODOI = '416c6ab7-1576-8065-a251-000000000006';
+const conceptPdfOk = variant(C_PDFOK, {
+  'Concept title': title('Breeding for nutrient use efficiency'),
+  Slug: rt('breeding-for-nutrient-use-efficiency'), Progress: status('PDF Ready'),
+  Zenodo: rt('https://doi.org/10.5281/zenodo.7654321'), 'Version No': { type: 'number', number: 2 },
+});
+const conceptNoDoi = variant(C_NODOI, {
+  'Concept title': title('PDF Ready without a DOI'),
+  Slug: rt('pdf-ready-without-doi'), Progress: status('PDF Ready'),
+});
 const hub2 = page(HUB2, { ...hub.properties, Hub: title('Hub with only unapproved concepts'), slug: rt('hub-only-unapproved') });
 const person2 = page(PERSON2, { ...person.properties, 'Scientific contributor name': title('Contributor Under Review'), slug: rt('contributor-under-review'), Country: { type: 'multi_select', multi_select: [{ name: 'Kenya' }] } });
 
 const w = (f, d) => fs.writeFile(`${dir}notion/${f}`, JSON.stringify(d, null, 1));
-await w('query-bb5fed83eaa14fbf9302adea98b131c1.json', { results: [concept, conceptReview, conceptPdf, conceptZen], has_more: false });
+await w('query-bb5fed83eaa14fbf9302adea98b131c1.json', { results: [concept, conceptReview, conceptPdf, conceptZen, conceptPdfOk, conceptNoDoi], has_more: false });
 await w('query-0a8f9e8e0b51465b8aba0c91338df2ec.json', { results: [hub, hub2], has_more: false });
 await w('query-824cbcff4fb44af6a6682fb95cfaef81.json', { results: [person, person2], has_more: false });
-await w(`blocks-${CONCEPT.replace(/-/g, '')}.json`, { has_more: false, results: [
+const mainBody = { has_more: false, results: [
   para('Every growing season, farmers apply fertilizer to feed their crops. And every season, much of it never makes it into the harvest. Rice, wheat, and maize typically take up only 40–60% of the nitrogen (N), 10–20% of the phosphorus (P), and 40–80% of the potassium (K) applied as fertilizer. The rest is lost to the environment, tied up in the soil, or simply unused.'),
   para('As global food demand keeps rising, closing this gap has become one of agriculture’s most pressing challenges. This Issue Brief looks at one part of the solution: breeding crops that contain the genetic setup to potentially take up and use nutrients more efficiently.'),
   h2('Why nutrient use efficiency matters'),
@@ -119,7 +131,8 @@ await w(`blocks-${CONCEPT.replace(/-/g, '')}.json`, { has_more: false, results: 
   li('Nutrient harvest index (NHI) measures how much of that nutrient ends up in the harvested grain rather than in leaves and stems.'),
   para('These four indicators give breeders concrete, measurable targets rather than a vague aspiration.'),
   { type: 'toggle', has_children: true, toggle: rt('Transcript'), children: [para('Hello, I am Achim Dobermann. In this video I explain how breeders find genes that help crops use nutrients more efficiently…')] },
-] });
+] };
+for (const id of [CONCEPT, C_PDFOK]) await w(`blocks-${id.replace(/-/g, '')}.json`, mainBody);
 const tog = (t, ...kids) => ({ type: 'toggle', has_children: true, toggle: rt(t), children: kids });
 await w(`blocks-${C_REVIEW.replace(/-/g, '')}.json`, { has_more: false, results: [
   { type: 'heading_1', has_children: false, heading_1: rt('Article') },
@@ -130,7 +143,7 @@ await w(`blocks-${C_REVIEW.replace(/-/g, '')}.json`, { has_more: false, results:
   { type: 'meeting_notes', has_children: false, meeting_notes: {} },
   tog('Transcript', para('TRANSCRIPT-SHOULD-APPEAR')),
 ] });
-for (const id of [C_PDF, C_ZEN]) await w(`blocks-${id.replace(/-/g, '')}.json`, { has_more: false, results: [para('Test body.')] });
+for (const id of [C_PDF, C_ZEN, C_NODOI]) await w(`blocks-${id.replace(/-/g, '')}.json`, { has_more: false, results: [para('Test body.')] });
 await w(`blocks-${HUB2.replace(/-/g, '')}.json`, { has_more: false, results: [para('Hub test body.')] });
 await w(`blocks-${PERSON2.replace(/-/g, '')}.json`, { has_more: false, results: [para('Bio test body.')] });
 await w(`blocks-${HUB.replace(/-/g, '')}.json`, { has_more: false, results: [para('Nutrient use efficiency is…')] });
