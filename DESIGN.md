@@ -106,7 +106,7 @@ never typed in directly.
   background, no shadows, never a card inside a card. Every card (also the small contributor
   cards on hub pages) has the same title style: card title size, navy, not underlined; on hover
   forest green and underlined.
-- Concept page order: title; metadescription as plain text; box "Learning objectives:";
+- Concept page order: title; metadescription as plain text; box "Learning objectives";
   video; two columns (left: box "Key takeaways", explainer in a box; right: share buttons,
   info text, "Learn more about [title]" with the references one per line, no bullets or numbers, styled
   like the info text); visual with caption;
@@ -145,8 +145,8 @@ never typed in directly.
 - Contribute and Contact pages: title centred, the Notion text in one centred column (about
   44rem), then the green box with the form button and the form note. The Contribute page also
   has "Apply to contribute", with the form note, after its first paragraph.
-- Home section headings: title left, "See all…" right on the same line; on phones the title,
-  then the cards, then "See all…" right-aligned below. Headings that need two lines fill the first
+- Home section headings: title left, "See all…" right on the same line, the one-line introduction
+  below on one line; on phones the title, the introduction, the cards, then "See all…" right-aligned below. Headings that need two lines fill the first
   line and never leave a single word on the last line. Words and names never break across lines,
   hyphenated ones included (only long web addresses may break). Both are applied after the
   build by `scripts/typography.mjs`; headings inside cards are left as they are.
@@ -247,5 +247,5 @@ hand only after a major update, never automatically.
 
 ## 13. Writing on the website
 
-British English everywhere (pages declare `en-GB`); "Dr" without a full stop; no Oxford comma; labels and buttons in sentence case; headings and labels never end in a colon; the site
+British English everywhere (pages declare `en-GB`); "Dr" without a full stop; no Oxford comma; labels and buttons in sentence case; headings never end in a colon (labels in front of a value, such as "Position:", keep theirs); the site
 name is always "The Plant Nutrition Repository".
