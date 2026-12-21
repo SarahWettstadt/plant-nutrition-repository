@@ -19,6 +19,8 @@ agents leave change requests). Design rules: read `DESIGN.md` before changing ho
    (build report).
 2. `astro build` turns that data into the website in `dist/`; `scripts/typography.mjs` then keeps
    the last two words of longer headings together and keeps hyphenated words whole.
+   `scripts/pdf.mjs` prints the concept PDFs (`/pdf/[slug].pdf`) from the print pages in
+   `src/pages/print/` and then removes those pages from `dist/`.
 3. `.github/workflows/deploy.yml` publishes `dist/` to GitHub Pages. It runs on every code
    change, every night and on "Run workflow" (Actions tab).
 

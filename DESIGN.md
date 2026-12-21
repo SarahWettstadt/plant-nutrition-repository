@@ -155,6 +155,15 @@ never typed in directly.
   (about 44rem) with the explainer without its box; contributor page in one centred column
   (about 42rem) with the details first and the bio below without its box.
   No swipe or drag gestures; if a sideways-scrolling row is ever added, use CSS scroll snap.
+- Concept PDF (for Zenodo; Canva "Page layouts v2", page 15): A4, one column, one left edge.
+  Lato for text, Cinzel Decorative only for the banner name; navy text, forest-green links, mint
+  banner. Order: banner (logo mark and name); title; author block ("Video by [contributor]",
+  position and institution, ORCID, DOI); metadescription; video and website links printed in
+  full; AI-use statement with hub(s), level, dates and version; "Learning objectives"; "Key
+  takeaways" (one per line, no bullets); the explainer under the concept title; visual with
+  caption (alt text embedded, not printed); "Frequently asked questions"; "References" (one per
+  line, no bullets); "How to cite this concept" with the citation and the licence line. Every
+  page: the citation at the top, "Page x of y" bottom right. No transcript.
 
 ## 6. Images
 
