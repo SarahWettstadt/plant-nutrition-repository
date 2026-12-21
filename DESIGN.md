@@ -86,12 +86,14 @@ never typed in directly.
 - Contributor page: bio in a box left; right (about 22rem wide), under the headshot, a list without bullets with
   labels "Position:" (links to their professional website), "Institution:", "ORCID:",
   "Google Scholar:", "LinkedIn:", "Bluesky:", "Field of expertise:"; empty lines left out.
-  Then "See where [name] is based:" with the world map (their country shaded), then
+  Then "See where [name] is based" with the world map (their country shaded), then
   "Concepts led by [name]" (six per row).
-- Home page: welcome title, intro, "About the repository"; "Explore our latest concepts on
-  plant nutrition" (four); "Learn about plant nutrition hubs" (up to eight); "Get to know our
-  scientific contributors" (four); "Where our scientific contributors come from" with the
-  world map; the "Contribute a concept" box, whose button leads to the Contribute page.
+- Home page: title, tagline in bold, "About the repository", intro; "Watch our latest videos"
+  (eight, with hub and level); "Explore our plant nutrition hubs" (four); "Get to know our
+  scientific contributors" (four); each of these three sections has a one-line introduction
+  under its heading; "Where our scientific contributors come from" with the world map; the
+  "Contribute a concept" box, whose button leads to the Contribute page. Wording: Notion page
+  "Homepage".
 - World map: sea pale leaf, land white, borders navy (light borders in dark mode). Countries
   shaded by number of contributors: 1 leaf green, 2 to 3 forest green, 4 or more navy, with a
   legend. Hovering over or tabbing to a shaded country shows a label "Country: names";

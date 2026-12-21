@@ -9,31 +9,40 @@ import { SITE_NAME, TAGLINE, u, concepts, hubs, contributors } from '../lib/site
 import { structuredData } from '../lib/structured-data.js';
 const jsonLd = structuredData(Astro.site).organisation();
 ---
-<Layout title={SITE_NAME} description={`${TAGLINE} Short videos and explainers by plant nutrition scientists.`} jsonLd={jsonLd}>
+<Layout
+  title={SITE_NAME}
+  seoTitle="The Plant Nutrition Repository: understand how plants feed"
+  description="Short videos and explainers on plant nutrition, led and approved by the scientists who study it."
+  jsonLd={jsonLd}
+>
   <div class="wrap">
     <section class="home-intro">
-      <h1>Welcome to The Plant Nutrition Repository</h1>
-      <p>{TAGLINE}</p>
+      <h1>Learn plant nutrition, one concept at a time</h1>
+      <p class="lead"><strong>{TAGLINE}</strong></p>
       <a class="button small" href={u('about/')}>About the repository</a>
+      <p>Whether you are studying, advising farmers or shaping policy, this video repository helps you understand plant nutrition. Each concept starts with clear learning objectives, is marked as beginner, intermediate or advanced and comes with an article, key takeaways and scientific references. All of it is led and approved by a scientist and reviewed regularly.</p>
     </section>
 
     <section class="block home-section">
-      <h2>Explore our latest concepts on plant nutrition</h2>
+      <h2>Watch our latest videos</h2>
       <a class="see-all" href={u('concepts/')}>See all concepts</a>
+      <p class="section-intro">Short explanations about plant nutrition, each focusing on one concept.</p>
       {concepts.length
-        ? <ul class="grid cols-4">{concepts.slice(0, 4).map((c) => <li><ConceptCard concept={c} /></li>)}</ul>
+        ? <ul class="grid cols-4">{concepts.slice(0, 8).map((c) => <li><ConceptCard concept={c} meta /></li>)}</ul>
         : <p class="empty">The first concepts are on their way.</p>}
     </section>
 
     <section class="block home-section">
-      <h2>Learn about plant nutrition hubs</h2>
+      <h2>Explore our plant nutrition hubs</h2>
       <a class="see-all" href={u('hubs/')}>See all hubs</a>
-      <ul class="grid cols-4">{hubs.slice(0, 8).map((h) => <li><HubCard hub={h} /></li>)}</ul>
+      <p class="section-intro">Follow a topic from the basics to the details: each hub brings together the concepts on one subject.</p>
+      <ul class="grid cols-4">{hubs.slice(0, 4).map((h) => <li><HubCard hub={h} /></li>)}</ul>
     </section>
 
     <section class="block home-section">
       <h2>Get to know our scientific contributors</h2>
       <a class="see-all" href={u('contributors/')}>See all contributors</a>
+      <p class="section-intro">Meet the researchers behind the discoveries and the concepts they explain.</p>
       <ul class="grid cols-4">{contributors.slice(0, 4).map((p) => <li><PersonCard person={p} /></li>)}</ul>
     </section>
 
@@ -45,8 +54,8 @@ const jsonLd = structuredData(Astro.site).organisation();
     )}
 
     <section class="cta">
-      <h2>Are you a plant nutrition scientist motivated to share your expertise?</h2>
-      <p>Explain one concept in a short video and help build an open, expert-led library.</p>
+      <h2>Are you a plant nutrition scientist?</h2>
+      <p>Explain one concept in a short video and leave a citable, open resource.</p>
       <a class="button" href={u('contribute/')}>Contribute a concept</a>
     </section>
   </div>
