@@ -76,4 +76,4 @@ for await (const file of htmlFiles(DIST)) {
   out = keepHyphenatedWords(out);
   if (out !== html) { await writeFile(file, out); changed++; }
 }
-console.log(`no-orphans: headings and hyphenated words checked, ${changed} pages updated.`);
+console.log(`typography: headings and hyphenated words checked, ${changed} pages updated.`);

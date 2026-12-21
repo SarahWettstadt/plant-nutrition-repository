@@ -6,10 +6,8 @@ import HubCard from '../components/HubCard.astro';
 import PersonCard from '../components/PersonCard.astro';
 import WorldMap from '../components/WorldMap.astro';
 import { SITE_NAME, TAGLINE, u, concepts, hubs, contributors } from '../lib/site.js';
-const jsonLd = [{
-  '@context': 'https://schema.org', '@type': 'Organization', name: SITE_NAME,
-  url: new URL(u(''), Astro.site).href, logo: new URL(u('brand/logo.png'), Astro.site).href,
-}];
+import { structuredData } from '../lib/structured-data.js';
+const jsonLd = structuredData(Astro.site).organisation();
 ---
 <Layout title={SITE_NAME} description={`${TAGLINE} Short videos and explainers by plant nutrition scientists.`} jsonLd={jsonLd}>
   <div class="wrap">

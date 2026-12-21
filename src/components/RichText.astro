@@ -1,6 +1,7 @@
 ---
 // Renders Notion rich text (bold, italic, code, links) as inline HTML.
-interface Props { rich?: Array<{ text: string; href: string | null; b: boolean; i: boolean; c: boolean; s: boolean; u: boolean }> | null }
+import type { Rich } from '../lib/types';
+interface Props { rich?: Rich | null }
 const { rich = [] } = Astro.props;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const html = (rich || [])

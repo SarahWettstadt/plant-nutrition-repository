@@ -5,16 +5,14 @@
 import { geoEqualEarth, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import world from 'world-atlas/countries-110m.json';
+import type { Contributor } from '../lib/types';
 import { contributorUrl } from '../lib/site.js';
+import { mapName } from '../lib/countries.js';
 
-interface Props { people: any[]; label: string; list?: boolean; highlight?: string[] }
+interface Props { people: Contributor[]; label: string; list?: boolean; highlight?: string[] }
 const { people, label, list = true, highlight } = Astro.props;
 
-// Notion country names that differ from the map data
-const ALIAS: Record<string, string> = { 'Türkiye': 'Turkey', 'United States': 'United States of America' };
-const mapName = (n: string) => ALIAS[n] || n;
-
-const byCountry = new Map<string, any[]>();
+const byCountry = new Map<string, Contributor[]>();
 for (const p of people) for (const c of p.countries) {
   if (!byCountry.has(c)) byCountry.set(c, []);
   byCountry.get(c)!.push(p);

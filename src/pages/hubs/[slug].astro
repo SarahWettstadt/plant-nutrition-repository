@@ -5,24 +5,21 @@ import Banner from '../../components/Banner.astro';
 import Blocks from '../../components/Blocks.astro';
 import ConceptCard from '../../components/ConceptCard.astro';
 import PersonCard from '../../components/PersonCard.astro';
+import HubLinks from '../../components/HubLinks.astro';
 import { u, allHubs, isHubHidden, hubUrl, conceptsInHub, childHubs, hubAncestors, contributorById } from '../../lib/site.js';
+import { structuredData } from '../../lib/structured-data.js';
 
 export function getStaticPaths() {
   return allHubs.map((h) => ({ params: { slug: h.slug }, props: { h } }));
 }
 const { h } = Astro.props;
-const hidden = isHubHidden(h);
 const list = conceptsInHub(h.id);
 const children = childHubs(h.id);
 const ancestors = hubAncestors(h);
 const people = [...new Set(list.map((c) => c.contributor))].map((id) => contributorById[id]).filter(Boolean);
-const jsonLd = [{
-  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-  itemListElement: [{ name: 'Home', url: u('') }, { name: 'Hubs', url: u('hubs/') }, ...ancestors.map((a) => ({ name: a.name, url: hubUrl(a) })), { name: h.name, url: hubUrl(h) }]
-    .map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: new URL(x.url, Astro.site).href })),
-}];
+const jsonLd = structuredData(Astro.site).hub(h, ancestors);
 ---
-<Layout title={h.name} description={h.metadescription} image={list.find((c) => c.thumbnail)?.thumbnail.src} jsonLd={hidden ? [] : jsonLd} noindex={hidden}>
+<Layout title={h.name} description={h.metadescription} image={list.find((c) => c.thumbnail)?.thumbnail.src} jsonLd={jsonLd} hidden={isHubHidden(h)}>
   <div class="wrap">
     <Banner title={h.name} description={h.metadescription} />
     <div class="hub-top">
@@ -33,7 +30,7 @@ const jsonLd = [{
           <li aria-current="page">{h.name}</li>
         </ol>
         {children.length > 0 && (
-          <p class="crumbs-children">Sub-hubs: {children.map((ch, i) => <>{i > 0 && ', '}<a href={hubUrl(ch)}>{ch.name}</a></>)}</p>
+          <p class="crumbs-children">Sub-hubs: <HubLinks hubs={children} /></p>
         )}
       </nav>
       <div class="outline-box prose"><Blocks blocks={h.body} /></div>

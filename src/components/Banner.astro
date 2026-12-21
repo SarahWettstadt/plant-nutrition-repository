@@ -2,7 +2,8 @@
 // Hub and contributor banner (Canva "Page layouts v2", pages 3 and 5): a coloured box with
 // the name in Cinzel Decorative, the metadescription and, for contributors, the field of
 // expertise (their hubs). Drawn by the website; no image upload needed.
-interface Props { title: string; description?: string; expertise?: any[]; withPhoto?: boolean }
+import type { Hub } from '../lib/types';
+interface Props { title: string; description?: string; expertise?: Hub[]; withPhoto?: boolean }
 const { title, description, expertise = [], withPhoto = false } = Astro.props;
 ---
 <header class:list={['banner', { 'with-photo': withPhoto }]}>

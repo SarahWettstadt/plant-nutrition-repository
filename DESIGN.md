@@ -147,7 +147,7 @@ never typed in directly.
   then the cards, then "See all…" right-aligned below. Headings that need two lines fill the first
   line and never leave a single word on the last line. Words and names never break across lines,
   hyphenated ones included (only long web addresses may break). Both are applied after the
-  build by `scripts/no-orphans.mjs`; headings inside cards are left as they are.
+  build by `scripts/typography.mjs`; headings inside cards are left as they are.
 - Phones and tablets: phone up to 760 px, tablet up to 1024 px. Every page works at 390, 768
   and 1280 px without sideways scrolling. Below 1024 px: concept page in one centred column
   (about 44rem) with the explainer without its box; contributor page in one centred column

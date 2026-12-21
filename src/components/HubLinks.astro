@@ -1,0 +1,8 @@
+---
+// Hub names as links, separated by commas.
+import type { Hub } from '../lib/types';
+import { hubUrl } from '../lib/site.js';
+interface Props { hubs: Hub[] }
+const { hubs } = Astro.props;
+---
+{hubs.map((h, i) => <>{i > 0 && ', '}<a href={hubUrl(h)}>{h.name}</a></>)}

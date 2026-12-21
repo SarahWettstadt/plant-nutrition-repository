@@ -1,0 +1,9 @@
+---
+// An image stored by the build in public/media/ (or public/brand/): always with the base
+// path and its width and height, so the page does not jump while it loads.
+import type { Image } from '../lib/types';
+import { u } from '../lib/site.js';
+interface Props { image: Image; alt: string; class?: string; loading?: 'lazy' | 'eager'; decoding?: 'async' }
+const { image, alt, loading = 'lazy', ...rest } = Astro.props;
+---
+<img src={u(image.src)} width={image.width} height={image.height} alt={alt} loading={loading} {...rest} />

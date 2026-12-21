@@ -4,15 +4,12 @@ name: Build and publish website
 # - every change to the code
 # - every night (03:17 UTC) to pick up Notion changes
 # - the "Run workflow" button (Actions tab) = "Rebuild now"
-# - a webhook from Notion ("notion-published"), to be set up later
 on:
   push:
     branches: [main]
   schedule:
     - cron: '17 3 * * *'
   workflow_dispatch:
-  repository_dispatch:
-    types: [notion-published]
 
 permissions:
   contents: read

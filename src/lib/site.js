@@ -26,21 +26,24 @@ export const abs = (p, site) => new URL(u(p), site).href;
 
 // Every live concept gets a page. Concepts not yet approved by their contributor are
 // "under review": reachable only by their address, never listed, searched, counted or
-// shown to crawlers (technical concept, sections 4 and 7a).
+// shown to crawlers (technical concept, section 4).
+/** @type {import('./types').Concept[]} */
 export const allConcepts = content.concepts;
 export const concepts = allConcepts.filter((c) => c.approved);
 export const isUnderReview = (c) => !c.approved;
 
-// A hub or contributor whose only concepts are under review is hidden the same way
-// (Sarah's decision, 15 December 2026). One without any concept stays as before.
-const hiddenIf = (has, hasApproved) => has && !hasApproved;
+// A hub or contributor whose concepts are all under review is hidden the same way.
+// One without any concept stays visible.
+const onlyUnderReview = (belongs) => allConcepts.some(belongs) && !concepts.some(belongs);
+
+/** @type {import('./types').Hub[]} */
 export const allHubs = content.hubs;
-export const isHubHidden = (h) =>
-  hiddenIf(allConcepts.some((c) => c.hubs.includes(h.id)), concepts.some((c) => c.hubs.includes(h.id)));
+export const isHubHidden = (h) => onlyUnderReview((c) => c.hubs.includes(h.id));
 export const hubs = allHubs.filter((h) => !isHubHidden(h));
+
+/** @type {import('./types').Contributor[]} */
 export const allContributors = content.contributors;
-export const isContributorHidden = (p) =>
-  hiddenIf(allConcepts.some((c) => c.contributor === p.id), concepts.some((c) => c.contributor === p.id));
+export const isContributorHidden = (p) => onlyUnderReview((c) => c.contributor === p.id);
 export const contributors = allContributors.filter((p) => !isContributorHidden(p));
 
 export const hubById = Object.fromEntries(allHubs.map((h) => [h.id, h]));

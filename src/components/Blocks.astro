@@ -1,22 +1,26 @@
 ---
 // Renders a Notion page body. Consecutive list items are grouped into one list.
+import type { Block } from '../lib/types';
 import RichText from './RichText.astro';
 import Blocks from './Blocks.astro';
-import { u } from '../lib/site.js';
-interface Props { blocks?: any[]; headingOffset?: number }
+import Img from './Img.astro';
+interface Props { blocks?: Block[] }
 const { blocks = [] } = Astro.props;
-const groups: any[] = [];
+const LIST: Record<string, 'ul' | 'ol' | 'todo'> = { bulleted_list_item: 'ul', numbered_list_item: 'ol', to_do: 'todo' };
+type Group = Block | { list: 'ul' | 'ol' | 'todo'; items: Block[] };
+const groups: Group[] = [];
 for (const b of blocks) {
-  const listType = b.type === 'bulleted_list_item' ? 'ul' : b.type === 'numbered_list_item' ? 'ol' : b.type === 'to_do' ? 'todo' : null;
-  const last = groups[groups.length - 1];
-  if (listType && last?.list === listType) last.items.push(b);
-  else if (listType) groups.push({ list: listType, items: [b] });
-  else groups.push(b);
+  const list = LIST[b.type];
+  const last = groups.at(-1);
+  if (list && last && 'list' in last && last.list === list) last.items.push(b);
+  else groups.push(list ? { list, items: [b] } : b);
 }
 ---
 {groups.map((g) => {
-  if (g.list === 'ul') return <ul>{g.items.map((i) => <li><RichText rich={i.rich} />{i.children && <Blocks blocks={i.children} />}</li>)}</ul>;
-  if (g.list === 'ol') return <ol>{g.items.map((i) => <li><RichText rich={i.rich} />{i.children && <Blocks blocks={i.children} />}</li>)}</ol>;
+  if (g.list === 'ul' || g.list === 'ol') {
+    const L = g.list;
+    return <L>{g.items.map((i) => <li><RichText rich={i.rich} />{i.children && <Blocks blocks={i.children} />}</li>)}</L>;
+  }
   if (g.list === 'todo') return <ul class="todo">{g.items.map((i) => <li data-checked={i.checked ? 'yes' : 'no'}><RichText rich={i.rich} /></li>)}</ul>;
   switch (g.type) {
     case 'paragraph': return <p><RichText rich={g.rich} /></p>;
@@ -34,7 +38,7 @@ for (const b of blocks) {
     case 'toggle': return <details class="toggle"><summary><RichText rich={g.rich} /></summary>{g.children && <Blocks blocks={g.children} />}</details>;
     case 'image': return (
       <figure>
-        <img src={u(g.image.src)} width={g.image.width} height={g.image.height} alt={g.caption?.map((c) => c.text).join('') || ''} loading="lazy" decoding="async" />
+        <Img image={g.image} alt={g.caption?.map((c) => c.text).join('') || ''} decoding="async" />
         {g.caption?.length > 0 && <figcaption><RichText rich={g.caption} /></figcaption>}
       </figure>
     );

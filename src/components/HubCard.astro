@@ -1,10 +1,11 @@
 ---
 // Hub card: name, one-line description, number of concepts.
+import type { Hub } from '../lib/types';
 import { hubUrl, conceptsInHub } from '../lib/site.js';
-interface Props { hub: any; level?: 2 | 3 }
+interface Props { hub: Hub; level?: 2 | 3 }
 const { level = 3, hub: h } = Astro.props;
 const n = conceptsInHub(h.id).length;
-const H = level === 2 ? 'h2' : 'h3';
+const H = `h${level}`;
 ---
 <article class="card hub-card">
   <a href={hubUrl(h)}>

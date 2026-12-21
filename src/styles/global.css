@@ -267,7 +267,7 @@ p, ul, ol { margin: 0 0 1em; }
 .facts li { margin-bottom: 0.3rem; }
 /* Words and names never break inside; only long web addresses may break */
 .references a, .facts a { overflow-wrap: anywhere; }
-.nowrap { white-space: nowrap; } /* hyphenated words, set by scripts/no-orphans.mjs */
+.nowrap { white-space: nowrap; } /* hyphenated words, set by scripts/typography.mjs */
 @media (max-width: 1024px) {
   .profile { grid-template-columns: minmax(0, 1fr); max-width: 42rem; margin-left: auto; margin-right: auto; }
   .profile .facts { order: -1; }

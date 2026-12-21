@@ -13,11 +13,13 @@ interface Props {
   image?: string | null;
   type?: string;
   jsonLd?: object[];
-  noindex?: boolean;
+  /** A page under review (or a hub or contributor with only such concepts): kept out of search
+   *  engines, with no structured data and no extra head tags (technical concept, section 13.2). */
+  hidden?: boolean;
   /** Full browser-tab title, used as is (page texts with their own SEO title). */
   seoTitle?: string;
 }
-const { title, description, image, type = 'website', jsonLd = [], noindex = false, seoTitle } = Astro.props;
+const { title, description, image, type = 'website', jsonLd = [], hidden = false, seoTitle } = Astro.props;
 const fullTitle = seoTitle ?? (title === SITE_NAME ? SITE_NAME : `${title} | ${SITE_NAME}`);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = abs(image || 'brand/home-heading.webp', Astro.site);
@@ -38,7 +40,7 @@ const nav = [
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {(!INDEXING || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    {(!INDEXING || hidden) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/png" sizes="32x32" href={u('brand/favicon-32.png')} />
     <link rel="apple-touch-icon" href={u('brand/apple-touch-icon.png')} />
     <meta name="theme-color" content="#daede4" />
@@ -50,8 +52,8 @@ const nav = [
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
-    <slot name="head" />
+    {!hidden && jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+    {!hidden && <slot name="head" />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +61,7 @@ const nav = [
     <header class="site-header">
       <div class="header-bar wrap">
         <a class="brand" href={u('')} aria-label={`${SITE_NAME}, home`}>
-          <img src={u('brand/logo-mark.png')} width="44" height="44" alt="" />
+          <img src={u('brand/logo-mark.png')} width="54" height="54" alt="" />
         </a>
         <nav class="nav-main" aria-label="Main">
           <ul>

@@ -6,10 +6,13 @@ import Blocks from '../../components/Blocks.astro';
 import RichText from '../../components/RichText.astro';
 import Video from '../../components/Video.astro';
 import ConceptCard from '../../components/ConceptCard.astro';
+import Img from '../../components/Img.astro';
+import HubLinks from '../../components/HubLinks.astro';
 import {
-  SITE_NAME, FORMS, u, concepts, allConcepts, isUnderReview, hubById, contributorById, hubUrl, contributorUrl, conceptUrl,
-  formatDate, plain, conceptsBy, conceptsInHub, splitTranscript,
+  SITE_NAME, FORMS, concepts, allConcepts, isUnderReview, hubById, contributorById, contributorUrl, conceptUrl,
+  formatDate, conceptsBy, conceptsInHub, splitTranscript,
 } from '../../lib/site.js';
+import { structuredData } from '../../lib/structured-data.js';
 
 export function getStaticPaths() {
   return allConcepts.map((c) => ({ params: { slug: c.slug }, props: { c } }));
@@ -20,7 +23,6 @@ const person = contributorById[c.contributor];
 const hubList = c.hubs.map((id) => hubById[id]).filter(Boolean);
 const primaryHub = hubList[0];
 const pageUrl = new URL(conceptUrl(c), Astro.site).href;
-const doiUrl = c.doi ? `https://doi.org/${c.doi}` : null;
 const { body, transcript } = splitTranscript(c.body);
 const share = {
   linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`,
@@ -34,62 +36,17 @@ const inHub = primaryHub ? conceptsInHub(primaryHub.id).filter((o) => o.id !== c
 const shown = new Set([c.id, ...inHub.map((o) => o.id)]);
 const byTags = concepts.filter((o) => !shown.has(o.id) && o.tags.some((t) => c.tags.includes(t))).slice(0, 4);
 
-const jsonLd: object[] = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'LearningResource',
-    name: c.title,
-    description: c.metadescription,
-    url: pageUrl,
-    inLanguage: 'en',
-    educationalLevel: c.level,
-    teaches: plain(c.learningObjectives),
-    datePublished: c.published,
-    ...(c.reviewedOn ? { dateModified: c.reviewedOn } : {}),
-    ...(c.version ? { version: String(c.version) } : {}),
-    license: 'https://creativecommons.org/licenses/by/4.0/',
-    keywords: [...c.tags, ...hubList.map((h) => h.name)].join(', '),
-    author: {
-      '@type': 'Person', name: person.name, url: new URL(contributorUrl(person), Astro.site).href,
-      jobTitle: plain(person.position), affiliation: { '@type': 'Organization', name: plain(person.institution) },
-      ...(person.orcid ? { sameAs: [person.orcid] } : {}),
-    },
-    publisher: { '@type': 'Organization', name: SITE_NAME, url: new URL(u(''), Astro.site).href },
-    ...(c.doi ? { identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: c.doi } } : {}),
-    ...(primaryHub ? { isPartOf: { '@type': 'CreativeWorkSeries', name: primaryHub.name, url: new URL(hubUrl(primaryHub), Astro.site).href } } : {}),
-    video: {
-      '@type': 'VideoObject', name: c.title, description: c.metadescription, uploadDate: c.published,
-      embedUrl: `https://www.youtube-nocookie.com/embed/${c.youtubeId}`,
-      ...(c.thumbnail ? { thumbnailUrl: new URL(u(c.thumbnail.src), Astro.site).href } : {}),
-    },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL(u(''), Astro.site).href },
-      ...(primaryHub ? [{ '@type': 'ListItem', position: 2, name: primaryHub.name, item: new URL(hubUrl(primaryHub), Astro.site).href }] : []),
-      { '@type': 'ListItem', position: primaryHub ? 3 : 2, name: c.title, item: pageUrl },
-    ],
-  },
-];
-if (c.faqs.length) {
-  jsonLd.push({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: c.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
-  });
-}
+const jsonLd = structuredData(Astro.site).concept(c, person, hubList);
 ---
-<Layout title={c.title} description={c.metadescription} image={c.thumbnail?.src} type="article" jsonLd={review ? [] : jsonLd} noindex={review}>
-  {!review && <Fragment slot="head">
+<Layout title={c.title} description={c.metadescription} image={c.thumbnail?.src} type="article" jsonLd={jsonLd} hidden={review}>
+  <Fragment slot="head">
     <meta name="citation_title" content={c.title} />
     <meta name="citation_author" content={person.name} />
     <meta name="citation_publication_date" content={c.published?.replace(/-/g, '/')} />
     <meta name="citation_publisher" content={SITE_NAME} />
     <meta name="citation_language" content="en" />
     {c.doi && <meta name="citation_doi" content={c.doi} />}
-  </Fragment>}
+  </Fragment>
   <div class="wrap">
     <header class="concept-head">
       {review && <p class="review-note" role="note">This concept is currently under review and may still change.</p>}
@@ -121,13 +78,13 @@ if (c.faqs.length) {
         <p class="info-lines">
           Video by <a href={contributorUrl(person)}>{person.name}</a><br />
           Text drafted from the transcript with AI assistance, edited by Sarah Wettstadt{!review && <> and approved by {person.name}</>}<br />
-          {hubList.length > 1 ? 'Hubs' : 'Hub'}: {hubList.map((h, i) => <>{i > 0 && ', '}<a href={hubUrl(h)}>{h.name}</a></>)}<br />
+          {hubList.length > 1 ? 'Hubs' : 'Hub'}: <HubLinks hubs={hubList} /><br />
           Level: {c.level}<br />
           Published on: {formatDate(c.published)}
           {c.reviewedOn && <><br />Reviewed on: {formatDate(c.reviewedOn)}</>}
           {c.version && <><br />Version {c.version}</>}
         </p>
-        {doiUrl && <p>Cite this concept: <a href={doiUrl}>https://doi.org/{c.doi}</a></p>}
+        {c.doi && <p>Cite this concept: <a href={`https://doi.org/${c.doi}`}>https://doi.org/{c.doi}</a></p>}
         <h2 class="refs-title">Learn more about {c.title}</h2>
         <ul class="references">{c.references.map((r) => <li><RichText rich={r} /></li>)}</ul>
       </aside>
@@ -135,7 +92,7 @@ if (c.faqs.length) {
 
     {c.visual && (
       <figure class="visual">
-        <img src={u(c.visual.src)} width={c.visual.width} height={c.visual.height} alt={c.visualAlt} loading="lazy" decoding="async" />
+        <Img image={c.visual} alt={c.visualAlt} decoding="async" />
         {c.visualCaption && <figcaption><RichText rich={c.visualCaption} /></figcaption>}
       </figure>
     )}
@@ -155,7 +112,7 @@ if (c.faqs.length) {
 
     <div class="led-row">
       <div class="led-by">
-        <img src={u(person.headshot.src)} width={person.headshot.width} height={person.headshot.height} alt={person.headshotAlt} loading="lazy" />
+        <Img image={person.headshot} alt={person.headshotAlt} />
         <p>{c.title} was led, evaluated and reviewed by <a href={contributorUrl(person)}>{person.name}</a>{primaryHub && <>, an expert in {primaryHub.name}</>}.</p>
       </div>
       {byPerson.length > 0 && (
