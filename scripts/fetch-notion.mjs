@@ -27,8 +27,8 @@ const MAP_NAMES = new Set(createRequire(import.meta.url)('world-atlas/countries-
 // Progress values. Concepts are live from Published on; PDF Ready and Zenodo published
 // also ask for the PDF (technical concept, sections 4 and 7a).
 const PUBLISHED = 'Published';
-const PDF_STATUSES = ['PDF Ready', 'Zenodo published'];
-const CONCEPT_LIVE = [PUBLISHED, ...PDF_STATUSES];
+const PDF_READY = 'PDF Ready';
+const CONCEPT_LIVE = [PUBLISHED, PDF_READY, 'Zenodo published'];
 
 // Each database with the properties the website cannot work without.
 const HUBS = {
@@ -154,7 +154,9 @@ async function readConcept(page, { hubIds, contributorIds, slugs }) {
     approved: r.check('Approved by contributor'),
   };
   c.youtubeId = youtubeId(c.youtubeUrl);
-  const wantsPdf = PDF_STATUSES.includes(c.progress);
+  // A PDF exists only while Progress is PDF Ready: once the record is on Zenodo, the Zenodo
+  // copy is the only one (technical concept, section 7a).
+  const wantsPdf = c.progress === PDF_READY;
 
   // The DOI line appears only once the Zenodo record is published and the contributor has approved.
   c.doi = c.progress === 'Zenodo published' && c.approved ? doiOf(r.text('Zenodo')) : null;
