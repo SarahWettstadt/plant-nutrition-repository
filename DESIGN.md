@@ -71,9 +71,9 @@ never typed in directly.
   header about 80 px tall on computers);
   Concepts, Hubs, Contributors, About, Contact and a search field right. On phones two lines:
   logo and search field; below all five links on one line.
-- Footer: mint bar attached to the bottom edge, rounded top corners, as in Canva: logo left;
+- Footer: mint bar attached to the bottom edge, rounded top corners, as in Canva: logo left (130 px wide);
   right-aligned "The Plant Nutrition Repository is a project by Dr Sarah Wettstadt",
-  About · Contact · Contribute, Legal notice · AI Policy & Privacy, YouTube,
+  About · Contact · Contribute, Legal notice · Privacy · AI Policy, YouTube,
   "Content licence: CC BY 4.0 · © 2026 Sarah Wettstadt".
 - Banners (hub and contributor pages): drawn by the site; a mint box without an outline;
   name in Cinzel Decorative; metadescription; on contributor pages "Field of expertise"
@@ -141,7 +141,8 @@ never typed in directly.
 - Form note, the same on every page, under every button that opens a Notion form (Give
   feedback, Apply to contribute, Propose your concept, Send us a message): "Clicking this button will open a Notion form in a
   new tab. All personal data you share with us, we use only to get in contact with you. Read
-  how we handle your data in our AI Policy & Privacy." (component `FormNote.astro`).
+  how we handle your data in our Privacy policy." ("Privacy policy" linked to `/privacy/`;
+  component `FormNote.astro`).
 - Contribute and Contact pages: title centred, the Notion text in one centred column (about
   44rem), then the green box with the form button and the form note. The Contribute page also
   has "Apply to contribute", with the form note, after its first paragraph.
@@ -169,6 +170,9 @@ never typed in directly.
 
 - YouTube thumbnail 16:9 (1280 × 720). Headshot square, at least 600 × 600, face centred.
   Scientific visual at least 1200 px wide, always with alt text and caption (with credit).
+  Credit wording, after what the visual shows: "Illustration: [name]." (illustrator);
+  "Figure: [contributor]." plus "Adapted from [reference]." if taken from a publication;
+  "Illustration created with [AI tool] and edited by Sarah Wettstadt." (AI).
 - Only real material: no stock photos, invented figures, logos or quotes.
 
 ## 7. Accessibility

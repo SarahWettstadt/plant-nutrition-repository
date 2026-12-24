@@ -68,7 +68,7 @@ const person = page(PERSON, {
   Metadescription: rt('This is the metadescription of Achim Dobermann'),
   'Head shot': files('headshot.png'),
   'Headshot Alt text': rt('Alt text for Achim Dobermann'),
-  Orcid: { type: 'url', url: 'https://orcid.org/0000-0002-3510-2385' },
+  Orcid: { type: 'url', url: 'https://orcid.org/0000-0001-5728-5594' },
   'Google Scholar': empty,
   LinkedIn: rt(t('Achim Dobermann', 'https://www.linkedin.com/in/achim-dobermann-2549a36b/')),
   Bluesky: empty,
