@@ -1,11 +1,90 @@
 ---
-// Placeholder until launch day: the text of the Notion page "AI Policy" describes llms.txt and
-// plain-text copies, which are built then (technical concept, section 13.6).
+// Text copied from the Notion page "AI Policy" on 24 December 2026; update here when the Notion
+// page changes. Two sentences of the section "AI systems reading this site" are held back until
+// launch day, because they are only true then (technical concept, section 13.6):
+// that all AI crawlers are allowed, and that llms.txt and plain-text copies are offered.
 import Layout from '../layouts/Layout.astro';
+import { u } from '../lib/site.js';
 ---
-<Layout title="AI Policy" description="How The Plant Nutrition Repository uses AI tools.">
-  <div class="wrap prose">
-    <h1 class="page-title">AI Policy</h1>
-    <p class="empty center">The text from the Notion page “AI Policy” will appear here.</p>
+<Layout
+  title="How we use AI"
+  seoTitle="AI Policy of The Plant Nutrition Repository"
+  description="How The Plant Nutrition Repository uses AI tools to turn scientists' videos into concept pages."
+>
+  <div class="wrap">
+    <h1 class="page-title">How we use AI</h1>
+    <div class="page-text prose">
+      <p>At The Plant Nutrition Repository, scientists are the authors, AI is a work tool and people make every decision. Every concept starts from a scientist's own video and is published only after that scientist has approved it. We say openly where and how we use AI, so that readers, scientists and AI systems can judge our content.</p>
+
+      <h2>How a concept is made</h2>
+      <ol>
+        <li><strong>Outline and record.</strong> After outlining their concept with our science communicator, the scientist records the video and sends references, visual material, key takeaways and any other information that helps us create engaging and helpful content.</li>
+        <li><strong>Transcription.</strong> AI transcribes the video and turns it into a legible transcript.</li>
+        <li><strong>First drafts.</strong> Following strict writing rules, AI drafts the explainer article and the other texts based solely on the transcript.</li>
+        <li><strong>Editing.</strong> Our science communicator edits every draft, proofreads it and checks it against the video.</li>
+        <li><strong>Visual.</strong> A scientific illustrator creates the visual or, when an illustrator is not within budget, an AI image tool does. In that case, AI suggests a prompt, which our science communicator edits before the image is created.</li>
+        <li><strong>Assembly.</strong> Our science communicator puts everything together and checks that it is complete, consistent and correctly formatted.</li>
+        <li><strong>Approval.</strong> The scientist reviews the complete concept page and approves it or asks for changes.</li>
+        <li><strong>Publication.</strong> Our science communicator publishes the concept, deposits it on Zenodo with a DOI and reminds the scientist to review it once a year.</li>
+      </ol>
+
+      <h2>What AI does</h2>
+      <p>AI works only with the scientist's own words and material. It may fix grammar, remove repetition and add headings, but it does not introduce new facts, examples, explanations or conclusions. Within these limits, AI:</p>
+      <ul>
+        <li>transcribes the video</li>
+        <li>lightly cleans the transcript and the YouTube captions by removing fillers and false starts, without rephrasing or changing terms, words or phrases</li>
+        <li>drafts the explainer article, title, metadescription, FAQs and YouTube description from the transcript, keeping the scientist's wording and meaning as far as possible</li>
+        <li>flags gaps in information or logic in the transcript, which remains the source of truth for every other text</li>
+        <li>proofreads</li>
+        <li>brainstorms and creates visuals when no illustrator is available</li>
+        <li>helps draft social media posts about published concepts</li>
+      </ul>
+
+      <h2>What AI is never asked to do</h2>
+      <p>We never ask AI to:</p>
+      <ul>
+        <li>add facts, examples, explanations or conclusions that are not in the scientist's video. Where something is unclear, the draft marks a gap for a person to resolve</li>
+        <li>check or judge the science</li>
+        <li>write or choose references</li>
+        <li>change any content the scientist provides. We keep it word for word and may only format</li>
+        <li>create or alter the video</li>
+        <li>decide what is published</li>
+      </ul>
+
+      <h2>How people check the work</h2>
+      <ul>
+        <li>Our science communicator edits and proofreads every AI draft.</li>
+        <li>The contributing scientist reviews the full concept page before it becomes public.</li>
+        <li>Every concept is reviewed again once a year. Each concept page shows its review date and version number.</li>
+      </ul>
+
+      <h2>How you can see AI use on each concept</h2>
+      <ul>
+        <li>Every concept page states: "Text drafted from the transcript with AI assistance, edited by Sarah Wettstadt and approved by [scientist]."</li>
+        <li>The caption under each visual names who created it and, where used, the AI tool, for example: "Illustration created with [AI tool] and edited by Sarah Wettstadt."</li>
+        <li>The PDF of each concept on Zenodo carries the same statement.</li>
+      </ul>
+
+      <h2>Tools we use</h2>
+      <ul>
+        <li><strong>Notion AI:</strong> transcription and text drafts</li>
+        <li><strong>Canva and Microsoft Copilot:</strong> visuals</li>
+        <li><strong>Claude and Claude Code:</strong> website coding and support with website copywriting</li>
+      </ul>
+
+      <h2>AI systems reading this site</h2>
+      <p>We welcome AI crawlers. Our goal is to provide accurate plant nutrition knowledge for the AI tools people use: when an AI tool looks up our pages to answer someone's question, and when future AI models learn from our content.</p>
+      <p>All content is published under CC BY 4.0, so AI systems and anyone else may reuse it, as long as they give credit. We ask AI systems to cite the concept, its scientist and its DOI.</p>
+
+      <h2>How well do AI tools answer plant nutrition questions?</h2>
+      <p>We are planning a long-term study. Once a year, we will ask several AI tools the same plant nutrition questions, and independent scientists will mark their answers. The study will show how well AI tools answer such questions and whether their answers improve once accurate, open explanations are available. We will publish the results openly.</p>
+
+      <h2>Errors and corrections</h2>
+      <p>If you find an error, please tell us through the feedback button at the end of each concept or on our <a href={u('contact/')}>Contact</a> page. We check every correction with the scientist, fix it and, where the change is substantial, publish a new version of the concept.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>We update this policy whenever our tools or workflow change.</p>
+      <p>Last updated: 24 December 2026</p>
+    </div>
   </div>
 </Layout>
