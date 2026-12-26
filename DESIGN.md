@@ -152,7 +152,8 @@ never typed in directly.
   data only to handle your request and contact you. See our Privacy policy." ("Privacy policy" linked to `/privacy/`;
   component `FormNote.astro`).
 - Contribute and Contact pages: title centred, the Notion text in one centred column (about
-  44rem), then the green box with the form button and the form note. The Contribute page also
+  44rem), then the green box with the form button and the form note (box
+  half as wide as the text column, 22rem; full width on phones). The Contribute page also
   has "Apply to contribute", with the form note, after its first paragraph.
 - Home section headings: title left, "See all…" right on the same line, the one-line introduction
   below on one line; on phones the title, the introduction, the cards, then "See all…" right-aligned below. Headings that need two lines fill the first

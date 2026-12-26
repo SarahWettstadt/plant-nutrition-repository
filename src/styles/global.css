@@ -128,6 +128,7 @@ p, ul, ol { margin: 0 0 1em; }
 .button:disabled, .button[aria-disabled='true'] { background: var(--muted); cursor: not-allowed; transform: none; }
 .button.small { font-size: var(--fs-small); padding: 0.45rem 1.1rem; }
 .cta { background: var(--leaf-tint); color: var(--navy); border-radius: var(--radius); padding: 2.25rem 2rem; text-align: center; margin: 5rem auto 0; max-width: 52rem; }
+.cta-small { max-width: 22rem; padding: 1.5rem 1.25rem; } /* half the text column (Contribute and Contact) */
 .cta h2 { margin: 0 0 0.4rem; }
 .cta p { margin: 0 0 1.1rem; }
 .outline-box { border: 2px solid var(--outline); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
