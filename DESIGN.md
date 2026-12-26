@@ -71,7 +71,7 @@ never typed in directly.
   header about 80 px tall on computers);
   Concepts, Hubs, Contributors, About, Contact and a search field right. On phones two lines:
   logo and search field; below all five links on one line.
-- Footer: mint bar attached to the bottom edge, rounded top corners, as in Canva: logo left (130 px wide);
+- Footer: mint bar attached to the bottom edge, rounded top corners, as in Canva: logo left (160 px wide);
   right-aligned "The Plant Nutrition Repository is a project by Dr Sarah Wettstadt",
   About · Contact · Contribute, Legal notice · Privacy · AI Policy, YouTube,
   "Content licence: CC BY 4.0 · © 2026 Sarah Wettstadt".

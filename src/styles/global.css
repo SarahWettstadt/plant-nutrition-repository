@@ -114,7 +114,7 @@ p, ul, ol { margin: 0 0 1em; }
 /* Footer: attached to the bottom, rounded top corners */
 .site-footer { margin-top: 6rem; background: var(--mint); border-radius: var(--radius) var(--radius) 0 0; color: var(--ink); font-size: var(--fs-small); }
 .footer-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; padding-top: 1.75rem; padding-bottom: 1.75rem; }
-.footer-bar img { width: 130px; }
+.footer-bar img { width: 160px; }
 .footer-text { text-align: right; }
 .footer-text p { margin: 0 0 0.6rem; }
 .footer-text p:last-child { margin: 0; }
