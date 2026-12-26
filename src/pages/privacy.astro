@@ -1,10 +1,63 @@
 ---
-// Placeholder until the text on the Notion page "Privacy" is final.
+// Text copied from the Notion page "Privacy" on 26 December 2026; update here when the Notion
+// page changes. The sections "Visitor numbers" and "Contributor reports, badges and quarterly
+// email" are held back until launch day, because they are only true then (technical concept,
+// section 13.6, step 9). They go in before "Your rights".
 import Layout from '../layouts/Layout.astro';
+import { u } from '../lib/site.js';
 ---
-<Layout title="Privacy" description="How The Plant Nutrition Repository handles your data.">
-  <div class="wrap prose">
-    <h1 class="page-title">Privacy</h1>
-    <p class="empty center">The text from the Notion page “Privacy” will appear here.</p>
+<Layout
+  title="Privacy policy"
+  seoTitle="Privacy policy of The Plant Nutrition Repository"
+  description="Which personal data The Plant Nutrition Repository processes, why, who else handles it and what rights you have."
+>
+  <div class="wrap">
+    <h1 class="page-title">Privacy policy</h1>
+    <div class="page-text prose">
+      <p>We keep personal data to a minimum. This page explains which personal data The Plant Nutrition Repository processes, why we process it, who else handles it and what rights you have.</p>
+
+      <h2>Who is responsible</h2>
+      <p>The person responsible for your data (the data controller) is:</p>
+      <p>Dr Sarah Wettstadt, self-employed (<span lang="es">autónoma</span>)<br />NIF: Y6674351H<br />Carrer Vall de Laguart 6, 03560 El Campello, Spain<br />Email: <a href="mailto:sarah.wettst@pm.me">sarah.wettst@pm.me</a></p>
+      <p>You can also find these details in our <a href={u('about/#legal-notice')}>legal notice</a>.</p>
+
+      <h2>Visiting the website</h2>
+      <ul>
+        <li><strong>No cookies and no tracking.</strong> The website sets no cookies and uses no tracking or counting scripts. When a page opens, nothing is loaded from other websites: fonts and images are stored with the website, and the search runs in your browser.</li>
+        <li><strong>Hosting.</strong> The website is hosted on GitHub Pages (GitHub, Inc., USA). When you open a page, GitHub processes technical data, such as your IP address, in its server logs to deliver the website and protect it. We do this based on our legitimate interest in a secure, working website (Art. 6(1)(f) GDPR). Data may be transferred to the USA under the EU–US Data Privacy Framework.</li>
+        <li><strong>Share links.</strong> The share buttons on concept pages are plain links. Nothing is shared with LinkedIn, Bluesky or your email programme until you click one. From then on, that service's own privacy policy applies.</li>
+      </ul>
+
+      <h2>Videos</h2>
+      <p>The videos are hosted on YouTube. A concept page first shows only a preview image. YouTube loads, in its privacy-enhanced mode, only after you click Play. From then on, Google (YouTube) processes data as its own controller, and data may be transferred to the USA under the EU–US Data Privacy Framework. Google's privacy policy applies.</p>
+
+      <h2>Forms</h2>
+      <p>Our three forms (contact, feedback and contributor application) are Notion forms. They open in a new tab, and your answers are stored in Notion (Notion Labs, Inc., USA). Data may be transferred to the USA under the EU–US Data Privacy Framework.</p>
+      <ul>
+        <li><strong>Contact form:</strong> your name, email address and message, used only to reply to you.</li>
+        <li><strong>Feedback form:</strong> the concept, your rating and your message. Your email address is optional and used only if you want a reply. We may share your feedback with the scientist behind the concept, including in their reports, but never with your name or email address. Once your feedback is part of a report, it stays there.</li>
+        <li><strong>Contributor application:</strong> your name, position, institution, field of expertise, email address, profile link, concept idea and any comments, used to assess your application and to contact you.</li>
+      </ul>
+      <p>We process this data based on your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time. We keep contact messages and feedback for 12 months after our last contact. We keep applications for 12 months after our decision, unless you become a contributor (see below).</p>
+
+      <h2>Scientific contributors</h2>
+      <p>If you contribute a concept, we process your data based on the contributor agreement (Art. 6(1)(b) GDPR) and your consent.</p>
+      <ul>
+        <li><strong>What we publish:</strong> your name, photo, position, institution, country, bio and the links you choose (such as ORCID, Google Scholar, LinkedIn and Bluesky), together with your video, in which your face and voice appear. Your video is published on our YouTube channel.</li>
+        <li><strong>Before you approve:</strong> your concept page can be opened by its link, but it is hidden from search engines and from all lists on the website, and your video stays unlisted on YouTube.</li>
+        <li><strong>AI processing:</strong> your video and its transcript are processed with Notion AI (Notion Labs, Inc., USA) to prepare first drafts of the concept page. Notion uses AI providers such as Anthropic and OpenAI to run Notion AI. Under Notion's terms, neither Notion nor these providers use your data to train AI models. How we use AI is explained in our <a href={u('ai-policy/')}>AI Policy</a>.</li>
+        <li><strong>Zenodo:</strong> each approved concept is deposited on Zenodo, with you named as the author, including your ORCID and institution. Zenodo is run by CERN in Geneva, Switzerland. Its files are stored in CERN's data centres, mainly in Geneva, with copies in Budapest. Zenodo records are permanent: they can be hidden, but not deleted.</li>
+        <li><strong>If you want your profile removed:</strong> we delete your photo, bio, position, institution, country and links. Your name stays with your concepts, videos and Zenodo records, because it credits your work under the CC BY 4.0 licence and is part of the scientific record.</li>
+      </ul>
+
+      <h2>Your rights</h2>
+      <p>You have the right to access your data and to have it corrected or deleted. You can also ask us to restrict how we process it, object to its processing and receive it in a portable format. Where we process your data based on your consent, you can withdraw it at any time, without affecting what we did before.</p>
+      <p>To use any of these rights, email us at <a href="mailto:sarah.wettst@pm.me">sarah.wettst@pm.me</a>.</p>
+      <p>You also have the right to complain to the Spanish Data Protection Agency (<span lang="es">Agencia Española de Protección de Datos</span>, <a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</p>
+
+      <h2>Changes to this policy</h2>
+      <p>We update this policy whenever our services or workflow change.</p>
+      <p>Last updated: 26 December 2026</p>
+    </div>
   </div>
 </Layout>

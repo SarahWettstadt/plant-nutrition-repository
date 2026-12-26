@@ -64,6 +64,7 @@ With a key: `NOTION_TOKEN=... npm run build`.
 - Tests: `fixtures/make-fixtures.mjs` writes the test data (approved and unapproved concepts,
   a hidden hub and contributor). Run `node fixtures/make-fixtures.mjs` after changing it,
   then `npm run build:fixture`. `npm test` checks the badge rules.
-- Never put email addresses, collected numbers per person or keys in this public repository, the
+- Except for Sarah's own contact details in the privacy policy and legal notice, never put email
+  addresses, collected numbers per person or keys in this public repository, the
   build log or the build report. Contributor reports are made in a separate private repository;
   the website never links to them.
