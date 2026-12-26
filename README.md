@@ -16,7 +16,8 @@ agents leave change requests). Design rules: read `DESIGN.md` before changing ho
    The file holds the content rules (which properties are required, what is checked); the
    plumbing is in `scripts/notion/`: `client.mjs` (API, paging, test data), `properties.mjs`
    (reading properties), `blocks.mjs` (page bodies), `media.mjs` (images) and `report.mjs`
-   (build report).
+   (build report). Earned badges come from the Badges database (rows with "Show on website"
+   ticked); if it is empty, missing or not shared with the key, the build only warns.
 2. `astro build` turns that data into the website in `dist/`; `scripts/typography.mjs` then keeps
    the last two words of longer headings together and keeps hyphenated words whole.
    `scripts/pdf.mjs` prints the concept PDFs (`/pdf/[slug].pdf`) from the print pages in
@@ -57,8 +58,12 @@ With a key: `NOTION_TOKEN=... npm run build`.
 - Page body: toggles and toggle headings whose title starts with "YouTube" (any case) are
   skipped with their contents, meeting-notes blocks are skipped with a warning, and the
   "Transcript" toggle is shown after the FAQs.
-- The Notion `ID` property is ignored. There are no SEO keyword or SEO title properties:
+- The number of the Notion `ID` property (12 for CI-12) links badges to concepts, contributors
+  and hubs; it is used for nothing else. There are no SEO keyword or SEO title properties:
   the page title is the Concept title.
 - Tests: `fixtures/make-fixtures.mjs` writes the test data (approved and unapproved concepts,
   a hidden hub and contributor). Run `node fixtures/make-fixtures.mjs` after changing it,
-  then `npm run build:fixture`.
+  then `npm run build:fixture`. `npm test` checks the badge rules.
+- Never put email addresses, collected numbers per person or keys in this public repository, the
+  build log or the build report. Contributor reports are made in a separate private repository;
+  the website never links to them.

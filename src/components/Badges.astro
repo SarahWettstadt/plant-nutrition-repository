@@ -1,0 +1,13 @@
+---
+// Earned badges below the info text (concept) or the details list (contributor). Without any
+// badge nothing is shown, not even the heading (SOP section 5).
+import { u } from '../lib/site.js';
+interface Props { badges: { file: string; alt: string }[] }
+const { badges } = Astro.props;
+---
+{badges.length > 0 && (
+  <section class="badges">
+    <h2>Badges</h2>
+    <ul>{badges.map((b) => <li><img src={u(`badges/${b.file}`)} alt={b.alt} width="144" height="144" loading="lazy" /></li>)}</ul>
+  </section>
+)}

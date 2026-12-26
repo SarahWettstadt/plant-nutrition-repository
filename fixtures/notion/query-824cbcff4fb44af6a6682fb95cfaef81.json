@@ -417,7 +417,7 @@
      "type": "unique_id",
      "unique_id": {
       "prefix": "SC",
-      "number": 1
+      "number": 2
      }
     }
    }

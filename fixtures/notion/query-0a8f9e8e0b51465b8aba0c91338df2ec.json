@@ -175,7 +175,7 @@
      "type": "unique_id",
      "unique_id": {
       "prefix": "HUB",
-      "number": 1
+      "number": 2
      }
     }
    }

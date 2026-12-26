@@ -70,6 +70,13 @@ export const queryByStatus = (dataSourceId, statuses) =>
     ...(cursor ? { start_cursor: cursor } : {}),
   }));
 
+/** Every entry of a data source, whatever its status. */
+export const queryAll = (dataSourceId) =>
+  allPages((cursor) => api('POST', `/data_sources/${dataSourceId}/query`, {
+    page_size: 100,
+    ...(cursor ? { start_cursor: cursor } : {}),
+  }));
+
 /** The blocks of a page body, with nested children (up to five levels, never sub-pages). */
 export async function listChildren(blockId, depth = 0) {
   const blocks = await allPages((cursor) =>

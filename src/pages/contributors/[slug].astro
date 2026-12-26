@@ -7,8 +7,9 @@ import RichText from '../../components/RichText.astro';
 import ConceptCard from '../../components/ConceptCard.astro';
 import WorldMap from '../../components/WorldMap.astro';
 import Img from '../../components/Img.astro';
+import Badges from '../../components/Badges.astro';
 import HubLinks from '../../components/HubLinks.astro';
-import { allContributors, isContributorHidden, conceptsBy, hubsOfPerson } from '../../lib/site.js';
+import { allContributors, isContributorHidden, conceptsBy, hubsOfPerson, badgesOfPerson } from '../../lib/site.js';
 import { structuredData } from '../../lib/structured-data.js';
 
 export function getStaticPaths() {
@@ -28,15 +29,18 @@ const jsonLd = structuredData(Astro.site).person(p);
     </div>
     <div class="profile">
       <div class="outline-box prose"><Blocks blocks={p.body} /></div>
-      <ul class="facts">
-        <li><b>Position:</b> <RichText rich={p.position} /></li>
-        <li><b>Institution:</b> <RichText rich={p.institution} /></li>
-        {p.orcid && <li><b>ORCID:</b> <a href={p.orcid} target="_blank" rel="noopener">{p.orcid.replace('https://orcid.org/', '')}</a></li>}
-        {scholar && <li><b>Google Scholar:</b> <a href={scholar.href} target="_blank" rel="noopener">Profile</a></li>}
-        {linkedin && <li><b>LinkedIn:</b> <a href={linkedin.href} target="_blank" rel="noopener">{linkedin.label}</a></li>}
-        {bluesky && <li><b>Bluesky:</b> <a href={bluesky.href} target="_blank" rel="noopener">{bluesky.label}</a></li>}
-        {expertise.length > 0 && <li><b>Field of expertise:</b> <HubLinks hubs={expertise} /></li>}
-      </ul>
+      <div class="profile-side">
+        <ul class="facts">
+          <li><b>Position:</b> <RichText rich={p.position} /></li>
+          <li><b>Institution:</b> <RichText rich={p.institution} /></li>
+          {p.orcid && <li><b>ORCID:</b> <a href={p.orcid} target="_blank" rel="noopener">{p.orcid.replace('https://orcid.org/', '')}</a></li>}
+          {scholar && <li><b>Google Scholar:</b> <a href={scholar.href} target="_blank" rel="noopener">Profile</a></li>}
+          {linkedin && <li><b>LinkedIn:</b> <a href={linkedin.href} target="_blank" rel="noopener">{linkedin.label}</a></li>}
+          {bluesky && <li><b>Bluesky:</b> <a href={bluesky.href} target="_blank" rel="noopener">{bluesky.label}</a></li>}
+          {expertise.length > 0 && <li><b>Field of expertise:</b> <HubLinks hubs={expertise} /></li>}
+        </ul>
+        <Badges badges={badgesOfPerson(p)} />
+      </div>
     </div>
     <section class="map-section">
       <h2>See where {p.name} is based</h2>

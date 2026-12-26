@@ -81,7 +81,8 @@ const PERSON2 = '3cdc6ab7-1576-8086-a45e-000000000002';
 const C_REVIEW = '416c6ab7-1576-8065-a251-000000000002';
 const C_PDF = '416c6ab7-1576-8065-a251-000000000003';
 const C_ZEN = '416c6ab7-1576-8065-a251-000000000004';
-const variant = (id, props) => page(id, { ...concept.properties, ...props, ID: { type: 'unique_id', unique_id: { prefix: 'CI', number: 9 } } });
+let nextNumber = 2; // CI-2, CI-3, ... in the order below
+const variant = (id, props) => page(id, { ...concept.properties, ...props, ID: { type: 'unique_id', unique_id: { prefix: 'CI', number: nextNumber++ } } });
 const conceptReview = variant(C_REVIEW, {
   'Concept title': title('Under review: root uptake of phosphorus'),
   Slug: rt('root-uptake-of-phosphorus'),
@@ -112,13 +113,29 @@ const conceptNoDoi = variant(C_NODOI, {
   'Concept title': title('PDF Ready without a DOI'),
   Slug: rt('pdf-ready-without-doi'), Progress: status('PDF Ready'),
 });
-const hub2 = page(HUB2, { ...hub.properties, Hub: title('Hub with only unapproved concepts'), slug: rt('hub-only-unapproved') });
-const person2 = page(PERSON2, { ...person.properties, 'Scientific contributor name': title('Contributor Under Review'), slug: rt('contributor-under-review'), Country: { type: 'multi_select', multi_select: [{ name: 'Kenya' }] } });
+const hub2 = page(HUB2, { ...hub.properties, Hub: title('Hub with only unapproved concepts'), slug: rt('hub-only-unapproved'), ID: { type: 'unique_id', unique_id: { prefix: 'HUB', number: 2 } } });
+const person2 = page(PERSON2, { ...person.properties, 'Scientific contributor name': title('Contributor Under Review'), slug: rt('contributor-under-review'), Country: { type: 'multi_select', multi_select: [{ name: 'Kenya' }] }, ID: { type: 'unique_id', unique_id: { prefix: 'SC', number: 2 } } });
 
 const w = (f, d) => fs.writeFile(`${dir}notion/${f}`, JSON.stringify(d, null, 1));
 await w('query-bb5fed83eaa14fbf9302adea98b131c1.json', { results: [concept, conceptReview, conceptPdf, conceptZen, conceptPdfOk, conceptNoDoi], has_more: false });
 await w('query-0a8f9e8e0b51465b8aba0c91338df2ec.json', { results: [hub, hub2], has_more: false });
 await w('query-824cbcff4fb44af6a6682fb95cfaef81.json', { results: [person, person2], has_more: false });
+// Badges: earned ones, a level without a design (500 views shows 100), one unticked, and rows for
+// an unapproved concept and a contributor under review, which must never appear.
+const num = (n) => ({ type: 'number', number: n });
+const badge = (name, on, { level = null, ci = null, sc = null, hub = null, show = true }) => page(`badge-${name}-${on}-${level}-${ci}-${sc}`, {
+  Name: title(name), Badge: { type: 'select', select: { name } }, 'Shown on': { type: 'select', select: { name: on } },
+  Level: num(level), 'Concept ID': num(ci), 'Contributor ID': num(sc), 'Hub ID': num(hub), 'Show on website': { type: 'checkbox', checkbox: show },
+});
+await w('query-442c6ab7157681df95d4000b51ada95a.json', { has_more: false, results: [
+  badge('Watched', 'Concept', { level: 100, ci: 1 }), badge('Watched', 'Concept', { level: 500, ci: 1 }),
+  badge('Cited', 'Concept', { level: 1, ci: 1, show: false }),
+  badge('Global reach', 'Concept', { level: 10, ci: 2 }),
+  badge('Cited', 'Concept', { level: 1, ci: 5 }),
+  badge('Concepts published', 'Contributor', { level: 3, sc: 1 }),
+  badge('Founding hub contributor', 'Contributor', { sc: 1, hub: 1 }),
+  badge('Founding hub contributor', 'Contributor', { sc: 2, hub: 2 }),
+] });
 const mainBody = { has_more: false, results: [
   para('Every growing season, farmers apply fertilizer to feed their crops. And every season, much of it never makes it into the harvest. Rice, wheat, and maize typically take up only 40–60% of the nitrogen (N), 10–20% of the phosphorus (P), and 40–80% of the potassium (K) applied as fertilizer. The rest is lost to the environment, tied up in the soil, or simply unused.'),
   para('As global food demand keeps rising, closing this gap has become one of agriculture’s most pressing challenges. This Issue Brief looks at one part of the solution: breeding crops that contain the genetic setup to potentially take up and use nutrients more efficiently.'),

@@ -8,6 +8,7 @@
     "fetch": "node scripts/fetch-notion.mjs",
     "build": "node scripts/fetch-notion.mjs && astro build && node scripts/typography.mjs && node scripts/pdf.mjs",
     "build:fixture": "NOTION_FIXTURE=1 node scripts/fetch-notion.mjs && astro build && node scripts/typography.mjs && node scripts/pdf.mjs",
+    "test": "node --test fixtures/badges.test.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

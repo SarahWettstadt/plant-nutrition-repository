@@ -39,6 +39,8 @@ export function reader(page, db) {
     date: (n) => get(n)?.date?.start ?? null,
     check: (n) => !!get(n)?.checkbox,
     number: (n) => get(n)?.number ?? null,
+    /** The number of a unique ID property, for example 12 for CI-12. */
+    uniqueId: (n) => get(n)?.unique_id?.number ?? null,
     url: (n) => get(n)?.url || null,
     relation: (n) => (get(n)?.relation || []).map((r) => notionId(r.id)),
     file: (n) => {

@@ -21,10 +21,10 @@ export interface Block {
   children?: Block[];
 }
 
-export interface Hub { id: string; name: string; slug: string; metadescription: string; parent: string | null; body: Block[] }
+export interface Hub { id: string; number: number | null; name: string; slug: string; metadescription: string; parent: string | null; body: Block[] }
 
 export interface Contributor {
-  id: string; name: string; slug: string;
+  id: string; number: number | null; name: string; slug: string;
   position: Rich; institution: Rich; countries: string[];
   metadescription: string; headshot: Image; headshotAlt: string;
   orcid: string | null;
@@ -32,8 +32,14 @@ export interface Contributor {
   body: Block[];
 }
 
+/** One earned badge (Badges database). concept, contributor and hub are ids of entries on the website. */
+export interface BadgeRow {
+  badge: string | null; level: number | null; shownOn: string | null;
+  concept: string | null; contributor: string | null; hub: string | null;
+}
+
 export interface Concept {
-  id: string; title: string; slug: string; progress: string;
+  id: string; number: number | null; title: string; slug: string; progress: string;
   metadescription: string; level: string; published: string; reviewedOn: string | null; version: number | null;
   learningObjectives: Rich; keyTakeaways: Rich[]; references: Rich[];
   faqs: { q: string; a: Rich }[];

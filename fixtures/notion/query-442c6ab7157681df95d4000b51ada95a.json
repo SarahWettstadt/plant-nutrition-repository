@@ -1,0 +1,485 @@
+{
+ "has_more": false,
+ "results": [
+  {
+   "object": "page",
+   "id": "badge-Watched-Concept-100-1-null",
+   "properties": {
+    "Name": {
+     "type": "title",
+     "title": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Watched",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Watched",
+       "href": null
+      }
+     ]
+    },
+    "Badge": {
+     "type": "select",
+     "select": {
+      "name": "Watched"
+     }
+    },
+    "Shown on": {
+     "type": "select",
+     "select": {
+      "name": "Concept"
+     }
+    },
+    "Level": {
+     "type": "number",
+     "number": 100
+    },
+    "Concept ID": {
+     "type": "number",
+     "number": 1
+    },
+    "Contributor ID": {
+     "type": "number",
+     "number": null
+    },
+    "Hub ID": {
+     "type": "number",
+     "number": null
+    },
+    "Show on website": {
+     "type": "checkbox",
+     "checkbox": true
+    }
+   }
+  },
+  {
+   "object": "page",
+   "id": "badge-Watched-Concept-500-1-null",
+   "properties": {
+    "Name": {
+     "type": "title",
+     "title": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Watched",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Watched",
+       "href": null
+      }
+     ]
+    },
+    "Badge": {
+     "type": "select",
+     "select": {
+      "name": "Watched"
+     }
+    },
+    "Shown on": {
+     "type": "select",
+     "select": {
+      "name": "Concept"
+     }
+    },
+    "Level": {
+     "type": "number",
+     "number": 500
+    },
+    "Concept ID": {
+     "type": "number",
+     "number": 1
+    },
+    "Contributor ID": {
+     "type": "number",
+     "number": null
+    },
+    "Hub ID": {
+     "type": "number",
+     "number": null
+    },
+    "Show on website": {
+     "type": "checkbox",
+     "checkbox": true
+    }
+   }
+  },
+  {
+   "object": "page",
+   "id": "badge-Cited-Concept-1-1-null",
+   "properties": {
+    "Name": {
+     "type": "title",
+     "title": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Cited",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Cited",
+       "href": null
+      }
+     ]
+    },
+    "Badge": {
+     "type": "select",
+     "select": {
+      "name": "Cited"
+     }
+    },
+    "Shown on": {
+     "type": "select",
+     "select": {
+      "name": "Concept"
+     }
+    },
+    "Level": {
+     "type": "number",
+     "number": 1
+    },
+    "Concept ID": {
+     "type": "number",
+     "number": 1
+    },
+    "Contributor ID": {
+     "type": "number",
+     "number": null
+    },
+    "Hub ID": {
+     "type": "number",
+     "number": null
+    },
+    "Show on website": {
+     "type": "checkbox",
+     "checkbox": false
+    }
+   }
+  },
+  {
+   "object": "page",
+   "id": "badge-Global reach-Concept-10-2-null",
+   "properties": {
+    "Name": {
+     "type": "title",
+     "title": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Global reach",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Global reach",
+       "href": null
+      }
+     ]
+    },
+    "Badge": {
+     "type": "select",
+     "select": {
+      "name": "Global reach"
+     }
+    },
+    "Shown on": {
+     "type": "select",
+     "select": {
+      "name": "Concept"
+     }
+    },
+    "Level": {
+     "type": "number",
+     "number": 10
+    },
+    "Concept ID": {
+     "type": "number",
+     "number": 2
+    },
+    "Contributor ID": {
+     "type": "number",
+     "number": null
+    },
+    "Hub ID": {
+     "type": "number",
+     "number": null
+    },
+    "Show on website": {
+     "type": "checkbox",
+     "checkbox": true
+    }
+   }
+  },
+  {
+   "object": "page",
+   "id": "badge-Cited-Concept-1-5-null",
+   "properties": {
+    "Name": {
+     "type": "title",
+     "title": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Cited",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Cited",
+       "href": null
+      }
+     ]
+    },
+    "Badge": {
+     "type": "select",
+     "select": {
+      "name": "Cited"
+     }
+    },
+    "Shown on": {
+     "type": "select",
+     "select": {
+      "name": "Concept"
+     }
+    },
+    "Level": {
+     "type": "number",
+     "number": 1
+    },
+    "Concept ID": {
+     "type": "number",
+     "number": 5
+    },
+    "Contributor ID": {
+     "type": "number",
+     "number": null
+    },
+    "Hub ID": {
+     "type": "number",
+     "number": null
+    },
+    "Show on website": {
+     "type": "checkbox",
+     "checkbox": true
+    }
+   }
+  },
+  {
+   "object": "page",
+   "id": "badge-Concepts published-Contributor-3-null-1",
+   "properties": {
+    "Name": {
+     "type": "title",
+     "title": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Concepts published",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Concepts published",
+       "href": null
+      }
+     ]
+    },
+    "Badge": {
+     "type": "select",
+     "select": {
+      "name": "Concepts published"
+     }
+    },
+    "Shown on": {
+     "type": "select",
+     "select": {
+      "name": "Contributor"
+     }
+    },
+    "Level": {
+     "type": "number",
+     "number": 3
+    },
+    "Concept ID": {
+     "type": "number",
+     "number": null
+    },
+    "Contributor ID": {
+     "type": "number",
+     "number": 1
+    },
+    "Hub ID": {
+     "type": "number",
+     "number": null
+    },
+    "Show on website": {
+     "type": "checkbox",
+     "checkbox": true
+    }
+   }
+  },
+  {
+   "object": "page",
+   "id": "badge-Founding hub contributor-Contributor-null-null-1",
+   "properties": {
+    "Name": {
+     "type": "title",
+     "title": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Founding hub contributor",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Founding hub contributor",
+       "href": null
+      }
+     ]
+    },
+    "Badge": {
+     "type": "select",
+     "select": {
+      "name": "Founding hub contributor"
+     }
+    },
+    "Shown on": {
+     "type": "select",
+     "select": {
+      "name": "Contributor"
+     }
+    },
+    "Level": {
+     "type": "number",
+     "number": null
+    },
+    "Concept ID": {
+     "type": "number",
+     "number": null
+    },
+    "Contributor ID": {
+     "type": "number",
+     "number": 1
+    },
+    "Hub ID": {
+     "type": "number",
+     "number": 1
+    },
+    "Show on website": {
+     "type": "checkbox",
+     "checkbox": true
+    }
+   }
+  },
+  {
+   "object": "page",
+   "id": "badge-Founding hub contributor-Contributor-null-null-2",
+   "properties": {
+    "Name": {
+     "type": "title",
+     "title": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Founding hub contributor",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Founding hub contributor",
+       "href": null
+      }
+     ]
+    },
+    "Badge": {
+     "type": "select",
+     "select": {
+      "name": "Founding hub contributor"
+     }
+    },
+    "Shown on": {
+     "type": "select",
+     "select": {
+      "name": "Contributor"
+     }
+    },
+    "Level": {
+     "type": "number",
+     "number": null
+    },
+    "Concept ID": {
+     "type": "number",
+     "number": null
+    },
+    "Contributor ID": {
+     "type": "number",
+     "number": 2
+    },
+    "Hub ID": {
+     "type": "number",
+     "number": 2
+    },
+    "Show on website": {
+     "type": "checkbox",
+     "checkbox": true
+    }
+   }
+  }
+ ]
+}

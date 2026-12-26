@@ -13,7 +13,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { ROOT, assertToken, notionId, queryByStatus } from './notion/client.mjs';
+import { ROOT, assertToken, notionId, queryAll, queryByStatus } from './notion/client.mjs';
 import { reader, emptyOf } from './notion/properties.mjs';
 import { readBody, hasText } from './notion/blocks.mjs';
 import { resetMedia, saveImage, youtubeThumbnail } from './notion/media.mjs';
@@ -50,6 +50,10 @@ const CONCEPTS = {
     'Key takeaway 1', 'Scientific reference 1', 'Hub', 'Scientific contributor', 'YouTube URL', 'Approved by contributor'],
 };
 
+// Earned badges, written by the report script (technical concept, section 13.3). Nothing is
+// required here: without this database the website is built without these badges.
+const BADGES = { name: 'Badges', source: '442c6ab7-1576-81df-95d4-000b51ada95a', required: [] };
+
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const validSlug = (s) => (SLUG.test(s) ? s : null);
 
@@ -76,6 +80,7 @@ async function readHub(page) {
   const r = reader(page, HUBS);
   const h = {
     id: notionId(page.id),
+    number: r.uniqueId('ID'),
     name: r.title('Hub'),
     slug: r.text('slug'),
     metadescription: r.text('Metadescription'),
@@ -96,6 +101,7 @@ async function readContributor(page) {
   const where = `Contributor "${name}"`;
   const c = {
     id: notionId(page.id),
+    number: r.uniqueId('ID'),
     name,
     slug: r.text('slug'),
     position: r.rich('Position (w link)'),
@@ -133,6 +139,7 @@ async function readConcept(page, { hubIds, contributorIds, slugs }) {
   const numbered = (base, n) => Array.from({ length: n }, (_, i) => r.rich(`${base} ${i + 1}`)).filter(Boolean);
   const c = {
     id: notionId(page.id),
+    number: r.uniqueId('ID'),
     title,
     slug: r.text('Slug'),
     progress: r.status('Progress'),
@@ -208,6 +215,31 @@ async function readConcept(page, { hubIds, contributorIds, slugs }) {
   return c;
 }
 
+// ---------- Badges ----------
+
+/**
+ * Rows with "Show on website" ticked, linked to the entries on the website by the number of
+ * their ID. Any problem is a warning in the build report, never a stopped build.
+ */
+async function readBadges({ concepts, hubs, contributors }) {
+  const idOf = (entries, number) => (number == null ? null : entries.find((e) => e.number === number)?.id ?? null);
+  try {
+    return (await queryAll(BADGES.source)).map((page) => reader(page, BADGES)).filter((r) => r.check('Show on website')).map((r) => ({
+      badge: r.select('Badge'),
+      level: r.number('Level'),
+      shownOn: r.select('Shown on'),
+      concept: idOf(concepts, r.number('Concept ID')),
+      contributor: idOf(contributors, r.number('Contributor ID')),
+      hub: idOf(hubs, r.number('Hub ID')),
+    }));
+  } catch (e) {
+    warn(/HTTP 404/.test(e.message)
+      ? 'Badges: the website key has no access to the Badges database, so only the review badges are shown. In Notion, open the Badges database (not the page Repository data), then ••• → Connections, and add the website\'s integration.'
+      : `Badges: the database could not be read, so only the review badges are shown (${e.message}).`);
+    return [];
+  }
+}
+
 // ---------- Build ----------
 
 /** Reads the pages one after another, keeping the ones that pass (order matters for the report). */
@@ -238,11 +270,13 @@ async function main() {
     slugs: new Set(),
   });
 
+  const badges = await readBadges({ concepts, hubs, contributors });
+
   concepts.sort((a, b) => (b.published || '').localeCompare(a.published || ''));
   hubs.sort((a, b) => a.name.localeCompare(b.name));
   contributors.sort((a, b) => a.name.localeCompare(b.name));
 
-  await fs.writeFile(OUT_JSON, JSON.stringify({ concepts, hubs, contributors }, null, 1));
+  await fs.writeFile(OUT_JSON, JSON.stringify({ concepts, hubs, contributors, badges }, null, 1));
   await writeReport({ concepts, hubs, contributors });
 }
 

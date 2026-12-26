@@ -1,4 +1,6 @@
+import fs from 'node:fs';
 import content from '../data/content.json';
+import { conceptBadges, contributorBadges } from './badges.js';
 
 export const SITE_NAME = 'The Plant Nutrition Repository';
 export const TAGLINE = 'How plants feed, explained by the experts who worked it out.';
@@ -77,6 +79,12 @@ export const hubsOfPerson = (personId) => {
   for (const c of conceptsBy(personId)) for (const h of c.hubs) if (!ids.includes(h)) ids.push(h);
   return ids.map((id) => hubById[id]).filter(Boolean);
 };
+
+// Badges (src/lib/badges.js holds the rules). Sarah's designs are the files in public/badges/.
+const badgeFiles = fs.readdirSync('public/badges').filter((f) => f.endsWith('.svg'));
+const today = new Date().toISOString().slice(0, 10);
+export const badgesOfConcept = (c) => conceptBadges(c, content.badges, badgeFiles, today);
+export const badgesOfPerson = (p) => contributorBadges(p, conceptsBy(p.id), hubs, content.badges, badgeFiles);
 
 /** Parent chain of a hub, top first. */
 export function hubAncestors(hub) {

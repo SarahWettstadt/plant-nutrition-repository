@@ -108,7 +108,7 @@ never typed in directly.
   forest green and underlined.
 - Concept page order: title; metadescription as plain text; box "Learning objectives";
   video; two columns (left: box "Key takeaways", explainer in a box; right: share buttons,
-  info text, "Learn more about [title]" with the references one per line, no bullets or numbers, styled
+  info text, badges, "Learn more about [title]" with the references one per line, no bullets or numbers, styled
   like the info text); visual with caption;
   "Frequently asked questions" with each FAQ and the transcript as toggles; "[title] was
   led, evaluated and reviewed by [contributor], an expert in [hub]" next to "Watch more
@@ -119,6 +119,15 @@ never typed in directly.
   from the transcript with AI assistance, edited by Sarah Wettstadt and approved by
   [contributor]", "Hub: …" ("Hubs:" when there are several), "Level: …", "Published on: …", "Reviewed on: …", "Version …" and,
   once published on Zenodo and approved by the contributor, "Cite this concept: [DOI link]".
+- Badges (`Badges.astro`, rules in `src/lib/badges.js`): heading "Badges" in the section heading
+  style, badges side by side below it (9rem wide), moving to a new line when there is no space.
+  Concept page: right column between the info text and "Learn more about [title]"; Watched, Global
+  reach, Cited, and either Recently reviewed (up to one month after "Reviewed on") or Up to date
+  (after that, up to 12 months). Contributor page: right column below the details list; Founding
+  hub contributor, Concepts published, and the highest Watched, Global reach and Cited of their
+  concepts. Only earned badges, only approved concepts, one level per badge: the highest that has
+  a design. Without any badge the heading is left out too. Each badge sits on a Light paper disc,
+  so its dark text stays legible in dark mode.
 - Page body: only the article and the transcript toggle are shown. The template heading
   "Article", toggles whose title starts with "YouTube" and meeting notes are left out; content
   inside Notion columns is shown without the columns.
@@ -154,7 +163,7 @@ never typed in directly.
 - Phones and tablets: phone up to 760 px, tablet up to 1024 px. Every page works at 390, 768
   and 1280 px without sideways scrolling. Below 1024 px: concept page in one centred column
   (about 44rem) with the explainer without its box; contributor page in one centred column
-  (about 42rem) with the details first and the bio below without its box.
+  (about 42rem) with the details first, then the badges and the bio below without its box.
   No swipe or drag gestures; if a sideways-scrolling row is ever added, use CSS scroll snap.
 - Concept PDF (for Zenodo; Canva "Page layouts v2", page 15): A4, one column, one left edge.
   Lato for text, Cinzel Decorative only for the banner name; navy text, forest-green links, mint
@@ -175,6 +184,11 @@ never typed in directly.
   "Illustration created with [AI tool] and edited by Sarah Wettstadt." (AI).
 - Only real material: no stock photos, invented figures, logos or quotes.
 
+- Badges: SVG files in `public/badges/`, stored with the website. A level is shown only once its
+  file is there. Add a new design from SOP section 3 with `node scripts/add-badge.mjs [file]`,
+  which shrinks the logo pictures inside the file. File names: `500_views.svg`,
+  `25_countries.svg`, `5_citations.svg`, `5_concepts_published.svg` and so on.
+
 ## 7. Accessibility
 
 | Text on background | Contrast | Use |
@@ -192,7 +206,8 @@ never typed in directly.
 - Keyboard focus: navy outline on every link, button and field.
 - Form fields have a forest-green edge (contrast at least 3:1).
 - Device settings respected: reduce motion, reduce transparency, more contrast.
-- Alt text on every image (empty for decorative ones); logical heading order; text can be
+- Alt text on every image (empty for decorative ones); badges say what they stand for, for
+  example "Watched more than 100 times"; logical heading order; text can be
   enlarged to 200 %.
 
 Dark mode follows the visitor's device setting. Page background `#0f1d2b`, text `#e4efe9`

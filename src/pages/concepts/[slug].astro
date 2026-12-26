@@ -7,10 +7,11 @@ import RichText from '../../components/RichText.astro';
 import Video from '../../components/Video.astro';
 import ConceptCard from '../../components/ConceptCard.astro';
 import Img from '../../components/Img.astro';
+import Badges from '../../components/Badges.astro';
 import HubLinks from '../../components/HubLinks.astro';
 import {
   SITE_NAME, FORMS, concepts, allConcepts, isUnderReview, hubById, contributorById, contributorUrl, conceptUrl,
-  formatDate, conceptsBy, conceptsInHub, splitTranscript,
+  formatDate, conceptsBy, conceptsInHub, splitTranscript, badgesOfConcept,
 } from '../../lib/site.js';
 import { structuredData } from '../../lib/structured-data.js';
 
@@ -85,6 +86,7 @@ const jsonLd = structuredData(Astro.site).concept(c, person, hubList);
           {c.version && <><br />Version {c.version}</>}
         </p>
         {c.doi && <p>Cite this concept: <a href={`https://doi.org/${c.doi}`}>https://doi.org/{c.doi}</a></p>}
+        <Badges badges={badgesOfConcept(c)} />
         <h2 class="refs-title">Learn more about {c.title}</h2>
         <ul class="references">{c.references.map((r) => <li><RichText rich={r} /></li>)}</ul>
       </aside>
