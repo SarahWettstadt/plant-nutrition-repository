@@ -87,7 +87,7 @@ never typed in directly.
   labels "Position:" (links to their professional website), "Institution:", "ORCID:",
   "Google Scholar:", "LinkedIn:", "Bluesky:", "Field of expertise:"; empty lines left out.
   Then "Concepts led by [name]" (three per row), then "See where [name] is based" with the world
-  map (their country shaded), left-aligned at two thirds of the page width (full width on phones).
+  map (their country shaded), both centred at two thirds of the page width (full width on phones).
 - Home page: title, tagline in bold, "About the repository", intro; "Watch our latest videos"
   (eight, with hub and level); "Explore our plant nutrition hubs" (four); "Get to know our
   scientific contributors" (four); each of these three sections has a one-line introduction

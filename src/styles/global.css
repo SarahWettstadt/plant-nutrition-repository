@@ -323,7 +323,7 @@ p, ul, ol { margin: 0 0 1em; }
 /* World map (home page and contributor pages) */
 .map-section { margin-top: var(--gap-section); }
 .world-map { position: relative; background: var(--map-sea); border-radius: var(--radius); padding: 1rem; margin: 0; }
-@media (min-width: 761px) { .map-small .world-map { max-width: 66.667%; } } /* contributor pages */
+@media (min-width: 761px) { .map-small { max-width: 66.667%; margin-inline: auto; } } /* contributor pages */
 .world-map svg { display: block; width: 100%; height: auto; }
 .world-map path { fill: var(--map-land); stroke: var(--map-edge); stroke-width: 0.6; stroke-linejoin: round; }
 .world-map path.c1 { fill: var(--map-1); }
