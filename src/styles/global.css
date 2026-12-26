@@ -150,10 +150,10 @@ p, ul, ol { margin: 0 0 1em; }
 
 /* Grids and cards */
 .grid { display: grid; gap: 1.75rem 1.5rem; padding: 0; margin: 0; list-style: none; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
-.cols-3 { --cols: 3; } .cols-4 { --cols: 4; } .cols-5 { --cols: 5; } .cols-6 { --cols: 6; }
-@media (max-width: 1000px) { .cols-5, .cols-6 { --cols: 4; } }
-@media (max-width: 860px) { .cols-3, .cols-4, .cols-5, .cols-6 { --cols: 2; } }
-@media (max-width: 460px) { .cols-3, .cols-4, .cols-5, .cols-6 { --cols: 1; } }
+.cols-3 { --cols: 3; } .cols-4 { --cols: 4; } .cols-5 { --cols: 5; }
+@media (max-width: 1000px) { .cols-5 { --cols: 4; } }
+@media (max-width: 860px) { .cols-3, .cols-4, .cols-5 { --cols: 2; } }
+@media (max-width: 460px) { .cols-3, .cols-4, .cols-5 { --cols: 1; } }
 .card { background: var(--card); color: var(--navy); border-radius: var(--radius); overflow: hidden; height: 100%; transition: transform 100ms ease-out; }
 .card:active { transform: scale(0.98); }
 .card a { display: block; height: 100%; color: inherit; text-decoration: none; }
@@ -323,6 +323,7 @@ p, ul, ol { margin: 0 0 1em; }
 /* World map (home page and contributor pages) */
 .map-section { margin-top: var(--gap-section); }
 .world-map { position: relative; background: var(--map-sea); border-radius: var(--radius); padding: 1rem; margin: 0; }
+@media (min-width: 761px) { .map-small .world-map { max-width: 66.667%; } } /* contributor pages */
 .world-map svg { display: block; width: 100%; height: auto; }
 .world-map path { fill: var(--map-land); stroke: var(--map-edge); stroke-width: 0.6; stroke-linejoin: round; }
 .world-map path.c1 { fill: var(--map-1); }
