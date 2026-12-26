@@ -148,9 +148,8 @@ never typed in directly.
   green, white bold text, fully rounded, at least 44 px high; navy on hover; slight press
   effect. Links in text forest green and underlined.
 - Form note, the same on every page, under every button that opens a Notion form (Give
-  feedback, Apply to contribute, Propose your concept, Send us a message): "Clicking this button will open a Notion form in a
-  new tab. We use the personal data you share only to handle your request and to contact you. Read
-  how we handle your data in our Privacy policy." ("Privacy policy" linked to `/privacy/`;
+  feedback, Apply to contribute, Propose your concept, Send us a message): "Opens a Notion form in a new tab. We use your
+  data only to handle your request and contact you. See our Privacy policy." ("Privacy policy" linked to `/privacy/`;
   component `FormNote.astro`).
 - Contribute and Contact pages: title centred, the Notion text in one centred column (about
   44rem), then the green box with the form button and the form note. The Contribute page also
