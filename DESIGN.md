@@ -149,7 +149,7 @@ never typed in directly.
   effect. Links in text forest green and underlined.
 - Form note, the same on every page, under every button that opens a Notion form (Give
   feedback, Apply to contribute, Propose your concept, Send us a message): "Clicking this button will open a Notion form in a
-  new tab. All personal data you share with us, we use only to get in contact with you. Read
+  new tab. We use the personal data you share only to handle your request and to contact you. Read
   how we handle your data in our Privacy policy." ("Privacy policy" linked to `/privacy/`;
   component `FormNote.astro`).
 - Contribute and Contact pages: title centred, the Notion text in one centred column (about
